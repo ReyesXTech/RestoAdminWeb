@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=1280" />
+  <title>Resumen · demo</title>
+  <link rel="stylesheet" href="demo.css" />
+</head>
+<body data-view="resumen">
+  <div class="app">
+    <aside class="sidebar" id="app-sidebar"></aside>
+    <div class="main">
+      <header class="topbar" id="app-topbar"></header>
+      <main class="content">
+        <div class="page-head">
+          <div class="page-title">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z"/></svg>
+            <h1>Resumen</h1>
+          </div>
+          <button class="btn-ghost" type="button">Actualizar</button>
+        </div>
+
+        <div class="stat-grid">
+          <div class="stat-card">
+            <span class="label">Pedidos</span>
+            <strong class="value" id="statOrders">5</strong>
+            <span class="hint" id="statOrdersHint">2 listos · 2 pendientes</span>
+          </div>
+          <div class="stat-card">
+            <span class="label">Ventas (CUP)</span>
+            <strong class="value" id="statRevenue">8,600</strong>
+            <span class="hint" id="statRevenueHint">2 pedidos listos</span>
+          </div>
+          <div class="stat-card">
+            <span class="label">Ticket promedio</span>
+            <strong class="value" id="statTicket">4,300</strong>
+            <span class="hint">por pedido listo</span>
+          </div>
+          <div class="stat-card">
+            <span class="label">Cancelados</span>
+            <strong class="value" id="statCancelled">1</strong>
+            <span class="hint">últimos 7 días</span>
+          </div>
+        </div>
+
+        <p class="section-label">Productos más vendidos</p>
+        <div class="table-card">
+          <table>
+            <thead><tr><th>Producto</th><th>Cantidad</th><th>Importe</th></tr></thead>
+            <tbody>
+              <tr><td>Hamburguesa BBQ</td><td class="num">5</td><td class="num">3,250 CUP</td></tr>
+              <tr><td>Hamburguesa Clásica</td><td class="num">5</td><td class="num">2,500 CUP</td></tr>
+              <tr><td>Combo Roll Variado</td><td class="num" id="comboQty">2</td><td class="num" id="comboAmount">1,700 CUP</td></tr>
+              <tr><td>Tiramisú</td><td class="num">5</td><td class="num">1,600 CUP</td></tr>
+              <tr><td>Flan de Coco</td><td class="num">5</td><td class="num">1,250 CUP</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p class="section-label">Horas con más pedidos</p>
+        <div class="table-card">
+          <table>
+            <thead><tr><th>Hora</th><th>Pedidos</th><th></th></tr></thead>
+            <tbody>
+              <tr><td class="num">13:00</td><td class="num">1</td><td style="width:55%"><span class="bar" style="width:30%"></span></td></tr>
+              <tr><td class="num">11:00</td><td class="num">1</td><td><span class="bar" style="width:30%"></span></td></tr>
+              <tr><td class="num">22:00</td><td class="num" id="hour22">1</td><td><span class="bar" id="bar22" style="width:30%"></span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">Resumen actualizado</div>
+  <script src="shell.js"></script>
+  <script>
+    (function () {
+      "use strict";
+
+      const initial = {
+        orders: 5, ready: 2, pending: 2, revenue: 8600, ticket: 4300, cancelled: 1,
+        comboQty: 2, comboAmount: 1700, hour22: 1,
+      };
+      let state = { ...initial };
+
+      const money = (n) => n.toLocaleString("es-ES") + " CUP";
+      const $ = (id) => document.getElementById(id);
+      const toast = $("toast");
+
+      function render() {
+        $("statOrders").textContent = state.orders;
+        $("statOrdersHint").textContent = `${state.ready} listos · ${state.pending} pendientes`;
+        $("statRevenue").textContent = money(state.revenue).replace(" CUP", "");
+        $("statRevenueHint").textContent = `${state.ready} pedidos listos`;
+        $("statTicket").textContent = money(state.ticket).replace(" CUP", "");
+        $("statCancelled").textContent = state.cancelled;
+        $("comboQty").textContent = state.comboQty;
+        $("comboAmount").textContent = money(state.comboAmount);
+        $("hour22").textContent = state.hour22;
+        $("bar22").style.width = state.hour22 > 1 ? "58%" : "30%";
+      }
+
+      function showToast(message) {
+        toast.textContent = message;
+        toast.classList.add("show");
+        clearTimeout(showToast.timer);
+        showToast.timer = setTimeout(() => toast.classList.remove("show"), 2600);
+      }
+
+      window.addEventListener("message", (event) => {
+        const data = event.data || {};
+
+        if (data.type === "order-ready") {
+          state.ready = 3;
+          state.pending = 1;
+          state.revenue = 10400;
+          state.ticket = Math.round(10400 / 3);
+          state.comboQty = 4;
+          state.comboAmount = 3400;
+          state.hour22 = 2;
+          render();
+          showToast("Venta actualizada: +1,800 CUP");
+        }
+
+        if (data.type === "reset") {
+          state = { ...initial };
+          render();
+        }
+      });
+
+      render();
+      window.parent.postMessage({ type: "frame-ready", view: "resumen" }, "*");
+    })();
+  </script>
+</body>
+</html>

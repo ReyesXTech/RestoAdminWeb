@@ -223,58 +223,66 @@
         <header class="section__head reveal">
           <span class="eyebrow">Demo en vivo</span>
           <h2 class="section__title">Un pedido, de WhatsApp<br />a la cocina.</h2>
-          <p class="section__lead">Toca un paso y el video salta a ese momento. Es una grabación real del panel: el pedido, el detalle, cocina y el resumen, sin mockups.</p>
+          <p class="section__lead">Simulación interactiva: el cliente pide por WhatsApp, el pedido entra al panel y lo manejas ahí. Datos de ejemplo, sin backend.</p>
         </header>
 
-                <div class="demo reveal" id="demo-app">
-          <div class="demo__tabs" role="tablist" aria-label="Momentos de la demo">
-            <button class="demo__tab is-active" type="button" role="tab" data-time="0.4" aria-selected="true">
-              <span class="demo__tab-num">01</span> El pedido entra
+                        <div class="demo reveal" id="demo-app">
+          <div class="demo__tabs" role="tablist" aria-label="Vistas del panel">
+            <button class="demo__tab is-active" type="button" role="tab" data-view="pedidos" aria-selected="true">
+              <span class="demo__tab-num">01</span> Pedidos
+              <span class="demo__tab-badge" id="demoBadge" hidden>1</span>
             </button>
-            <button class="demo__tab" type="button" role="tab" data-time="3.2" aria-selected="false">
-              <span class="demo__tab-num">02</span> El detalle
+            <button class="demo__tab" type="button" role="tab" data-view="resumen" aria-selected="false">
+              <span class="demo__tab-num">02</span> Resumen
             </button>
-            <button class="demo__tab" type="button" role="tab" data-time="5.9" aria-selected="false">
-              <span class="demo__tab-num">03</span> Cocina lo marca
+            <button class="demo__tab" type="button" role="tab" data-view="menu" aria-selected="false">
+              <span class="demo__tab-num">03</span> Menú
             </button>
-            <button class="demo__tab" type="button" role="tab" data-time="7.6" aria-selected="false">
-              <span class="demo__tab-num">04</span> Resumen del día
+            <button class="demo__tab" type="button" role="tab" data-view="clientes" aria-selected="false">
+              <span class="demo__tab-num">04</span> Clientes
             </button>
           </div>
 
-          <div class="demo__browser">
-            <div class="demo__chrome">
-              <span class="dot dot--red"></span><span class="dot dot--yellow"></span><span class="dot dot--green"></span>
-              <span class="demo__url">panel.restoadmin.app/pedidos</span>
-              <span class="demo__real">● Grabado del panel real</span>
+          <div class="demo__stage">
+            <div class="demo__browser">
+              <div class="demo__chrome">
+                <span class="dot dot--red"></span><span class="dot dot--yellow"></span><span class="dot dot--green"></span>
+                <span class="demo__url" id="demoUrl">panel.restoadmin.app/pedidos</span>
+                <span class="demo__demo-badge">Demo · datos de ejemplo</span>
+              </div>
+
+              <div class="demo__viewport" id="demoViewport">
+                <iframe class="demo__frame" data-view="pedidos" src="demo/pedidos.html" title="Panel de pedidos"></iframe>
+                <iframe class="demo__frame" data-view="resumen" data-src="demo/resumen.html" title="Resumen" hidden></iframe>
+                <iframe class="demo__frame" data-view="menu" data-src="demo/menu.html" title="Menú" hidden></iframe>
+                <iframe class="demo__frame" data-view="clientes" data-src="demo/clientes.html" title="Clientes" hidden></iframe>
+              </div>
             </div>
 
-            <div class="demo__video-wrap">
-              <video
-                id="demoVideo"
-                class="demo__video"
-                autoplay
-                muted
-                loop
-                playsinline
-                preload="metadata"
-                poster="assets/demo-poster.png"
-              >
-                <source src="assets/demo-restoadmin.mp4" type="video/mp4" />
-                <source src="assets/demo-restoadmin.webm" type="video/webm" />
-                Tu navegador no soporta video.
-              </video>
+            <div class="demo__phone">
+              <div class="phone">
+                <div class="phone__notch" aria-hidden="true"></div>
+                <div class="phone__screen">
+                  <div class="chat__head">
+                    <div class="chat__avatar">R</div>
+                    <div>
+                      <strong>Rei Sushi</strong>
+                      <span>en línea · responde al instante</span>
+                    </div>
+                  </div>
+                  <div class="chat__body" id="demoChat"></div>
+                  <div class="chat__input"><span>Escribe un mensaje…</span><span>➤</span></div>
+                </div>
+              </div>
             </div>
           </div>
 
           <div class="demo__foot">
             <p class="demo__caption" id="demoCaption" aria-live="polite">
-              Un pedido real: llega por WhatsApp y entra al panel con nombre, dirección y detalle.
+              El cliente pide por WhatsApp; el pedido entra al panel y lo manejas ahí.
             </p>
             <div class="demo__controls">
-              <button class="demo__replay" id="demoPlay" type="button">Pausar</button>
-              <div class="demo__progress" aria-hidden="true"><span id="demoProgress"></span></div>
-              <a class="demo__open" href="assets/demo-restoadmin.mp4" target="_blank" rel="noopener">Ver completo</a>
+              <button class="demo__replay" id="demoReset" type="button">Reiniciar</button>
             </div>
           </div>
         </div>

@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=1280" />
+  <title>Pedidos · demo</title>
+  <link rel="stylesheet" href="demo.css" />
+</head>
+<body data-view="pedidos">
+  <div class="app">
+    <aside class="sidebar" id="app-sidebar"></aside>
+    <div class="main">
+      <header class="topbar" id="app-topbar"></header>
+      <main class="content">
+        <div class="page-head">
+          <div class="page-title">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2zm-7 14H7v-2h5v2zm5-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg>
+            <h1>Pedidos</h1>
+          </div>
+          <button class="btn-primary" type="button" data-fake="nuevo">+ Nuevo pedido</button>
+        </div>
+
+        <div class="board">
+          <section class="column column--pending">
+            <header class="col-head">
+              <span>Pendientes</span>
+              <span class="count" id="pendingCount">0</span>
+            </header>
+            <div class="col-body" id="pendingList"></div>
+          </section>
+
+          <section class="column column--ready">
+            <header class="col-head">
+              <span>Listos</span>
+              <span class="count" id="readyCount">0</span>
+            </header>
+            <div class="col-body" id="readyList"></div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <div class="modal" id="orderModal" hidden>
+    <div class="modal-card" id="modalCard">
+      <header class="modal-head" id="modalHead">
+        <div>
+          <h2 id="modalName">—</h2>
+          <p id="modalAddress">—</p>
+        </div>
+        <button class="modal-x" type="button" id="modalClose" aria-label="Cerrar">✕</button>
+      </header>
+      <div class="modal-body">
+        <div class="modal-grid">
+          <div><span>Entrega</span><b id="modalTime">—</b></div>
+          <div><span>Teléfono</span><b id="modalPhone">—</b></div>
+        </div>
+        <h3>Resumen del pedido</h3>
+        <div id="modalItems"></div>
+        <div class="modal-total"><span>Total</span><b id="modalTotal">—</b></div>
+        <h3>Nota interna</h3>
+        <p class="note" id="modalNote">Sin nota interna.</p>
+        <h3>Historial</h3>
+        <ul class="timeline" id="modalTimeline"></ul>
+        <div class="modal-actions">
+          <button class="btn-ghost" type="button" id="modalClose2">Cerrar</button>
+          <button class="btn-primary" type="button" id="modalReady">Marcar listo</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">Pedido actualizado</div>
+
+  <script src="shell.js"></script>
+  <script>
+    (function () {
+      "use strict";
+
+      const money = (n) => n.toLocaleString("es-ES") + " CUP";
+      const totalOf = (items) => items.reduce((sum, i) => sum + i.qty * i.price, 0);
+
+      const initialPending = [
+        {
+          id: "1042", name: "Carlos", address: "Calle 10 #45, Centro", phone: "+53 5 111 2233",
+          time: "22:30", status: "pending",
+          items: [{ qty: 2, name: "Hamburguesa BBQ", price: 650 }, { qty: 1, name: "Refresco de Cola", price: 100 }],
+          note: "Llamar al llegar.", timeline: ["Pedido creado · 22:12"],
+        },
+        {
+          id: "1041", name: "Marta", address: "Ave. 26 #12, Vedado", phone: "+53 5 222 3344",
+          time: "22:45", status: "pending",
+          items: [{ qty: 2, name: "Combo Roll Variado", price: 850 }],
+          note: "Sin salsa de soja.", timeline: ["Pedido creado · 22:05"],
+        },
+      ];
+
+      const initialReady = [
+        {
+          id: "1040", name: "Luis", address: "Calle 8 #3, Plaza", phone: "+53 5 333 4455",
+          time: "22:10", status: "ready",
+          items: [{ qty: 1, name: "Ajiaco", price: 450 }, { qty: 1, name: "Flan de Coco", price: 250 }],
+          note: "", timeline: ["Pedido creado · 21:40", "Marcado como listo · 22:02"],
+        },
+        {
+          id: "1039", name: "Ana", address: "Calle 1 #7, Marianao", phone: "+53 5 444 5566",
+          time: "21:55", status: "ready",
+          items: [{ qty: 1, name: "Arroz con Pollo", price: 420 }],
+          note: "", timeline: ["Pedido creado · 21:25", "Marcado como listo · 21:48"],
+        },
+      ];
+
+      let pending = [];
+      let ready = [];
+      let current = null;
+
+      const pendingList = document.getElementById("pendingList");
+      const readyList = document.getElementById("readyList");
+      const pendingCount = document.getElementById("pendingCount");
+      const readyCount = document.getElementById("readyCount");
+      const modal = document.getElementById("orderModal");
+      const toast = document.getElementById("toast");
+
+      const empty = `<div class="empty-state">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+        <div>Sin pedidos</div>
+      </div>`;
+
+      function card(o, isReady) {
+        const items = o.items.map((i) => `${i.qty}× ${i.name}`).join(" · ");
+        const actions = isReady
+          ? `<button class="icon-btn icon-btn--restore" type="button" data-action="restore" data-id="${o.id}" title="Volver a pendientes">↺</button>
+             <button class="icon-btn icon-btn--cancel" type="button" data-action="cancel" data-id="${o.id}" title="Cancelar">✕</button>`
+          : `<button class="icon-btn icon-btn--ready" type="button" data-action="ready" data-id="${o.id}" title="Marcar como listo">✓</button>
+             <button class="icon-btn icon-btn--edit" type="button" data-action="edit" data-id="${o.id}" title="Editar">✎</button>
+             <button class="icon-btn icon-btn--cancel" type="button" data-action="cancel" data-id="${o.id}" title="Cancelar">✕</button>`;
+
+        return `<article class="order-card${isReady ? " order-card--ready" : ""}${o.isNew ? " order-card--new" : ""}" data-id="${o.id}">
+          <div class="order-actions">${actions}</div>
+          <div class="order-head">
+            <strong>#${o.id} · ${o.name}</strong>
+            ${o.isNew ? '<span class="badge badge-new">Nuevo</span>' : ""}
+          </div>
+          <div class="order-meta"><span>📍 ${o.address}</span><span>📞 ${o.phone}</span></div>
+          <p class="order-items">${items}</p>
+          <div class="order-foot"><span>Entrega <b>${o.time}</b></span><span><b>${money(totalOf(o.items))}</b></span></div>
+        </article>`;
+      }
+
+      function render() {
+        pendingCount.textContent = pending.length;
+        readyCount.textContent = ready.length;
+        pendingList.innerHTML = pending.length ? pending.map((o) => card(o, false)).join("") : empty;
+        readyList.innerHTML = ready.length ? ready.map((o) => card(o, true)).join("") : empty;
+      }
+
+      function showToast(message) {
+        toast.textContent = message;
+        toast.classList.add("show");
+        clearTimeout(showToast.timer);
+        showToast.timer = setTimeout(() => toast.classList.remove("show"), 2400);
+      }
+
+      function openModal(id) {
+        const order = pending.concat(ready).find((o) => o.id === id);
+        if (!order) return;
+        current = order;
+        const isReady = order.status === "ready";
+
+        document.getElementById("modalHead").classList.toggle("ready", isReady);
+        document.getElementById("modalName").textContent = order.name;
+        document.getElementById("modalAddress").textContent = order.address;
+        document.getElementById("modalTime").textContent = order.time;
+        document.getElementById("modalPhone").textContent = order.phone;
+        document.getElementById("modalItems").innerHTML = order.items
+          .map((i) => `<div class="modal-item"><span>${i.qty}× ${i.name}</span><b>${money(i.qty * i.price)}</b></div>`)
+          .join("");
+        document.getElementById("modalTotal").textContent = money(totalOf(order.items));
+        document.getElementById("modalNote").textContent = order.note || "Sin nota interna.";
+        document.getElementById("modalTimeline").innerHTML = (order.timeline || ["Pedido creado"])
+          .map((t) => `<li>${t}</li>`)
+          .join("");
+        document.getElementById("modalReady").hidden = isReady;
+        document.getElementById("modalReady").textContent = "Marcar listo";
+        modal.hidden = false;
+      }
+
+      function closeModal() {
+        modal.hidden = true;
+        current = null;
+      }
+
+      function markReady(id) {
+        const idx = pending.findIndex((o) => o.id === id);
+        if (idx < 0) return;
+        const [order] = pending.splice(idx, 1);
+        order.status = "ready";
+        order.isNew = false;
+        order.timeline = (order.timeline || []).concat("Marcado como listo · ahora");
+        ready.unshift(order);
+        closeModal();
+        render();
+        showToast(`Pedido #${order.id} marcado como listo`);
+        window.parent.postMessage({ type: "order-ready", order }, "*");
+      }
+
+      function restore(id) {
+        const idx = ready.findIndex((o) => o.id === id);
+        if (idx < 0) return;
+        const [order] = ready.splice(idx, 1);
+        order.status = "pending";
+        pending.unshift(order);
+        render();
+        showToast(`Pedido #${order.id} devuelto a pendientes`);
+      }
+
+      function addOrder(order) {
+        if (pending.concat(ready).some((o) => o.id === order.id)) return;
+        pending.unshift({ ...order, status: "pending", isNew: true, timeline: ["Pedido creado · ahora"] });
+        render();
+        showToast(`Nuevo pedido #${order.id} · ${order.name}`);
+        pendingList.scrollTop = 0;
+      }
+
+      function handleClick(event) {
+        const action = event.target.closest("[data-action]");
+        if (action) {
+          event.stopPropagation();
+          const id = action.dataset.id;
+          if (action.dataset.action === "ready") markReady(id);
+          else if (action.dataset.action === "restore") restore(id);
+          else if (action.dataset.action === "cancel") showToast("En la demo solo simulamos marcar listo.");
+          else showToast("Edición no disponible en la demo.");
+          return;
+        }
+
+        const cardEl = event.target.closest(".order-card");
+        if (cardEl) openModal(cardEl.dataset.id);
+      }
+
+      pendingList.addEventListener("click", handleClick);
+      readyList.addEventListener("click", handleClick);
+      document.getElementById("modalClose").addEventListener("click", closeModal);
+      document.getElementById("modalClose2").addEventListener("click", closeModal);
+      document.getElementById("modalReady").addEventListener("click", () => current && markReady(current.id));
+      modal.addEventListener("click", (event) => {
+        if (event.target === modal) closeModal();
+      });
+
+      document.querySelector("[data-fake='nuevo']").addEventListener("click", () => {
+        showToast("En la demo el pedido entra por WhatsApp.");
+      });
+
+      window.addEventListener("message", (event) => {
+        const data = event.data || {};
+
+        if (data.type === "new-order" && data.order) addOrder(data.order);
+
+        if (data.type === "state" && data.order) {
+          const exists = pending.concat(ready).some((o) => o.id === data.order.id);
+          if (!exists) {
+            if (data.ready) ready.unshift({ ...data.order, status: "ready", isNew: false });
+            else pending.unshift({ ...data.order, status: "pending", isNew: true, timeline: ["Pedido creado · ahora"] });
+            render();
+          }
+        }
+
+        if (data.type === "reset") {
+          pending = initialPending.map((o) => ({ ...o, items: o.items.slice(), timeline: o.timeline.slice() }));
+          ready = initialReady.map((o) => ({ ...o, items: o.items.slice(), timeline: o.timeline.slice() }));
+          closeModal();
+          render();
+        }
+      });
+
+      // Estado inicial + aviso al padre de que la vista está lista
+      pending = initialPending.map((o) => ({ ...o, items: o.items.slice(), timeline: o.timeline.slice() }));
+      ready = initialReady.map((o) => ({ ...o, items: o.items.slice(), timeline: o.timeline.slice() }));
+      render();
+      window.parent.postMessage({ type: "frame-ready", view: "pedidos" }, "*");
+    })();
+  </script>
+</body>
+</html>

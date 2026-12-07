@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=1280" />
+  <title>Clientes · demo</title>
+  <link rel="stylesheet" href="demo.css" />
+</head>
+<body data-view="clientes">
+  <div class="app">
+    <aside class="sidebar" id="app-sidebar"></aside>
+    <div class="main">
+      <header class="topbar" id="app-topbar"></header>
+      <main class="content">
+        <div class="page-head">
+          <div class="page-title">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm-8 0a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm0 2c-2.3 0-7 1.2-7 3.5V19h14v-2.5C15 14.2 10.3 13 8 13zm8 0c-.3 0-.6 0-1 .1 1.2.8 2 1.9 2 3.4V19h6v-2.5c0-2.3-4.7-3.5-7-3.5z"/></svg>
+            <h1>Clientes</h1>
+          </div>
+          <button class="btn-primary" type="button">+ Nuevo cliente</button>
+        </div>
+
+        <div class="toolbar">
+          <div class="search">🔍 Buscar por nombre o teléfono…</div>
+          <div class="filters"><span class="filter">6 clientes</span></div>
+        </div>
+
+        <div class="table-card">
+          <table>
+            <thead><tr><th>Cliente</th><th>Teléfono</th><th>Dirección</th><th>Pedidos</th><th>Contacto</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Jenn</strong></td><td><span class="chip-phone">📞 +53 5 550 0100</span></td><td class="muted">Calle 23 #123, Vedado</td><td class="num">1</td><td><a class="pill" href="https://wa.me/5355500100" target="_blank" rel="noopener">WhatsApp</a></td></tr>
+              <tr><td><strong>Rafael</strong></td><td><span class="chip-phone">📞 +53 5 949 7049</span></td><td class="muted">Calle 100 entre 35 y 37, Marianao</td><td class="num">4</td><td><a class="pill" href="https://wa.me/5359497049" target="_blank" rel="noopener">WhatsApp</a></td></tr>
+              <tr><td><strong>Carlos</strong></td><td><span class="chip-phone">📞 +53 5 111 2233</span></td><td class="muted">Calle 10 #45, Centro</td><td class="num">3</td><td><a class="pill" href="https://wa.me/5351112233" target="_blank" rel="noopener">WhatsApp</a></td></tr>
+              <tr><td><strong>Marta</strong></td><td><span class="chip-phone">📞 +53 5 222 3344</span></td><td class="muted">Ave. 26 #12, Vedado</td><td class="num">2</td><td><a class="pill" href="https://wa.me/5352223344" target="_blank" rel="noopener">WhatsApp</a></td></tr>
+              <tr><td><strong>Luis</strong></td><td><span class="chip-phone">📞 +53 5 333 4455</span></td><td class="muted">Calle 8 #3, Plaza</td><td class="num">5</td><td><a class="pill" href="https://wa.me/5353334455" target="_blank" rel="noopener">WhatsApp</a></td></tr>
+              <tr><td><strong>Ana</strong></td><td><span class="chip-phone">📞 +53 5 444 5566</span></td><td class="muted">Calle 1 #7, Marianao</td><td class="num">1</td><td><a class="pill" href="https://wa.me/5354445566" target="_blank" rel="noopener">WhatsApp</a></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </main>
+    </div>
+  </div>
+  <script src="shell.js"></script>
+</body>
+</html>

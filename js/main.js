@@ -109,75 +109,189 @@
     });
   }
 
-    // ── Demo real: video del panel con capítulos ──
-  const demoVideo = document.getElementById("demoVideo");
-  if (demoVideo) {
-    const tabs = Array.from(document.querySelectorAll(".demo__tab"));
+      // ── Demo interactiva: iframes + conversación ──
+  const demo = document.getElementById("demo-app");
+  if (demo) {
+    const viewport = document.getElementById("demoViewport");
+    const frames = {};
+    demo.querySelectorAll(".demo__frame").forEach((frame) => {
+      frames[frame.dataset.view] = frame;
+    });
+    const tabs = Array.from(demo.querySelectorAll(".demo__tab"));
     const caption = document.getElementById("demoCaption");
-    const progress = document.getElementById("demoProgress");
-    const playBtn = document.getElementById("demoPlay");
-    const captions = [
-      "Un pedido real: llega por WhatsApp y entra al panel con nombre, dirección y detalle.",
-      "El detalle completo: productos, total, dirección y nota interna del equipo.",
-      "Cocina lo marca listo. El pedido sale de pendientes y queda en el historial.",
-      "El resumen real: ventas, ticket promedio y los platos más vendidos del día.",
-    ];
-    let active = 0;
+    const url = document.getElementById("demoUrl");
+    const badge = document.getElementById("demoBadge");
+    const chat = document.getElementById("demoChat");
+    const resetBtn = document.getElementById("demoReset");
 
-    const setActive = (index) => {
-      active = index;
-      tabs.forEach((tab, i) => {
-        const on = i === index;
+    const order = {
+      id: "1043",
+      name: "Jenn",
+      address: "Calle 23 #123, Vedado",
+      phone: "+53 5 550 0100",
+      time: "22:59",
+      items: [
+        { qty: 2, name: "Combo Roll Variado", price: 850 },
+        { qty: 1, name: "Refresco de Cola", price: 100 },
+      ],
+    };
+
+    const state = { created: false, ready: false };
+    const paths = { pedidos: "pedidos", resumen: "resumen", menu: "productos", clientes: "clientes" };
+    const captions = {
+      pedidos: "El cliente pide por WhatsApp y el pedido entra al panel. Ábrelo o pulsa el check verde para pasarlo a Listos.",
+      resumen: "Cuando un pedido pasa a listo, la venta entra al resumen del día.",
+      menu: "El bot responde con este menú: productos, precios y disponibilidad.",
+      clientes: "Cada cliente que escribe queda con su historial y su teléfono.",
+    };
+    let active = "pedidos";
+    let started = false;
+    let runToken = 0;
+
+    const setScale = () => {
+      if (!viewport) return;
+      viewport.style.setProperty("--demo-scale", (viewport.clientWidth / 1280).toFixed(4));
+    };
+    if (viewport && "ResizeObserver" in window) {
+      new ResizeObserver(setScale).observe(viewport);
+    }
+    setScale();
+
+    const post = (view, message) => {
+      const frame = frames[view];
+      if (frame && frame.contentWindow) frame.contentWindow.postMessage(message, "*");
+    };
+    const ensure = (view) => {
+      const frame = frames[view];
+      if (frame && !frame.getAttribute("src")) frame.src = frame.dataset.src;
+    };
+    const sendState = (view) => {
+      if (view === "pedidos" && state.created) {
+        post("pedidos", { type: "state", order, ready: state.ready });
+      }
+      if (view === "resumen" && state.ready) {
+        post("resumen", { type: "order-ready", order });
+      }
+    };
+    const select = (view, userClick) => {
+      active = view;
+      ensure(view);
+      Object.entries(frames).forEach(([name, frame]) => {
+        frame.hidden = name !== view;
+      });
+      tabs.forEach((tab) => {
+        const on = tab.dataset.view === view;
         tab.classList.toggle("is-active", on);
         tab.setAttribute("aria-selected", String(on));
       });
-      if (caption) caption.textContent = captions[index];
+      if (url) url.textContent = "panel.restoadmin.app/" + paths[view];
+      if (caption) caption.textContent = captions[view];
+      sendState(view);
+      if (userClick && view === "pedidos" && badge) badge.hidden = true;
     };
-
-    const seek = (tab, index) => {
-      const time = Number(tab.dataset.time) || 0;
-      demoVideo.currentTime = time;
-      demoVideo.play().catch(() => {});
-      setActive(index);
-    };
-
-    tabs.forEach((tab, index) => tab.addEventListener("click", () => seek(tab, index)));
-
-    const update = () => {
-      const duration = demoVideo.duration;
-      if (progress) progress.style.width = duration ? (demoVideo.currentTime / duration) * 100 + "%" : "0%";
-    };
-
-    demoVideo.addEventListener("timeupdate", () => {
-      update();
-      let next = 0;
-      tabs.forEach((tab, i) => {
-        if (demoVideo.currentTime >= Number(tab.dataset.time)) next = i;
-      });
-      if (next !== active) setActive(next);
+    tabs.forEach((tab) => {
+      tab.addEventListener("click", () => select(tab.dataset.view, true));
     });
 
-    demoVideo.addEventListener("loadedmetadata", update);
-    demoVideo.addEventListener("play", () => {
-      if (playBtn) playBtn.textContent = "Pausar";
+    window.addEventListener("message", (event) => {
+      const data = event.data || {};
+      if (data.type === "frame-ready" && data.view) sendState(data.view);
+      if (data.type === "order-ready") {
+        state.ready = true;
+        post("resumen", { type: "order-ready", order: data.order || order });
+        if (caption) {
+          caption.textContent = "Listo. El pedido salió de pendientes y la venta ya aparece en el Resumen.";
+        }
+      }
     });
-    demoVideo.addEventListener("pause", () => {
-      if (playBtn) playBtn.textContent = "Reproducir";
-    });
 
-    if (playBtn) {
-      playBtn.addEventListener("click", () => {
-        if (demoVideo.paused) demoVideo.play().catch(() => {});
-        else demoVideo.pause();
-      });
-    }
+    const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+    const addBubble = (from, text) => {
+      if (!chat) return;
+      const bubble = document.createElement("div");
+      bubble.className = "bubble bubble--" + (from === "in" ? "in" : "out");
+      bubble.textContent = text;
+      chat.appendChild(bubble);
+      chat.scrollTop = chat.scrollHeight;
+    };
+    const typing = async (token) => {
+      if (!chat) return;
+      const bubble = document.createElement("div");
+      bubble.className = "bubble bubble--out bubble--typing";
+      bubble.textContent = "• • •";
+      chat.appendChild(bubble);
+      chat.scrollTop = chat.scrollHeight;
+      await wait(700);
+      if (token === runToken) bubble.remove();
+    };
 
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      demoVideo.autoplay = false;
-      demoVideo.pause();
-      if (playBtn) playBtn.textContent = "Reproducir";
-    }
+    const script = [
+      { from: "in", text: "Hola, ¿tienen combos para 2?" },
+      { from: "out", text: "¡Claro! Combo Roll Variado a 850 CUP. ¿Te preparo 2 y un refresco?" },
+      { from: "in", text: "Sí, 2 combos y 1 refresco de cola." },
+      { from: "out", text: "Perfecto. ¿Me confirmas nombre y dirección?" },
+      { from: "in", text: "Jenn, Calle 23 #123, Vedado." },
+      { from: "out", text: "Listo, Jenn. Total 1,800 CUP. ¿Confirmo?" },
+      { from: "in", text: "Sí, dale." },
+      { from: "out", text: "Pedido #1043 confirmado 🍣 Te aviso cuando esté listo." },
+    ];
 
-    update();
+    const runChat = async () => {
+      const token = ++runToken;
+      if (!chat) return;
+      chat.innerHTML = "";
+      await wait(700);
+      for (const message of script) {
+        if (token !== runToken) return;
+        if (message.from === "out") {
+          await typing(token);
+          if (token !== runToken) return;
+        }
+        addBubble(message.from, message.text);
+        await wait(950);
+      }
+      if (token !== runToken) return;
+      onCreated();
+    };
+
+    const onCreated = () => {
+      if (state.created) return;
+      state.created = true;
+      ensure("pedidos");
+      post("pedidos", { type: "new-order", order });
+      select("pedidos");
+      if (badge) badge.hidden = false;
+      if (caption) {
+        caption.textContent = "El pedido de Jenn ya está en el panel. Ábrelo o pulsa el check verde para pasarlo a Listos.";
+      }
+    };
+
+    const reset = () => {
+      runToken++;
+      state.created = false;
+      state.ready = false;
+      post("pedidos", { type: "reset" });
+      post("resumen", { type: "reset" });
+      if (badge) badge.hidden = true;
+      select("pedidos");
+      if (chat) chat.innerHTML = "";
+      started = true;
+      runChat();
+    };
+    if (resetBtn) resetBtn.addEventListener("click", reset);
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting) && !started) {
+          started = true;
+          observer.disconnect();
+          runChat();
+        }
+      },
+      { threshold: 0.3 },
+    );
+    observer.observe(demo);
+
+    select("pedidos");
   }
 })();
