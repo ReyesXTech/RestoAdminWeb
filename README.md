@@ -1,16 +1,28 @@
 # RestoAdmin — Web de marketing
 
-Landing pública del negocio. **No** es la aplicación: es la página que explica el
-producto y capta solicitudes de demo.
+Landing pública del negocio. **No** es la aplicación: explica el producto y capta
+solicitudes de demo.
 
 ## Estructura
 
 ```
-index.html          Página completa (secciones ancladas)
-css/styles.css      Estilos (paleta, tipografía, responsive)
-js/main.js          Nav, animaciones y formulario
-assets/logo.png     Logo
+index.html                     Página completa (secciones ancladas)
+css/styles.css                 Estilos (paleta, tipografía, responsive)
+js/main.js                     Nav, demo, animaciones y formulario
+assets/logo.png                Logo
+assets/demo-restoadmin.webm    Demo real del panel (VP9, Chrome/Firefox)
+assets/demo-restoadmin.mp4     Demo real del panel (H.264, Safari)
+assets/demo-poster.png         Portada del video
 ```
+
+## Demo real
+
+La sección `#demo` no es un mockup: es una **grabación del panel real** (pedido de
+WhatsApp → detalle → cocina lo marca listo → Resumen). Las pestañas hacen `seek` al
+video en los momentos reales; el botón “Ver completo” abre el MP4.
+
+Si se vuelve a grabar, reemplazar los tres assets manteniendo los nombres y los
+tiempos de los capítulos en `data-time` (0.4, 3.2, 5.9, 7.6 s).
 
 ## Verla en local
 
@@ -26,19 +38,22 @@ Luego abrir `http://localhost:8080`.
 
 ## Qué cambiar antes de publicar
 
-1. **Correo de contacto**: en `js/main.js`, constante `CONTACT_EMAIL`
-   (ahora es un Gmail temporal). Cámbialo por el correo del negocio.
-2. **Dominio**: cuando exista, actualizar los enlaces si se mueve de host.
-3. **Precios**: están como referencia ($19 / $39 / $79). Ajustar a la propuesta real.
-4. **Testimonios**: no se incluyeron para no inventar clientes. Añadir cuando existan.
+1. **API del formulario**: en `js/main.js`, `API_URL` (hoy apunta a
+   `http://localhost:5000/api/tenant-requests`). Cambiarla por el dominio real y
+   permitir CORS en el backend. Si falla, el formulario cae a `mailto`.
+2. **Correo de contacto**: `CONTACT_EMAIL` (hoy un Gmail temporal).
+3. **Precios**: son de referencia ($19 / $39 / $79); ajustar a la propuesta real.
+4. **Dominio**: actualizar `og:url`/canonical cuando exista.
 
-## Publicación (cuando toque)
+No se incluyeron testimonios para no inventar clientes.
 
-Es estática: sirve para Netlify, Vercel, Cloudflare Pages o GitHub Pages.
-Sin build, sin dependencias.
+## Publicación
 
-## Notas de diseño
+Es estática: Netlify, Vercel, Cloudflare Pages o GitHub Pages. Sin build ni
+dependencias. El video se sirve desde `assets/`.
 
-- Paleta noche + dorado, tipografía Fraunces (títulos) e Inter (texto).
-- Todo el mockup (móvil y panel) es HTML/CSS: no hay imágenes externas que se rompan.
-- Respeta `prefers-reduced-motion`.
+## Notas
+
+- Paleta noche + dorado; Fraunces (títulos) e Inter (texto).
+- El teléfono del hero es HTML/CSS; la demo es video real.
+- Respeta `prefers-reduced-motion` (la demo no se autoplaya).

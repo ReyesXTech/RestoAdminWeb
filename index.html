@@ -33,7 +33,7 @@
       <nav class="nav__links" aria-label="Principal">
         <a href="#ventajas">Ventajas</a>
         <a href="#como-funciona">Cómo funciona</a>
-        <a href="#producto">El panel</a>
+        <a href="#demo">Demo</a>
         <a href="#precios">Precios</a>
         <a href="#faq">Preguntas</a>
       </nav>
@@ -69,7 +69,7 @@
 
           <div class="hero__actions">
             <a class="btn btn--accent" href="#contacto">Solicitar demo</a>
-            <a class="btn btn--ghost" href="#como-funciona">Ver cómo funciona</a>
+            <a class="btn btn--ghost" href="#demo">Probar demo</a>
           </div>
 
           <ul class="hero__points">
@@ -217,76 +217,73 @@
       </div>
     </section>
 
-    <!-- ══════════ PRODUCTO ══════════ -->
-    <section class="section" id="producto">
-      <div class="container product">
-        <div class="product__copy reveal">
-          <span class="eyebrow">El panel</span>
-          <h2 class="section__title">Todo lo que pasa,<br />en una sola pantalla.</h2>
-          <p class="section__lead">
-            Pedidos pendientes, listos y cancelados; historial; menú; usuarios y roles.
-            Sin hojas de cálculo y sin cuadernos.
-          </p>
+    <!-- ══════════ DEMO INTERACTIVA ══════════ -->
+    <section class="section" id="demo">
+      <div class="container">
+        <header class="section__head reveal">
+          <span class="eyebrow">Demo en vivo</span>
+          <h2 class="section__title">Un pedido, de WhatsApp<br />a la cocina.</h2>
+          <p class="section__lead">Toca un paso y el video salta a ese momento. Es una grabación real del panel: el pedido, el detalle, cocina y el resumen, sin mockups.</p>
+        </header>
 
-          <ul class="checklist">
-            <li><span>✓</span> Pedidos en vivo con su estado</li>
-            <li><span>✓</span> Menú y precios editables al instante</li>
-            <li><span>✓</span> Usuarios con permisos (admin y operarios)</li>
-            <li><span>✓</span> Cada restaurante, aislado del resto</li>
-          </ul>
-
-          <a class="btn btn--accent" href="#contacto">Quiero verlo</a>
-        </div>
-
-        <!-- Mockup del panel -->
-        <div class="dashboard reveal" aria-label="Ejemplo del panel de pedidos">
-          <div class="dashboard__bar">
-            <span class="dot dot--red"></span><span class="dot dot--yellow"></span><span class="dot dot--green"></span>
-            <span class="dashboard__url">panel.restoadmin.app</span>
+                <div class="demo reveal" id="demo-app">
+          <div class="demo__tabs" role="tablist" aria-label="Momentos de la demo">
+            <button class="demo__tab is-active" type="button" role="tab" data-time="0.4" aria-selected="true">
+              <span class="demo__tab-num">01</span> El pedido entra
+            </button>
+            <button class="demo__tab" type="button" role="tab" data-time="3.2" aria-selected="false">
+              <span class="demo__tab-num">02</span> El detalle
+            </button>
+            <button class="demo__tab" type="button" role="tab" data-time="5.9" aria-selected="false">
+              <span class="demo__tab-num">03</span> Cocina lo marca
+            </button>
+            <button class="demo__tab" type="button" role="tab" data-time="7.6" aria-selected="false">
+              <span class="demo__tab-num">04</span> Resumen del día
+            </button>
           </div>
 
-          <div class="dashboard__body">
-            <aside class="dashboard__side">
-              <div class="side__brand">RestoAdmin</div>
-              <div class="side__item side__item--active">Pedidos</div>
-              <div class="side__item">Historial</div>
-              <div class="side__item">Productos</div>
-              <div class="side__item">Usuarios</div>
-            </aside>
+          <div class="demo__browser">
+            <div class="demo__chrome">
+              <span class="dot dot--red"></span><span class="dot dot--yellow"></span><span class="dot dot--green"></span>
+              <span class="demo__url">panel.restoadmin.app/pedidos</span>
+              <span class="demo__real">● Grabado del panel real</span>
+            </div>
 
-            <div class="dashboard__main">
-              <div class="dash__head">
-                <h3>Pedidos pendientes</h3>
-                <span class="pill">En vivo</span>
-              </div>
+            <div class="demo__video-wrap">
+              <video
+                id="demoVideo"
+                class="demo__video"
+                autoplay
+                muted
+                loop
+                playsinline
+                preload="metadata"
+                poster="assets/demo-poster.png"
+              >
+                <source src="assets/demo-restoadmin.webm" type="video/webm" />
+                <source src="assets/demo-restoadmin.mp4" type="video/mp4" />
+                Tu navegador no soporta video.
+              </video>
+            </div>
+          </div>
 
-              <div class="order">
-                <div>
-                  <strong>#1042 · Jenn</strong>
-                  <span>1× Combate para 2 · Sopa · Ensalada</span>
-                </div>
-                <span class="badge badge--new">Nuevo</span>
-              </div>
-              <div class="order">
-                <div>
-                  <strong>#1041 · Areku</strong>
-                  <span>2× California roll · Refresco</span>
-                </div>
-                <span class="badge badge--cook">En cocina</span>
-              </div>
-              <div class="order">
-                <div>
-                  <strong>#1040 · Ada</strong>
-                  <span>1× Pizza familiar · 4× Refresco</span>
-                </div>
-                <span class="badge badge--ready">Listo</span>
-              </div>
+          <div class="demo__foot">
+            <p class="demo__caption" id="demoCaption" aria-live="polite">
+              Un pedido real: llega por WhatsApp y entra al panel con nombre, dirección y detalle.
+            </p>
+            <div class="demo__controls">
+              <button class="demo__replay" id="demoPlay" type="button">Pausar</button>
+              <div class="demo__progress" aria-hidden="true"><span id="demoProgress"></span></div>
+              <a class="demo__open" href="assets/demo-restoadmin.mp4" target="_blank" rel="noopener">Ver completo</a>
             </div>
           </div>
         </div>
+<div class="demo__cta reveal">
+          <p>¿Quieres verlo con tu menú y tus precios?</p>
+          <a class="btn btn--accent" href="#contacto">Solicitar demo</a>
+        </div>
       </div>
     </section>
-
     <!-- ══════════ COMPARATIVA ══════════ -->
     <section class="section section--alt">
       <div class="container">

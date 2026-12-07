@@ -108,4 +108,76 @@
       }
     });
   }
+
+    // ── Demo real: video del panel con capítulos ──
+  const demoVideo = document.getElementById("demoVideo");
+  if (demoVideo) {
+    const tabs = Array.from(document.querySelectorAll(".demo__tab"));
+    const caption = document.getElementById("demoCaption");
+    const progress = document.getElementById("demoProgress");
+    const playBtn = document.getElementById("demoPlay");
+    const captions = [
+      "Un pedido real: llega por WhatsApp y entra al panel con nombre, dirección y detalle.",
+      "El detalle completo: productos, total, dirección y nota interna del equipo.",
+      "Cocina lo marca listo. El pedido sale de pendientes y queda en el historial.",
+      "El resumen real: ventas, ticket promedio y los platos más vendidos del día.",
+    ];
+    let active = 0;
+
+    const setActive = (index) => {
+      active = index;
+      tabs.forEach((tab, i) => {
+        const on = i === index;
+        tab.classList.toggle("is-active", on);
+        tab.setAttribute("aria-selected", String(on));
+      });
+      if (caption) caption.textContent = captions[index];
+    };
+
+    const seek = (tab, index) => {
+      const time = Number(tab.dataset.time) || 0;
+      demoVideo.currentTime = time;
+      demoVideo.play().catch(() => {});
+      setActive(index);
+    };
+
+    tabs.forEach((tab, index) => tab.addEventListener("click", () => seek(tab, index)));
+
+    const update = () => {
+      const duration = demoVideo.duration;
+      if (progress) progress.style.width = duration ? (demoVideo.currentTime / duration) * 100 + "%" : "0%";
+    };
+
+    demoVideo.addEventListener("timeupdate", () => {
+      update();
+      let next = 0;
+      tabs.forEach((tab, i) => {
+        if (demoVideo.currentTime >= Number(tab.dataset.time)) next = i;
+      });
+      if (next !== active) setActive(next);
+    });
+
+    demoVideo.addEventListener("loadedmetadata", update);
+    demoVideo.addEventListener("play", () => {
+      if (playBtn) playBtn.textContent = "Pausar";
+    });
+    demoVideo.addEventListener("pause", () => {
+      if (playBtn) playBtn.textContent = "Reproducir";
+    });
+
+    if (playBtn) {
+      playBtn.addEventListener("click", () => {
+        if (demoVideo.paused) demoVideo.play().catch(() => {});
+        else demoVideo.pause();
+      });
+    }
+
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      demoVideo.autoplay = false;
+      demoVideo.pause();
+      if (playBtn) playBtn.textContent = "Reproducir";
+    }
+
+    update();
+  }
 })();
