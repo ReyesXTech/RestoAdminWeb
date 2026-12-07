@@ -49,31 +49,63 @@
   const year = document.getElementById("year");
   if (year) year.textContent = new Date().getFullYear();
 
-  // ── Formulario: abre el correo con los datos listos ──
-  // Cambia CONTACT_EMAIL por el correo real del negocio cuando lo tengas.
+  // ── Formulario: envía la solicitud al backend ──
+  // Cambia API_URL y CONTACT_EMAIL cuando la web tenga su dominio definitivo.
+  const API_URL = "http://localhost:5000/api/tenant-requests";
   const CONTACT_EMAIL = "rafa.ale.reyes.trabajo@gmail.com";
   const form = document.getElementById("demoForm");
   if (form) {
-    form.addEventListener("submit", (event) => {
+    form.addEventListener("submit", async (event) => {
       event.preventDefault();
       if (!form.reportValidity()) return;
 
       const data = new FormData(form);
-      const restaurante = String(data.get("restaurante") || "").trim();
-      const subject = `Solicitud de demo — ${restaurante || "RestoAdmin"}`;
-      const body = [
-        `Nombre: ${data.get("nombre") || ""}`,
-        `Restaurante: ${restaurante}`,
-        `WhatsApp: ${data.get("telefono") || ""}`,
-        "",
-        `Mensaje: ${data.get("mensaje") || "(sin mensaje)"}`,
-      ].join("\n");
-
-      window.location.href =
-        `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      const payload = {
+        restaurantName: String(data.get("restaurante") || "").trim(),
+        contactName: String(data.get("nombre") || "").trim(),
+        email: String(data.get("email") || "").trim(),
+        phone: String(data.get("telefono") || "").trim(),
+        message: String(data.get("mensaje") || "").trim() || null,
+      };
 
       const note = form.querySelector(".form__note");
-      if (note) note.textContent = "Se abrió tu correo. Si no, escríbenos a " + CONTACT_EMAIL;
+      const button = form.querySelector('button[type="submit"]');
+      if (button) button.disabled = true;
+
+      try {
+        const response = await fetch(API_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        });
+
+        if (!response.ok) throw new Error("HTTP " + response.status);
+
+        form.reset();
+        if (note) {
+          note.textContent = "¡Solicitud enviada! Te contactamos en menos de 24 h.";
+          note.classList.add("form__ok");
+        }
+      } catch {
+        // Si el backend no está accesible (por ejemplo, la web aún no tiene
+        // dominio ni CORS), se abre el correo con los datos como respaldo.
+        const subject = `Solicitud de demo — ${payload.restaurantName || "RestoAdmin"}`;
+        const body = [
+          `Nombre: ${payload.contactName}`,
+          `Restaurante: ${payload.restaurantName}`,
+          `Email: ${payload.email}`,
+          `WhatsApp: ${payload.phone}`,
+          "",
+          `Mensaje: ${payload.message || "(sin mensaje)"}`,
+        ].join("\n");
+
+        window.location.href =
+          `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+
+        if (note) note.textContent = "No se pudo enviar desde aquí. Se abrió tu correo; si no, escríbenos a " + CONTACT_EMAIL;
+      } finally {
+        if (button) button.disabled = false;
+      }
     });
   }
 })();
