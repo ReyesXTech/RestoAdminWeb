@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RestoAdmin — Tu restaurante atiende solo por WhatsApp, 24/7</title>
+  <meta name="description" content="RestoAdmin responde por WhatsApp, toma pedidos y los deja en tu panel en tiempo real. Tu restaurante vende 24/7, incluso cuando está cerrado." />
+  <meta name="theme-color" content="#0B0F14" />
+
+  <meta property="og:title" content="RestoAdmin — Pedidos por WhatsApp 24/7" />
+  <meta property="og:description" content="El bot que atiende, toma pedidos y te los deja en el panel. Sin apps para el cliente y sin perder un mensaje." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="assets/logo.png" />
+
+  <link rel="icon" type="image/png" href="assets/logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <script>document.documentElement.classList.add("js");</script>
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <!-- ══════════ NAV ══════════ -->
+  <header class="nav" id="nav">
+    <div class="container nav__inner">
+      <a class="brand" href="#inicio" aria-label="RestoAdmin, inicio">
+        <img src="assets/logo.png" alt="" class="brand__logo" />
+        <span class="brand__name">RestoAdmin</span>
+      </a>
+
+      <nav class="nav__links" aria-label="Principal">
+        <a href="#ventajas">Ventajas</a>
+        <a href="#como-funciona">Cómo funciona</a>
+        <a href="#producto">El panel</a>
+        <a href="#precios">Precios</a>
+        <a href="#faq">Preguntas</a>
+      </nav>
+
+      <a class="btn btn--small btn--accent" href="#contacto">Solicitar demo</a>
+
+      <button class="nav__toggle" id="navToggle" aria-label="Abrir menú" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="contenido">
+
+    <!-- ══════════ HERO ══════════ -->
+    <section class="hero" id="inicio">
+      <div class="hero__glow hero__glow--a" aria-hidden="true"></div>
+      <div class="hero__glow hero__glow--b" aria-hidden="true"></div>
+
+      <div class="container hero__grid">
+        <div class="hero__copy reveal">
+          <span class="eyebrow">Para restaurantes que no pueden perder un pedido</span>
+
+          <h1 class="hero__title">
+            Tu restaurante atiende por WhatsApp
+            <em>24/7</em>, incluso cuando estás cerrado.
+          </h1>
+
+          <p class="hero__lead">
+            RestoAdmin responde a tus clientes, toma el pedido y te lo deja listo en el panel.
+            Sin apps, sin llamadas perdidas y sin que tengas que estar pendiente del teléfono.
+          </p>
+
+          <div class="hero__actions">
+            <a class="btn btn--accent" href="#contacto">Solicitar demo</a>
+            <a class="btn btn--ghost" href="#como-funciona">Ver cómo funciona</a>
+          </div>
+
+          <ul class="hero__points">
+            <li><span aria-hidden="true">✓</span> Funciona con tu número de WhatsApp actual</li>
+            <li><span aria-hidden="true">✓</span> Tus clientes no instalan nada</li>
+            <li><span aria-hidden="true">✓</span> Pedidos en tiempo real en tu panel</li>
+          </ul>
+        </div>
+
+        <!-- Mockup del móvil con una conversación -->
+        <div class="hero__visual reveal" aria-label="Ejemplo de conversación por WhatsApp">
+          <div class="phone">
+            <div class="phone__notch" aria-hidden="true"></div>
+            <div class="phone__screen">
+              <div class="chat__head">
+                <div class="chat__avatar">R</div>
+                <div>
+                  <strong>Rei Sushi</strong>
+                  <span>en línea · responde al instante</span>
+                </div>
+              </div>
+
+              <div class="chat__body">
+                <div class="bubble bubble--in">Hola, ¿tienen sushi para dos?</div>
+                <div class="bubble bubble--out">
+                  ¡Claro! Tenemos el combate para 2 🍣 ¿Te lo preparo con sopa y ensalada?
+                </div>
+                <div class="bubble bubble--in">Sí, perfecto. ¿Cuánto es?</div>
+                <div class="bubble bubble--out">
+                  Son <strong>$12.900</strong>. ¿Te lo envío a tu dirección de siempre?
+                </div>
+                <div class="bubble bubble--in">Sí, gracias 🙌</div>
+                <div class="bubble bubble--out bubble--typing">
+                  <span></span><span></span><span></span>
+                </div>
+              </div>
+
+              <div class="chat__input" aria-hidden="true">Escribe un mensaje…</div>
+            </div>
+          </div>
+
+          <div class="float-card float-card--order">
+            <span class="float-card__dot"></span>
+            <div>
+              <strong>Pedido #1042</strong>
+              <span>Confirmado · hace 1 min</span>
+            </div>
+          </div>
+
+          <div class="float-card float-card--time">
+            <strong>3 s</strong>
+            <span>tiempo de respuesta</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════ STATS ══════════ -->
+    <section class="stats" aria-label="Cifras del sistema">
+      <div class="container stats__grid">
+        <div class="stat reveal"><strong>24/7</strong><span>Atiende sin parar</span></div>
+        <div class="stat reveal"><strong>&lt; 5 s</strong><span>Para responder</span></div>
+        <div class="stat reveal"><strong>0</strong><span>Apps que instalar</span></div>
+        <div class="stat reveal"><strong>1</strong><span>Panel para todo</span></div>
+      </div>
+    </section>
+
+    <!-- ══════════ VENTAJAS ══════════ -->
+    <section class="section" id="ventajas">
+      <div class="container">
+        <header class="section__head reveal">
+          <span class="eyebrow">Por qué funciona</span>
+          <h2 class="section__title">Menos mensajes sin responder.<br />Más pedidos que entran solos.</h2>
+          <p class="section__lead">
+            El bot atiende lo repetitivo —saludos, precios, horarios, pedidos— y tú solo
+            apareces cuando de verdad hace falta.
+          </p>
+        </header>
+
+        <div class="cards">
+          <article class="card reveal">
+            <div class="card__icon">🌙</div>
+            <h3>Nunca duerme</h3>
+            <p>Viernes a la 1 a. m., domingo, feriado. Tu WhatsApp sigue respondiendo y tomando pedidos mientras el local está cerrado.</p>
+          </article>
+
+          <article class="card reveal">
+            <div class="card__icon">⚡</div>
+            <h3>Responde en segundos</h3>
+            <p>Se acabaron los “hola, ¿estás?” sin respuesta. El cliente recibe contestación inmediata y no se va a la competencia.</p>
+          </article>
+
+          <article class="card reveal">
+            <div class="card__icon">📱</div>
+            <h3>El cliente no instala nada</h3>
+            <p>No hay app, no hay registro, no hay fricción. Escribe por WhatsApp como siempre y el pedido entra.</p>
+          </article>
+
+          <article class="card reveal">
+            <div class="card__icon">🧾</div>
+            <h3>Pedidos en tiempo real</h3>
+            <p>El pedido aparece en tu panel al instante, ordenado y sin repetir la conversación a mano.</p>
+          </article>
+
+          <article class="card reveal">
+            <div class="card__icon">🍽️</div>
+            <h3>Tu menú, siempre al día</h3>
+            <p>Cambias un precio o agotas un plato y el bot lo sabe al momento. Nunca más “eso se acabó”.</p>
+          </article>
+
+          <article class="card reveal">
+            <div class="card__icon">🏪</div>
+            <h3>Uno o varios locales</h3>
+            <p>Cada restaurante con su WhatsApp, su menú y sus pedidos, aislados. Un panel para verlos todos.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════ CÓMO FUNCIONA ══════════ -->
+    <section class="section section--alt" id="como-funciona">
+      <div class="container">
+        <header class="section__head reveal">
+          <span class="eyebrow">En 3 pasos</span>
+          <h2 class="section__title">De “¿me escribes?” a pedido confirmado.</h2>
+        </header>
+
+        <ol class="steps">
+          <li class="step reveal">
+            <span class="step__num">01</span>
+            <h3>Conecta tu WhatsApp</h3>
+            <p>Escaneas un QR desde tu teléfono, igual que WhatsApp Web. Tu número sigue siendo tuyo.</p>
+          </li>
+          <li class="step reveal">
+            <span class="step__num">02</span>
+            <h3>Carga tu menú</h3>
+            <p>Productos, precios, categorías y fotos. El bot aprende qué ofreces y cuánto cuesta.</p>
+          </li>
+          <li class="step reveal">
+            <span class="step__num">03</span>
+            <h3>El bot atiende y tú cocinas</h3>
+            <p>Responde, arma el pedido y te lo entrega. Tú solo revisas y preparas.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ══════════ PRODUCTO ══════════ -->
+    <section class="section" id="producto">
+      <div class="container product">
+        <div class="product__copy reveal">
+          <span class="eyebrow">El panel</span>
+          <h2 class="section__title">Todo lo que pasa,<br />en una sola pantalla.</h2>
+          <p class="section__lead">
+            Pedidos pendientes, listos y cancelados; historial; menú; usuarios y roles.
+            Sin hojas de cálculo y sin cuadernos.
+          </p>
+
+          <ul class="checklist">
+            <li><span>✓</span> Pedidos en vivo con su estado</li>
+            <li><span>✓</span> Menú y precios editables al instante</li>
+            <li><span>✓</span> Usuarios con permisos (admin y operarios)</li>
+            <li><span>✓</span> Cada restaurante, aislado del resto</li>
+          </ul>
+
+          <a class="btn btn--accent" href="#contacto">Quiero verlo</a>
+        </div>
+
+        <!-- Mockup del panel -->
+        <div class="dashboard reveal" aria-label="Ejemplo del panel de pedidos">
+          <div class="dashboard__bar">
+            <span class="dot dot--red"></span><span class="dot dot--yellow"></span><span class="dot dot--green"></span>
+            <span class="dashboard__url">panel.restoadmin.app</span>
+          </div>
+
+          <div class="dashboard__body">
+            <aside class="dashboard__side">
+              <div class="side__brand">RestoAdmin</div>
+              <div class="side__item side__item--active">Pedidos</div>
+              <div class="side__item">Historial</div>
+              <div class="side__item">Productos</div>
+              <div class="side__item">Usuarios</div>
+            </aside>
+
+            <div class="dashboard__main">
+              <div class="dash__head">
+                <h3>Pedidos pendientes</h3>
+                <span class="pill">En vivo</span>
+              </div>
+
+              <div class="order">
+                <div>
+                  <strong>#1042 · Jenn</strong>
+                  <span>1× Combate para 2 · Sopa · Ensalada</span>
+                </div>
+                <span class="badge badge--new">Nuevo</span>
+              </div>
+              <div class="order">
+                <div>
+                  <strong>#1041 · Areku</strong>
+                  <span>2× California roll · Refresco</span>
+                </div>
+                <span class="badge badge--cook">En cocina</span>
+              </div>
+              <div class="order">
+                <div>
+                  <strong>#1040 · Ada</strong>
+                  <span>1× Pizza familiar · 4× Refresco</span>
+                </div>
+                <span class="badge badge--ready">Listo</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════ COMPARATIVA ══════════ -->
+    <section class="section section--alt">
+      <div class="container">
+        <header class="section__head reveal">
+          <span class="eyebrow">La diferencia</span>
+          <h2 class="section__title">No es otro chatbot.<br />Es tu operación, ordenada.</h2>
+        </header>
+
+        <div class="compare">
+          <article class="compare__col reveal">
+            <h3>Contestar a mano</h3>
+            <p class="compare__hint">Lo de siempre</p>
+            <ul>
+              <li class="no">Se pierden mensajes de madrugada</li>
+              <li class="no">Precios desactualizados</li>
+              <li class="no">Depende de quién esté libre</li>
+              <li class="no">Pedidos anotados en cualquier parte</li>
+            </ul>
+          </article>
+
+          <article class="compare__col compare__col--win reveal">
+            <h3>Con RestoAdmin</h3>
+            <p class="compare__hint">Lo que cambia</p>
+            <ul>
+              <li class="yes">Responde 24/7 sin descanso</li>
+              <li class="yes">Menú y precios siempre al día</li>
+              <li class="yes">No depende de nadie</li>
+              <li class="yes">Todo en un panel, con historial</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════ PRECIOS ══════════ -->
+    <section class="section" id="precios">
+      <div class="container">
+        <header class="section__head reveal">
+          <span class="eyebrow">Planes</span>
+          <h2 class="section__title">Un plan para cada tamaño.</h2>
+          <p class="section__lead">Sin comisiones por pedido. Pagas por el sistema, no por cada venta.</p>
+        </header>
+
+        <div class="pricing">
+          <article class="plan reveal">
+            <h3>Básico</h3>
+            <p class="plan__for">Para empezar a vender por WhatsApp</p>
+            <div class="plan__price"><span>desde</span> $19 <small>/mes</small></div>
+            <ul>
+              <li>1 restaurante</li>
+              <li>WhatsApp con bot 24/7</li>
+              <li>Menú y pedidos</li>
+              <li>1 usuario</li>
+            </ul>
+            <a class="btn btn--ghost" href="#contacto">Solicitar</a>
+          </article>
+
+          <article class="plan plan--featured reveal">
+            <span class="plan__tag">Más elegido</span>
+            <h3>Pro</h3>
+            <p class="plan__for">Para restaurantes con movimiento</p>
+            <div class="plan__price"><span>desde</span> $39 <small>/mes</small></div>
+            <ul>
+              <li>1 restaurante</li>
+              <li>Bot con menú completo e imágenes</li>
+              <li>Usuarios y roles</li>
+              <li>Historial y estadísticas</li>
+            </ul>
+            <a class="btn btn--accent" href="#contacto">Solicitar demo</a>
+          </article>
+
+          <article class="plan reveal">
+            <h3>Multi</h3>
+            <p class="plan__for">Para varios locales o franquicias</p>
+            <div class="plan__price"><span>desde</span> $79 <small>/mes</small></div>
+            <ul>
+              <li>Varios restaurantes</li>
+              <li>Cada uno con su WhatsApp</li>
+              <li>Panel unificado</li>
+              <li>Soporte prioritario</li>
+            </ul>
+            <a class="btn btn--ghost" href="#contacto">Solicitar</a>
+          </article>
+        </div>
+
+        <p class="pricing__note">Precios de referencia. Cuéntanos tu caso y te hacemos una propuesta a la medida.</p>
+      </div>
+    </section>
+
+    <!-- ══════════ FAQ ══════════ -->
+    <section class="section section--alt" id="faq">
+      <div class="container container--narrow">
+        <header class="section__head reveal">
+          <span class="eyebrow">Preguntas frecuentes</span>
+          <h2 class="section__title">Lo que suelen preguntar.</h2>
+        </header>
+
+        <div class="faq">
+          <details class="reveal">
+            <summary>¿Tengo que cambiar de número de WhatsApp?</summary>
+            <p>No. Usas el mismo número que ya atiende a tus clientes. Solo lo conectas al sistema una vez.</p>
+          </details>
+
+          <details class="reveal">
+            <summary>¿El bot puede equivocarse con los precios o el menú?</summary>
+            <p>Trabaja con el menú que tú cargas y actualizas. Si un plato se agota o cambia el precio, el bot lo refleja al momento.</p>
+          </details>
+
+          <details class="reveal">
+            <summary>¿Qué pasa si un cliente pregunta algo que el bot no sabe?</summary>
+            <p>Puede pasar la conversación a una persona del equipo. Tú decides cuándo entrar.</p>
+          </details>
+
+          <details class="reveal">
+            <summary>¿Mis clientes tienen que instalar algo?</summary>
+            <p>No. Escriben por WhatsApp como siempre. No hay app ni registro para ellos.</p>
+          </details>
+
+          <details class="reveal">
+            <summary>¿Sirve para más de un restaurante?</summary>
+            <p>Sí. Cada restaurante tiene su propio WhatsApp, menú y pedidos, aislados entre sí, y se administran desde un mismo panel.</p>
+          </details>
+
+          <details class="reveal">
+            <summary>¿Cobran comisión por pedido?</summary>
+            <p>No. Pagas por el sistema, no un porcentaje de cada venta.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════ CONTACTO ══════════ -->
+    <section class="section contact" id="contacto">
+      <div class="container contact__grid">
+        <div class="contact__copy reveal">
+          <span class="eyebrow">Solicitar demo</span>
+          <h2 class="section__title">Mira tu propio menú<br />atendido por el bot.</h2>
+          <p class="section__lead">
+            Cuéntanos de tu restaurante y te mostramos una conversación real con tus platos,
+            tus precios y tu horario. Sin compromiso.
+          </p>
+          <ul class="contact__list">
+            <li>Demo de 15 minutos</li>
+            <li>Te decimos si encaja con tu operación</li>
+            <li>Sin costo y sin instalar nada</li>
+          </ul>
+        </div>
+
+        <form class="form reveal" id="demoForm" novalidate>
+          <div class="form__row">
+            <label for="nombre">Tu nombre</label>
+            <input id="nombre" name="nombre" type="text" placeholder="Ej. Rafael" required />
+          </div>
+          <div class="form__row">
+            <label for="restaurante">Restaurante</label>
+            <input id="restaurante" name="restaurante" type="text" placeholder="Ej. Rei Sushi" required />
+          </div>
+          <div class="form__row">
+            <label for="telefono">WhatsApp</label>
+            <input id="telefono" name="telefono" type="tel" placeholder="+53 5 000 0000" required />
+          </div>
+          <div class="form__row">
+            <label for="mensaje">¿Qué te gustaría resolver?</label>
+            <textarea id="mensaje" name="mensaje" rows="3" placeholder="Cuéntanos en una línea"></textarea>
+          </div>
+          <button class="btn btn--accent btn--full" type="submit">Solicitar demo</button>
+          <p class="form__note">Al enviar se abrirá tu correo con los datos listos para mandar.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- ══════════ FOOTER ══════════ -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="footer__brand">
+        <img src="assets/logo.png" alt="" class="brand__logo" />
+        <span class="brand__name">RestoAdmin</span>
+      </div>
+      <p class="footer__tag">Tu restaurante atiende solo. Tú solo cocinas.</p>
+      <nav class="footer__links" aria-label="Footer">
+        <a href="#ventajas">Ventajas</a>
+        <a href="#precios">Precios</a>
+        <a href="#faq">Preguntas</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+      <p class="footer__copy">© <span id="year"></span> RestoAdmin. Todos los derechos reservados.</p>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
