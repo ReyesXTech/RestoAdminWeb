@@ -1003,3 +1003,7 @@ h1, h2, h3 {
   .demo__foot { align-items: flex-start; flex-direction: column; }
   .demo__cta { flex-direction: column; gap: 8px; text-align: center; }
 }
+/* La demo es desktop-first: en móvil las pestañas se acomodan en dos filas. */
+@media (max-width: 640px) {
+  .demo__tabs { flex-wrap: wrap; overflow: visible; }
+}
