@@ -164,6 +164,7 @@
       function openModal(id) {
         const order = pending.concat(ready).find((o) => o.id === id);
         if (!order) return;
+        window.parent.postMessage({ type: "interaction" }, "*");
         current = order;
         const isReady = order.status === "ready";
 
@@ -226,6 +227,7 @@
         const action = event.target.closest("[data-action]");
         if (action) {
           event.stopPropagation();
+          window.parent.postMessage({ type: "interaction" }, "*");
           const id = action.dataset.id;
           if (action.dataset.action === "ready") markReady(id);
           else if (action.dataset.action === "restore") restore(id);
@@ -255,6 +257,21 @@
         const data = event.data || {};
 
         if (data.type === "new-order" && data.order) addOrder(data.order);
+
+        if (data.type === "auto-ready") {
+          const target = pending.find((o) => o.isNew) || pending[0];
+          if (target) markReady(target.id);
+        }
+
+        if (data.type === "spotlight") {
+          const selector = data.target === "ready-order" ? ".order-card--ready" : ".order-card--new";
+          const element = document.querySelector(selector);
+          if (element) {
+            element.classList.add("spotlight");
+            element.scrollIntoView({ block: "center", behavior: "smooth" });
+            setTimeout(() => element.classList.remove("spotlight"), 3200);
+          }
+        }
 
         if (data.type === "state" && data.order) {
           const exists = pending.concat(ready).some((o) => o.id === data.order.id);

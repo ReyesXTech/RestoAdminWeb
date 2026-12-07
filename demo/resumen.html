@@ -123,6 +123,14 @@
           showToast("Venta actualizada: +1,800 CUP");
         }
 
+        if (data.type === "spotlight" && data.target === "revenue") {
+          const card = $("statRevenue").closest(".stat-card");
+          if (card) {
+            card.classList.add("spotlight");
+            setTimeout(() => card.classList.remove("spotlight"), 3200);
+          }
+        }
+
         if (data.type === "reset") {
           state = { ...initial };
           render();

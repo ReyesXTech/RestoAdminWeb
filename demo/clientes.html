@@ -42,5 +42,16 @@
     </div>
   </div>
   <script src="shell.js"></script>
+  <script>
+    window.addEventListener("message", (event) => {
+      const data = event.data || {};
+      if (data.type !== "spotlight" || data.target !== "jenn") return;
+      const row = [...document.querySelectorAll("tbody tr")].find((tr) => tr.textContent.includes("Jenn"));
+      if (!row) return;
+      row.classList.add("spotlight");
+      row.scrollIntoView({ block: "center", behavior: "smooth" });
+      setTimeout(() => row.classList.remove("spotlight"), 3200);
+    });
+  </script>
 </body>
 </html>

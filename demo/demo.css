@@ -345,3 +345,32 @@ td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
 .pill--off { background: var(--danger-bg); color: var(--danger-text); }
 .row-actions { display: flex; gap: 6px; color: var(--muted); font-size: 11px; }
 .chip-phone { display: inline-flex; align-items: center; gap: 4px; padding: 3px 8px; border-radius: 999px; background: var(--subtle); color: var(--secondary); font-size: 10.5px; }
+
+/* ── Focos del recorrido ── */
+.spotlight {
+  animation: spotlight-pulse 1.3s ease-in-out 2;
+}
+.order-card.spotlight {
+  border-color: var(--brand);
+  border-left-color: var(--brand);
+  box-shadow: 0 0 0 4px var(--brand-soft);
+}
+.stat-card.spotlight {
+  border-color: var(--brand);
+  box-shadow: 0 0 0 4px var(--brand-soft);
+}
+tbody tr.spotlight td {
+  background: var(--brand-soft);
+  transition: background 200ms ease;
+}
+@keyframes spotlight-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(79, 70, 229, 0); }
+  50% { box-shadow: 0 0 0 5px rgba(79, 70, 229, 0.16); }
+}
+.order-card--new .icon-btn--ready {
+  animation: ready-pulse 1.5s ease-in-out infinite;
+}
+@keyframes ready-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(22, 163, 74, 0.45); }
+  50% { box-shadow: 0 0 0 5px rgba(22, 163, 74, 0); }
+}

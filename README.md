@@ -29,8 +29,13 @@ La sección `#demo` replica la técnica de base360: un marco de navegador con
    aparece en la columna de pendientes.
 3. En Pedidos se abre el detalle y se marca listo; el iframe avisa al padre y el
    iframe de Resumen actualiza la venta.
-4. Las pestañas cambian Pedidos / Resumen / Menú / Clientes. "Reiniciar" vuelve
-   al estado inicial y repite la conversación.
+4. El recorrido es automático: chat → Pedidos (pedido nuevo destacado) → cocina
+   lo marca listo → Resumen (venta actualizada) → Menú → Clientes. Al tocar una
+   pestaña o un pedido pasa a **modo manual**; "Reiniciar" arranca de nuevo.
+5. Las vistas entran con crossfade y se resalta lo que cambió: el pedido nuevo,
+   la tarjeta de ventas, el combo vendido y el cliente recién registrado.
+6. El padre y los iframes se comunican con `postMessage`: `new-order`,
+   `auto-ready`, `order-ready`, `spotlight`, `interaction` y `reset`.
 
 Los datos son de ejemplo (`#1043 · Jenn`, menú y clientes). Para cambiarlos,
 editar los arrays/HTML de `demo/*.html`.

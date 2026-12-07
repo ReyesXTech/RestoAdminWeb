@@ -909,11 +909,21 @@ h1, h2, h3 {
   position: absolute;
   top: 0;
   left: 0;
+  z-index: 1;
   width: 1280px;
   height: 750px;
   border: 0;
-  transform: scale(var(--demo-scale, 0.68));
+  opacity: 0;
+  pointer-events: none;
+  transform: scale(var(--demo-scale, 0.68)) translateY(10px);
   transform-origin: top left;
+  transition: opacity 320ms ease, transform 320ms ease;
+}
+.demo__frame.is-active {
+  z-index: 2;
+  opacity: 1;
+  pointer-events: auto;
+  transform: scale(var(--demo-scale, 0.68)) translateY(0);
 }
 .demo__frame[hidden] { display: none; }
 
@@ -979,6 +989,8 @@ h1, h2, h3 {
   text-decoration: underline;
 }
 .demo__replay:hover { color: var(--text); }
+.demo__mode { color: var(--green); font-size: 0.66rem; font-weight: 600; white-space: nowrap; }
+.demo__mode.is-manual { color: var(--muted); }
 
 .demo__cta {
   display: flex;

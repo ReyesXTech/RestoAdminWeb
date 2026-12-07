@@ -4,11 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>RestoAdmin — Tu restaurante atiende solo por WhatsApp, 24/7</title>
-  <meta name="description" content="RestoAdmin responde por WhatsApp, toma pedidos y los deja en tu panel en tiempo real. Tu restaurante vende 24/7, incluso cuando está cerrado." />
+  <meta name="description" content="RestoAdmin responde por WhatsApp, toma pedidos y te los deja en el panel con resumen de ventas, clientes y ajustes de pago y entrega. Tu restaurante vende 24/7." />
   <meta name="theme-color" content="#0B0F14" />
 
   <meta property="og:title" content="RestoAdmin — Pedidos por WhatsApp 24/7" />
-  <meta property="og:description" content="El bot que atiende, toma pedidos y te los deja en el panel. Sin apps para el cliente y sin perder un mensaje." />
+  <meta property="og:description" content="El bot que atiende, toma pedidos y te los deja en el panel, con resumen y clientes. Sin apps para el cliente y sin perder un mensaje." />
   <meta property="og:type" content="website" />
   <meta property="og:image" content="assets/logo.png" />
 
@@ -63,8 +63,8 @@
           </h1>
 
           <p class="hero__lead">
-            RestoAdmin responde a tus clientes, toma el pedido y te lo deja listo en el panel.
-            Sin apps, sin llamadas perdidas y sin que tengas que estar pendiente del teléfono.
+            RestoAdmin responde a tus clientes, toma el pedido y te lo deja en el panel. Tú ves el resumen del día, tus clientes y ajustas cómo cobras y cuánto tardas.
+            Sin apps y sin estar pendiente del teléfono.
           </p>
 
           <div class="hero__actions">
@@ -75,7 +75,7 @@
           <ul class="hero__points">
             <li><span aria-hidden="true">✓</span> Funciona con tu número de WhatsApp actual</li>
             <li><span aria-hidden="true">✓</span> Tus clientes no instalan nada</li>
-            <li><span aria-hidden="true">✓</span> Pedidos en tiempo real en tu panel</li>
+            <li><span aria-hidden="true">✓</span> Pedidos, resumen y clientes en un panel</li>
           </ul>
         </div>
 
@@ -171,13 +171,13 @@
           <article class="card reveal">
             <div class="card__icon">🧾</div>
             <h3>Pedidos en tiempo real</h3>
-            <p>El pedido aparece en tu panel al instante, ordenado y sin repetir la conversación a mano.</p>
+            <p>El pedido aparece al instante, con nota interna e historial. Sin repetir la conversación a mano.</p>
           </article>
 
           <article class="card reveal">
             <div class="card__icon">🍽️</div>
             <h3>Tu menú, siempre al día</h3>
-            <p>Cambias un precio o agotas un plato y el bot lo sabe al momento. Nunca más “eso se acabó”.</p>
+            <p>Cambias precios, marcas agotados y agregas alérgenos; el bot lo sabe al momento.</p>
           </article>
 
           <article class="card reveal">
@@ -185,6 +185,17 @@
             <h3>Uno o varios locales</h3>
             <p>Cada restaurante con su WhatsApp, su menú y sus pedidos, aislados. Un panel para verlos todos.</p>
           </article>
+            <article class="card reveal">
+              <div class="card__icon">📊</div>
+              <h3>Sabes qué se vende</h3>
+              <p>Resumen con ventas, ticket promedio, platos más vendidos y horas pico. Sin hojas de cálculo.</p>
+            </article>
+
+            <article class="card reveal">
+              <div class="card__icon">👥</div>
+              <h3>Clientes con historia</h3>
+              <p>Teléfono, dirección, pedidos y notas. El historial queda en el panel, no en el chat.</p>
+            </article>
         </div>
       </div>
     </section>
@@ -206,12 +217,12 @@
           <li class="step reveal">
             <span class="step__num">02</span>
             <h3>Carga tu menú</h3>
-            <p>Productos, precios, categorías y fotos. El bot aprende qué ofreces y cuánto cuesta.</p>
+            <p>Productos, precios, categorías, fotos, alérgenos y agotados. El bot aprende qué ofreces y cuánto cuesta.</p>
           </li>
           <li class="step reveal">
             <span class="step__num">03</span>
-            <h3>El bot atiende y tú cocinas</h3>
-            <p>Responde, arma el pedido y te lo entrega. Tú solo revisas y preparas.</p>
+            <h3>El bot atiende y tú decides</h3>
+            <p>Responde, arma el pedido y te lo entrega. Tú lo marcas listo, ves el resumen y ajustas pagos y entrega.</p>
           </li>
         </ol>
       </div>
@@ -252,10 +263,10 @@
               </div>
 
               <div class="demo__viewport" id="demoViewport">
-                <iframe class="demo__frame" data-view="pedidos" src="demo/pedidos.html" title="Panel de pedidos"></iframe>
-                <iframe class="demo__frame" data-view="resumen" data-src="demo/resumen.html" title="Resumen" hidden></iframe>
-                <iframe class="demo__frame" data-view="menu" data-src="demo/menu.html" title="Menú" hidden></iframe>
-                <iframe class="demo__frame" data-view="clientes" data-src="demo/clientes.html" title="Clientes" hidden></iframe>
+                <iframe class="demo__frame is-active" data-view="pedidos" src="demo/pedidos.html" title="Panel de pedidos"></iframe>
+                <iframe class="demo__frame" data-view="resumen" data-src="demo/resumen.html" title="Resumen" aria-hidden="true"></iframe>
+                <iframe class="demo__frame" data-view="menu" data-src="demo/menu.html" title="Menú" aria-hidden="true"></iframe>
+                <iframe class="demo__frame" data-view="clientes" data-src="demo/clientes.html" title="Clientes" aria-hidden="true"></iframe>
               </div>
             </div>
 
@@ -282,6 +293,7 @@
               El cliente pide por WhatsApp; el pedido entra al panel y lo manejas ahí.
             </p>
             <div class="demo__controls">
+              <span class="demo__mode" id="demoMode">● Automático</span>
               <button class="demo__replay" id="demoReset" type="button">Reiniciar</button>
             </div>
           </div>
@@ -309,6 +321,8 @@
               <li class="no">Precios desactualizados</li>
               <li class="no">Depende de quién esté libre</li>
               <li class="no">Pedidos anotados en cualquier parte</li>
+              <li class="no">No sabes qué se vende</li>
+              <li class="no">Los clientes se pierden en el chat</li>
             </ul>
           </article>
 
@@ -320,6 +334,8 @@
               <li class="yes">Menú y precios siempre al día</li>
               <li class="yes">No depende de nadie</li>
               <li class="yes">Todo en un panel, con historial</li>
+              <li class="yes">Resumen: ventas, ticket y top productos</li>
+              <li class="yes">Clientes con teléfono, dirección e historial</li>
             </ul>
           </article>
         </div>
@@ -344,6 +360,7 @@
               <li>1 restaurante</li>
               <li>WhatsApp con bot 24/7</li>
               <li>Menú y pedidos</li>
+              <li>Pedidos con historial</li>
               <li>1 usuario</li>
             </ul>
             <a class="btn btn--ghost" href="#contacto">Solicitar</a>
@@ -359,6 +376,8 @@
               <li>Bot con menú completo e imágenes</li>
               <li>Usuarios y roles</li>
               <li>Historial y estadísticas</li>
+              <li>Resumen y clientes</li>
+              <li>Ajustes de pago y entrega</li>
             </ul>
             <a class="btn btn--accent" href="#contacto">Solicitar demo</a>
           </article>
@@ -371,6 +390,7 @@
               <li>Varios restaurantes</li>
               <li>Cada uno con su WhatsApp</li>
               <li>Panel unificado</li>
+              <li>Resumen por local</li>
               <li>Soporte prioritario</li>
             </ul>
             <a class="btn btn--ghost" href="#contacto">Solicitar</a>
@@ -418,6 +438,25 @@
           <details class="reveal">
             <summary>¿Cobran comisión por pedido?</summary>
             <p>No. Pagas por el sistema, no un porcentaje de cada venta.</p>
+          </details>
+          <details class="reveal">
+            <summary>¿Puedo configurar cómo cobro y cuánto tarda la entrega?</summary>
+            <p>Sí. En Ajustes defines las instrucciones de pago y el tiempo de entrega; el bot se los dice al cliente al confirmar el pedido.</p>
+          </details>
+
+          <details class="reveal">
+            <summary>¿Qué reportes veo del negocio?</summary>
+            <p>El Resumen muestra ventas de pedidos listos, ticket promedio, productos más vendidos y horas con más pedidos.</p>
+          </details>
+
+          <details class="reveal">
+            <summary>¿Puedo marcar platos agotados o agregar alérgenos?</summary>
+            <p>Sí. En Productos marcas disponibilidad y etiquetas/alérgenos; el bot deja de ofrecer lo agotado y responde con esa información.</p>
+          </details>
+
+          <details class="reveal">
+            <summary>¿Los pedidos guardan historial?</summary>
+            <p>Cada pedido tiene su línea de tiempo (creado, listo, cancelado) y una nota interna que solo ve el equipo.</p>
           </details>
         </div>
       </div>
@@ -478,6 +517,7 @@
       <p class="footer__tag">Tu restaurante atiende solo. Tú solo cocinas.</p>
       <nav class="footer__links" aria-label="Footer">
         <a href="#ventajas">Ventajas</a>
+        <a href="#demo">Demo</a>
         <a href="#precios">Precios</a>
         <a href="#faq">Preguntas</a>
         <a href="#contacto">Contacto</a>
