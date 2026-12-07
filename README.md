@@ -10,8 +10,8 @@ index.html                     Página completa (secciones ancladas)
 css/styles.css                 Estilos (paleta, tipografía, responsive)
 js/main.js                     Nav, demo, animaciones y formulario
 assets/logo.png                Logo
-assets/demo-restoadmin.webm    Demo real del panel (VP9, Chrome/Firefox)
-assets/demo-restoadmin.mp4     Demo real del panel (H.264, Safari)
+assets/demo-restoadmin.mp4     Demo real del panel (H.264, principal, ~150 KB)
+assets/demo-restoadmin.webm    Respaldo del video (VP9, ~1.1 MB)
 assets/demo-poster.png         Portada del video
 ```
 
