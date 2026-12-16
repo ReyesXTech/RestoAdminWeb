@@ -6,6 +6,9 @@
   <title>RestoAdmin — Tu restaurante atiende solo por WhatsApp, 24/7</title>
   <meta name="description" content="RestoAdmin responde por WhatsApp, toma pedidos y te los deja en el panel con resumen de ventas, clientes y ajustes de pago y entrega. Tu restaurante vende 24/7." />
   <meta name="theme-color" content="#0B0F14" />
+  <!-- URL del backend que recibe las solicitudes de demo. Cuando el backend sea
+       público (túnel/dominio), cambiar aquí por su URL HTTPS. -->
+  <meta name="restoadmin-api" content="http://localhost:5000/api/tenant-requests" />
 
   <meta property="og:title" content="RestoAdmin — Pedidos por WhatsApp 24/7" />
   <meta property="og:description" content="El bot que atiende, toma pedidos y te los deja en el panel, con resumen y clientes. Sin apps para el cliente y sin perder un mensaje." />
@@ -21,6 +24,12 @@
 </head>
 <body>
   <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <a class="promo-bar" href="#contacto">
+    <span class="promo-bar__tag">Lanzamiento</span>
+    <span class="promo-bar__text"><strong>Prueba gratis 15 días</strong> · Solo para los primeros 3 restaurantes</span>
+    <span class="promo-bar__cta">Reservar mi cupo →</span>
+  </a>
 
   <!-- ══════════ NAV ══════════ -->
   <header class="nav" id="nav">
@@ -72,6 +81,11 @@
             <a class="btn btn--ghost" href="#demo">Probar demo</a>
           </div>
 
+          <p class="hero__promo">
+            <span aria-hidden="true">🎁</span>
+            <span><strong>Prueba gratis 15 días</strong> · Solo para los primeros 3 restaurantes</span>
+          </p>
+
           <ul class="hero__points">
             <li><span aria-hidden="true">✓</span> Funciona con tu número de WhatsApp actual</li>
             <li><span aria-hidden="true">✓</span> Tus clientes no instalan nada</li>
@@ -93,15 +107,15 @@
               </div>
 
               <div class="chat__body">
-                <div class="bubble bubble--in">Hola, ¿tienen sushi para dos?</div>
+                <div class="bubble bubble--in">Hola, ¿están abiertos? Son casi las 12 😅</div>
                 <div class="bubble bubble--out">
-                  ¡Claro! Tenemos el combate para 2 🍣 ¿Te lo preparo con sopa y ensalada?
+                  ¡Sí! Atendemos 24/7 🍣 ¿Te paso el menú?
                 </div>
-                <div class="bubble bubble--in">Sí, perfecto. ¿Cuánto es?</div>
+                <div class="bubble bubble--in">¿Qué tienen para dos?</div>
                 <div class="bubble bubble--out">
-                  Son <strong>$12.900</strong>. ¿Te lo envío a tu dirección de siempre?
+                  Combo para 2: roll variado + sopa + bebida. Son <strong>$12.900</strong>.
                 </div>
-                <div class="bubble bubble--in">Sí, gracias 🙌</div>
+                <div class="bubble bubble--in">Perfecto, envíenlo a mi casa 🙌</div>
                 <div class="bubble bubble--out bubble--typing">
                   <span></span><span></span><span></span>
                 </div>
@@ -346,58 +360,62 @@
     <section class="section" id="precios">
       <div class="container">
         <header class="section__head reveal">
-          <span class="eyebrow">Planes</span>
-          <h2 class="section__title">Un plan para cada tamaño.</h2>
-          <p class="section__lead">Sin comisiones por pedido. Pagas por el sistema, no por cada venta.</p>
+          <span class="eyebrow">Precios</span>
+          <h2 class="section__title">Un plan simple, todo incluido.</h2>
+          <p class="section__lead">Sin comisiones por pedido. Un solo precio para todo el sistema y una prueba gratis de 15 días para los primeros 3 restaurantes.</p>
         </header>
 
+        <div class="launch reveal">
+          <div class="launch__copy">
+            <span class="launch__badge">Solo 3 cupos</span>
+            <h3>Prueba gratis <em>15 días</em></h3>
+            <p>
+              Te instalamos el bot con tu menú y lo conectamos a tu WhatsApp. Usas el sistema completo
+              sin pagar nada; si te sirve, sigues con $40 al mes. Sin tarjeta y sin compromiso.
+            </p>
+          </div>
+          <a class="btn btn--accent" href="#contacto">Reservar mi prueba gratis</a>
+        </div>
+
         <div class="pricing">
-          <article class="plan reveal">
-            <h3>Básico</h3>
-            <p class="plan__for">Para empezar a vender por WhatsApp</p>
-            <div class="plan__price"><span>desde</span> $19 <small>/mes</small></div>
+          <article class="plan plan--featured reveal">
+            <span class="plan__tag">Todo incluido</span>
+            <h3>RestoAdmin</h3>
+            <p class="plan__for">Para un restaurante, con todo el sistema activo</p>
+            <div class="plan__price">$40 <small>/mes</small></div>
             <ul>
               <li>1 restaurante</li>
               <li>WhatsApp con bot 24/7</li>
-              <li>Menú y pedidos</li>
-              <li>Pedidos con historial</li>
-              <li>1 usuario</li>
-            </ul>
-            <a class="btn btn--ghost" href="#contacto">Solicitar</a>
-          </article>
-
-          <article class="plan plan--featured reveal">
-            <span class="plan__tag">Más elegido</span>
-            <h3>Pro</h3>
-            <p class="plan__for">Para restaurantes con movimiento</p>
-            <div class="plan__price"><span>desde</span> $39 <small>/mes</small></div>
-            <ul>
-              <li>1 restaurante</li>
-              <li>Bot con menú completo e imágenes</li>
+              <li>Menú completo con imágenes y precios</li>
+              <li>Pedidos, listos, cancelados y restaurar</li>
+              <li>Resumen, clientes e historial</li>
               <li>Usuarios y roles</li>
-              <li>Historial y estadísticas</li>
-              <li>Resumen y clientes</li>
-              <li>Ajustes de pago y entrega</li>
+              <li>Ajustes de pago y zonas de entrega</li>
+              <li><strong>Prueba gratis 15 días</strong> (primeros 3 restaurantes)</li>
             </ul>
             <a class="btn btn--accent" href="#contacto">Solicitar demo</a>
           </article>
 
           <article class="plan reveal">
+            <span class="plan__tag plan__tag--soon">Próximamente</span>
             <h3>Multi</h3>
-            <p class="plan__for">Para varios locales o franquicias</p>
-            <div class="plan__price"><span>desde</span> $79 <small>/mes</small></div>
+            <p class="plan__for">Para dueños con varios locales o franquicias</p>
+            <div class="plan__price">$70 <small>/mes</small></div>
             <ul>
-              <li>Varios restaurantes</li>
+              <li>Varios restaurantes o locales</li>
               <li>Cada uno con su WhatsApp</li>
-              <li>Panel unificado</li>
+              <li>Panel unificado para todos</li>
               <li>Resumen por local</li>
               <li>Soporte prioritario</li>
             </ul>
-            <a class="btn btn--ghost" href="#contacto">Solicitar</a>
+            <a class="btn btn--ghost" href="#contacto">Me interesa</a>
           </article>
         </div>
 
-        <p class="pricing__note">Precios de referencia. Cuéntanos tu caso y te hacemos una propuesta a la medida.</p>
+        <p class="pricing__note">
+          El plan Multi está en desarrollo: hoy cada restaurante se administra con su propio acceso.
+          Precios en USD; sin comisiones por pedido.
+        </p>
       </div>
     </section>
 
@@ -432,7 +450,12 @@
 
           <details class="reveal">
             <summary>¿Sirve para más de un restaurante?</summary>
-            <p>Sí. Cada restaurante tiene su propio WhatsApp, menú y pedidos, aislados entre sí, y se administran desde un mismo panel.</p>
+            <p>Cada restaurante tiene su propio WhatsApp, menú y pedidos, aislados entre sí. Hoy cada uno entra con su propio acceso; el plan Multi, con un panel unificado para varios locales, está en desarrollo ($70/mes).</p>
+          </details>
+
+          <details class="reveal">
+            <summary>¿La prueba gratis de 15 días tiene algún costo?</summary>
+            <p>No. Es gratis para los primeros 3 restaurantes: sin tarjeta, sin permanencia y con el sistema completo. Si decides seguir después de los 15 días, el plan cuesta $40 al mes.</p>
           </details>
 
           <details class="reveal">
@@ -466,17 +489,26 @@
     <section class="section contact" id="contacto">
       <div class="container contact__grid">
         <div class="contact__copy reveal">
-          <span class="eyebrow">Solicitar demo</span>
+          <span class="eyebrow">Solicitar demo · Prueba gratis 15 días</span>
           <h2 class="section__title">Mira tu propio menú<br />atendido por el bot.</h2>
           <p class="section__lead">
             Cuéntanos de tu restaurante y te mostramos una conversación real con tus platos,
-            tus precios y tu horario. Sin compromiso.
+            tus precios y tu horario. Los primeros 3 restaurantes prueban el sistema completo
+            gratis durante 15 días.
           </p>
           <ul class="contact__list">
-            <li>Demo de 15 minutos</li>
-            <li>Te decimos si encaja con tu operación</li>
-            <li>Sin costo y sin instalar nada</li>
+            <li>Prueba gratis 15 días (solo los primeros 3 restaurantes)</li>
+            <li>Demo de 15 minutos con tu menú</li>
+            <li>Sin costo, sin tarjeta y sin instalar nada</li>
           </ul>
+          <a
+            class="contact__wa"
+            href="https://wa.me/5359497049?text=Hola%2C%20quiero%20reservar%20la%20prueba%20gratis%20de%2015%20d%C3%ADas%20de%20RestoAdmin"
+            target="_blank"
+            rel="noopener"
+          >
+            <span aria-hidden="true">💬</span> O escríbenos directo por WhatsApp
+          </a>
         </div>
 
         <form class="form reveal" id="demoForm" novalidate>
@@ -500,8 +532,8 @@
             <label for="mensaje">¿Qué te gustaría resolver?</label>
             <textarea id="mensaje" name="mensaje" rows="3" placeholder="Cuéntanos en una línea"></textarea>
           </div>
-          <button class="btn btn--accent btn--full" type="submit">Solicitar demo</button>
-          <p class="form__note">Te contactamos en menos de 24 h. Sin compromiso.</p>
+          <button class="btn btn--accent btn--full" type="submit">Reservar mi prueba gratis</button>
+          <p class="form__note">Te contactamos en menos de 24 h. Prueba gratis 15 días para los primeros 3 restaurantes.</p>
         </form>
       </div>
     </section>

@@ -55,12 +55,17 @@ Abrir `http://localhost:8080`.
 
 ## Qué cambiar antes de publicar
 
-1. **API del formulario**: en `js/main.js`, `API_URL` (hoy
-   `http://localhost:5000/api/tenant-requests`). Cambiarla por el dominio real y
-   permitir CORS en el backend. Si falla, el formulario cae a `mailto`.
-2. **Correo de contacto**: `CONTACT_EMAIL` (hoy un Gmail temporal).
-3. **Precios**: son de referencia ($19 / $39 / $79); ajustar a la propuesta real.
-4. **Datos de la demo**: reemplazar los pedidos/menú/clientes de ejemplo si se
+1. **API del formulario**: en `index.html`, `<meta name="restoadmin-api">` (hoy
+   `http://localhost:5000/api/tenant-requests`). Cambiarla por la URL pública HTTPS
+   del backend cuando exista; mientras sea localhost el formulario cae a `mailto`.
+   El CORS del backend ya permite `https://reyesxtech.github.io`.
+2. **Correo de contacto**: `CONTACT_EMAIL` en `js/main.js` (hoy un Gmail temporal).
+3. **Promoción vigente**: prueba gratis de 15 días para los primeros 3 restaurantes
+   (barra superior, hero, tarjeta de planes, FAQ y contacto). Quitarla o cambiarla
+   cuando se llenen las plazas.
+4. **Precios**: plan único RestoAdmin $40/mes (todo incluido) y Multi $70/mes
+   marcado como “Próximamente” (el panel unificado multi-local aún no existe).
+5. **Datos de la demo**: reemplazar los pedidos/menú/clientes de ejemplo si se
    quiere mostrar otro restaurante.
 
 No se incluyeron testimonios para no inventar clientes.

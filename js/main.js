@@ -50,8 +50,12 @@
   if (year) year.textContent = new Date().getFullYear();
 
   // ── Formulario: envía la solicitud al backend ──
-  // Cambia API_URL y CONTACT_EMAIL cuando la web tenga su dominio definitivo.
-  const API_URL = "http://localhost:5000/api/tenant-requests";
+  // La URL del backend se configura en <meta name="restoadmin-api"> (index.html).
+  // Mientras apunte a localhost, desde la web publicada no será accesible y el
+  // formulario cae a mailto como respaldo. Cambia también CONTACT_EMAIL.
+  const apiMeta = document.querySelector('meta[name="restoadmin-api"]');
+  const API_URL =
+    (apiMeta && apiMeta.content) || "http://localhost:5000/api/tenant-requests";
   const CONTACT_EMAIL = "rafa.ale.reyes.trabajo@gmail.com";
   const form = document.getElementById("demoForm");
   if (form) {
