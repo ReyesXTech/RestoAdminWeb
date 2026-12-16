@@ -1,6 +1,6 @@
-# RestoAdmin — Web de marketing
+# RestoAdmin by Billy — Web de marketing
 
-Landing pública del negocio. **No** es la aplicación: explica el producto y capta
+Landing pública de RestoAdmin, un producto de la marca **Billy** (icono y firma de Billy en la cabecera, el pie y la demo). **No** es la aplicación: explica el producto y capta
 solicitudes de demo.
 
 ## Estructura

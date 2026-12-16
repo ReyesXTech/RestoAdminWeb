@@ -52,11 +52,15 @@
       <div class="brand">
         <img src="../assets/logo.png" alt="" />
         <strong>RestoAdmin</strong>
+        <span class="brand-by">by Billy</span>
       </div>
       <div class="side-nav">${nav}</div>
       <div class="side-foot">
         <div>⚙ Ajustes</div>
-        <div class="muted">Mesa Cero · +53 5949 7049</div>
+        <div class="muted side-brand">
+          <img src="../assets/billy-light.png" alt="" />
+          <span>Billy · +53 5949 7049</span>
+        </div>
       </div>`;
   }
 
