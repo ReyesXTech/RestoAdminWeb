@@ -70,6 +70,10 @@ No se incluyeron testimonios para no inventar clientes.
 Es estática: Netlify, Vercel, Cloudflare Pages o GitHub Pages. Sin build ni
 dependencias.
 
+**Publicada con GitHub Pages**: https://reyesxtech.github.io/RestoAdminWeb/
+(Pages configurado en Settings → Pages: rama `main`, carpeta raíz. Cada push a
+`main` reconstruye la web automáticamente en ~40 s.)
+
 ## Notas
 
 - Paleta noche + dorado; Fraunces (títulos) e Inter (texto).
