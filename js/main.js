@@ -10,6 +10,74 @@
   onScroll();
   window.addEventListener("scroll", onScroll, { passive: true });
 
+  // ── Scrollspy: la URL refleja la sección visible ──
+  // Usa replaceState para no crear entradas en el historial ni mover el scroll.
+  const spySections = Array.from(document.querySelectorAll("main section[id]"));
+  if (spySections.length && window.history && typeof history.replaceState === "function") {
+    let spyTick = false;
+    let spyLock = null;
+    let spyLockUntil = 0;
+    const initialId = location.hash.slice(1);
+    if (initialId && spySections.some((section) => section.id === initialId)) {
+      spyLock = initialId;
+      spyLockUntil = performance.now() + 1500;
+    }
+    const releaseSpyLock = () => {
+      spyLock = null;
+    };
+    const syncUrlWithSection = () => {
+      spyTick = false;
+      const line = window.innerHeight * 0.35;
+      let current = spySections[0];
+      for (const section of spySections) {
+        if (section.getBoundingClientRect().top <= line) current = section;
+        else break;
+      }
+      // Al final de la página, la última sección siempre manda.
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) {
+        current = spySections[spySections.length - 1];
+      }
+      // Mientras un enlace del menú va en camino, no pisamos su destino.
+      if (spyLock && performance.now() < spyLockUntil) {
+        if (current.id === spyLock) spyLock = null;
+        else return;
+      } else {
+        spyLock = null;
+      }
+      const base = location.pathname + location.search;
+      const target = base + (current.id === "inicio" ? "" : "#" + current.id);
+      if (base + location.hash !== target) history.replaceState(null, "", target);
+    };
+    const requestSpy = () => {
+      if (spyTick) return;
+      spyTick = true;
+      window.requestAnimationFrame(syncUrlWithSection);
+    };
+    document.addEventListener("click", (event) => {
+      const link = event.target.closest('a[href^="#"]');
+      if (!link) return;
+      const id = link.getAttribute("href").slice(1);
+      if (!id || !spySections.some((section) => section.id === id)) return;
+      spyLock = id;
+      spyLockUntil = performance.now() + 1500;
+    });
+    window.addEventListener("hashchange", () => {
+      const id = location.hash.slice(1);
+      if (!id || !spySections.some((section) => section.id === id)) return;
+      spyLock = id;
+      spyLockUntil = performance.now() + 1500;
+    });
+    window.addEventListener("wheel", releaseSpyLock, { passive: true });
+    window.addEventListener("touchstart", releaseSpyLock, { passive: true });
+    window.addEventListener("keydown", releaseSpyLock);
+    window.addEventListener("pointerdown", releaseSpyLock, true);
+    window.addEventListener("scroll", requestSpy, { passive: true });
+    window.addEventListener("resize", requestSpy);
+    // Espera al load para no pisar un #seccion con el que se abrió la página.
+    if (document.readyState === "complete") requestSpy();
+    else window.addEventListener("load", requestSpy, { once: true });
+  }
+
   // ── Menú móvil ──
   const toggle = document.getElementById("navToggle");
   if (toggle) {

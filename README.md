@@ -8,7 +8,7 @@ solicitudes de demo.
 ```
 index.html                 Página completa (secciones ancladas)
 css/styles.css             Estilos del sitio
-js/main.js                 Nav, demo, animaciones y formulario
+js/main.js                 Nav, scrollspy de la URL, demo, animaciones y formulario
 demo/demo.css              Estilos de las vistas mock del panel
 demo/shell.js              Sidebar y topbar compartidos por las vistas
 demo/pedidos.html          Pedidos + alta de pedido, modal y "marcar listo"
@@ -39,6 +39,23 @@ La sección `#demo` replica la técnica de base360: un marco de navegador con
 
 Los datos son de ejemplo (`#1043 · Jenn`, menú y clientes). Para cambiarlos,
 editar los arrays/HTML de `demo/*.html`.
+
+La demo se reproduce solo cuando `#demo-app` está al menos un 30 % a la vista y
+la pestaña del navegador está activa. Al salir de la vista o cambiar de pestaña
+se reinicia al principio y queda en pausa; al volver arranca de nuevo. Tocar una
+pestaña o un pedido pasa a **modo manual** y cancela también el chat en curso.
+Los resaltados desplazan únicamente el panel interno `.content` de su iframe
+(nunca la ventana ni el scroll de la página), y la leyenda/pestañas reservan su
+altura para que la sección no cambie de tamaño durante la animación.
+
+## URL y scrollspy
+
+La URL se mantiene sincronizada con la sección visible (`#ventajas`,
+`#como-funciona`, `#demo`, `#precios`, `#faq`, `#contacto`); en `#inicio` se
+deja limpia, sin hash. Se actualiza con `history.replaceState`, así que hacer
+scroll no crea entradas nuevas en el historial, no mueve el scroll y al
+recargar o compartir el enlace se abre en la sección correspondiente. Los
+enlaces del menú, la barra de promoción y los CTA siguen siendo anclas normales.
 
 ## Verla en local
 
