@@ -150,12 +150,13 @@
       clientes: "Cada cliente que escribe queda con su historial y su teléfono.",
     };
     let active = "pedidos";
-    let started = false;
+    let session = false;
+    let inView = false;
     let runToken = 0;
     let autoFlow = true;
     let timers = [];
     let viewToken = 0;
-    const pendingSpotlights = {};
+    let pendingSpotlights = {};
 
     const setScale = () => {
       if (!viewport) return;
@@ -198,7 +199,9 @@
     };
     const stopAuto = (message) => {
       autoFlow = false;
+      runToken++;
       clearTimers();
+      if (chat) chat.querySelectorAll(".bubble--typing").forEach((el) => el.remove());
       setMode("● Manual", true);
       if (message && caption) caption.textContent = message;
     };
@@ -321,7 +324,7 @@
       chat.appendChild(bubble);
       chat.scrollTop = chat.scrollHeight;
     };
-    const typing = async (token) => {
+    const typing = async () => {
       if (!chat) return;
       const bubble = document.createElement("div");
       bubble.className = "bubble bubble--out bubble--typing";
@@ -329,7 +332,7 @@
       chat.appendChild(bubble);
       chat.scrollTop = chat.scrollHeight;
       await wait(700);
-      if (token === runToken) bubble.remove();
+      bubble.remove();
     };
 
     const script = [
@@ -351,7 +354,7 @@
       for (const message of script) {
         if (token !== runToken) return;
         if (message.from === "out") {
-          await typing(token);
+          await typing();
           if (token !== runToken) return;
         }
         addBubble(message.from, message.text);
@@ -377,36 +380,57 @@
       }, 3500);
     };
 
-    const reset = () => {
+    // Deja la demo como al principio y en pausa, sin tocar el scroll de la página.
+    const resetDemo = () => {
+      session = false;
       runToken++;
       clearTimers();
+      pendingSpotlights = {};
       autoFlow = true;
-      setMode("● Automático", false);
       state.created = false;
       state.ready = false;
       post("pedidos", { type: "reset" });
       post("resumen", { type: "reset" });
       if (badge) badge.hidden = true;
-      select("pedidos");
       if (chat) chat.innerHTML = "";
-      started = true;
+      setMode("● Automático", false);
+      select("pedidos");
+    };
+
+    const startDemo = () => {
+      resetDemo();
+      session = true;
       runChat();
     };
-    if (resetBtn) resetBtn.addEventListener("click", reset);
 
-    const observer = new IntersectionObserver(
+    if (resetBtn) resetBtn.addEventListener("click", startDemo);
+
+    // Solo se reproduce mientras la demo está a la vista y la pestaña activa.
+    // Al salir de la vista se reinicia y se pausa; al volver empieza de nuevo.
+    const demoObserver = new IntersectionObserver(
       (entries) => {
-        if (entries.some((entry) => entry.isIntersecting) && !started) {
-          started = true;
-          observer.disconnect();
-          runChat();
+        const entry = entries[entries.length - 1];
+        if (!entry) return;
+        if (!entry.isIntersecting) {
+          inView = false;
+          if (session) resetDemo();
+        } else if (entry.intersectionRatio >= 0.3) {
+          if (!inView) inView = true;
+          if (!session && !document.hidden) startDemo();
         }
       },
-      { threshold: 0.3 },
+      { threshold: [0, 0.3] },
     );
-    observer.observe(demo);
+    demoObserver.observe(demo);
 
-    setMode("● Automático", false);
-    select("pedidos");
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) {
+        if (session) resetDemo();
+      } else if (inView && !session) {
+        startDemo();
+      }
+    });
+
+    resetDemo();
   }
 })();

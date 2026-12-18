@@ -71,12 +71,15 @@
       <div class="user"><strong>admin</strong>Administrador</div>`;
   }
 
-  // Desplaza solo el interior del iframe. scrollIntoView() también arrastraba
-  // el scroll de la página que contiene la demo (el "salto" automático).
+  // Desplaza solo el panel interno (.content) del iframe; nunca la ventana
+  // ni la página que contiene la demo, para no alterar el scroll del visitante.
   window.scrollInsideFrame = (el) => {
     if (!el) return;
+    const scroller = el.closest(".content");
+    if (!scroller) return;
     const rect = el.getBoundingClientRect();
-    const top = window.scrollY + rect.top - (window.innerHeight - rect.height) / 2;
-    window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
+    const box = scroller.getBoundingClientRect();
+    const top = scroller.scrollTop + rect.top - box.top - (box.height - rect.height) / 2;
+    scroller.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
   };
 })();
