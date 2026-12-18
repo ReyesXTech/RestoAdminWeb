@@ -70,4 +70,13 @@
       <span class="tenant">🍣 Rey Sushi</span>
       <div class="user"><strong>admin</strong>Administrador</div>`;
   }
+
+  // Desplaza solo el interior del iframe. scrollIntoView() también arrastraba
+  // el scroll de la página que contiene la demo (el "salto" automático).
+  window.scrollInsideFrame = (el) => {
+    if (!el) return;
+    const rect = el.getBoundingClientRect();
+    const top = window.scrollY + rect.top - (window.innerHeight - rect.height) / 2;
+    window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
+  };
 })();
