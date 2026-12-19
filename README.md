@@ -52,9 +52,10 @@ El recorrido automático muestra lo que se puede hacer con el panel:
 5. El pedido listo aparece en **Historial**, luego Jenn queda registrada en
    **Clientes** y por último se abre el modal **Editar Platillo** de un producto
    en **Productos**, con los datos reales del dashboard.
-6. Las vistas entran con crossfade y cada clic deja un efecto visible: cursor
-   animado, ondas doradas, anillo de foco, etiqueta de acción, notas flotantes y
-   avisos. Los clics reales del visitante lanzan la misma onda en el punto exacto.
+6. Las vistas entran con crossfade y cada clic se señala con un contorno amarillo
+   discreto sobre el elemento tocado (sin cursor animado, ondas, etiquetas ni
+   carteles flotantes). Los avisos de acción se muestran como toast inferior y los
+   scrolls internos de vistas y modales llevan barra fina personalizada.
 7. El padre y los iframes se comunican con `postMessage`: `frame-ready`, `theme`,
    `new-order`, `auto-ready`, `state`, `order-ready`, `spotlight`, `interaction`,
    `cancel-auto` y `reset`. El tema también viaja en la URL (`?theme=dark/light`)
@@ -74,9 +75,10 @@ la pestaña del navegador está activa. Al salir de la vista o cambiar de pesta�
 se reinicia al principio y queda en pausa; al volver arranca de nuevo. Tocar una
 pestaña o un pedido pasa a **modo manual** y cancela también el chat y las
 animaciones automáticas en curso. Los resaltados desplazan únicamente el
-`<main>` interno de su iframe (nunca la ventana ni el scroll de la página), y la
-leyenda/pestañas reservan su altura para que la sección no cambie de tamaño
-durante la animación.
+`<main>` interno de su iframe (nunca la ventana ni el scroll de la página), los
+scrolls internos (main, tablas y modales) usan una barra fina adaptada al tema
+claro u oscuro, y la leyenda/pestañas reservan su altura para que la sección no
+cambie de tamaño durante la animación.
 
 ## URL y scrollspy
 

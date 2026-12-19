@@ -1,9 +1,9 @@
 /* Puente de la demo interactiva (pedidos, resumen, productos, clientes).
-   Las vistas son los HTML oscuros de referencia; este script añade:
+   Las vistas son los HTML de referencia; este script añade:
    - el protocolo postMessage con la web (padre),
    - la historia de ejemplo (#1043 · Jenn) y sus actualizaciones,
-   - efectos visibles en cada clic: cursor animado, ondas doradas, anillo de foco,
-     etiqueta de acción y notas flotantes. */
+   - un señalamiento amarillo discreto del elemento que se toca (sin cursor,
+     ondas, etiquetas ni carteles flotantes). */
 (function () {
   "use strict";
 
@@ -175,6 +175,15 @@
     setTimeout(() => target.classList.remove("demo-pressed"), 380);
   }
 
+  /* Señalamiento sutil en amarillo sobre el elemento que se toca */
+  function tapFlash(target) {
+    if (!target || !target.classList) return;
+    target.classList.remove("demo-tap");
+    void target.offsetWidth;
+    target.classList.add("demo-tap");
+    setTimeout(() => target.classList.remove("demo-tap"), 680);
+  }
+
   /* Anillo de foco alrededor de un elemento (sigue su rect si hay scroll) */
   const rings = new Map();
   const notes = [];
@@ -310,7 +319,7 @@
     await sleep(60);
   }
 
-  /* Clic automático: mueve el cursor, pulsa el objetivo, lanza la onda y ejecuta onPress */
+  /* Clic automático: solo señala en amarillo el elemento pulsado y ejecuta onPress */
   async function autoClick(target, opts) {
     const o = opts || {};
     if (!target) return false;
@@ -321,55 +330,9 @@
     }
     const rect = target.getBoundingClientRect();
     if (rect.width === 0 || rect.height === 0) return false;
-    const x = clamp(rect.left + rect.width / 2, 2, window.innerWidth - 2);
-    const y = clamp(rect.top + rect.height / 2, 2, window.innerHeight - 2);
-
-    if (!motionOK()) {
-      burst(x, y, { label: o.label || "", strong: true });
-      if (o.press !== false) flashPressed(target);
-      if (typeof o.onPress === "function") o.onPress();
-      return true;
-    }
-
-    const cursor = ensureCursor();
-    cursor.classList.remove("is-down");
-    const startX = clamp(x + 138, 28, window.innerWidth - 40);
-    const startY = clamp(y + 96, 28, window.innerHeight - 40);
-    cursor.style.transition = "none";
-    cursor.style.transform = "translate(" + startX + "px," + startY + "px)";
-    cursor.classList.add("is-visible");
-    void cursor.offsetWidth;
-    cursor.style.transition = "";
-
-    const midX = startX + (x - startX) * 0.55 + 10;
-    const midY = Math.min(startY, y) - 28;
-    const move = cursor.animate(
-      [
-        { transform: "translate(" + startX + "px," + startY + "px)" },
-        { transform: "translate(" + midX + "px," + midY + "px)", offset: 0.55 },
-        { transform: "translate(" + x + "px," + y + "px)" },
-      ],
-      { duration: 470, easing: "cubic-bezier(0.25, 0.8, 0.3, 1)", fill: "forwards" }
-    );
-    await Promise.race([move.finished.catch(() => {}), sleep(540)]);
-    if (seq !== clickSeq) {
-      move.cancel();
-      hideCursor();
-      return false;
-    }
-    cursor.style.transform = "translate(" + x + "px," + y + "px)";
-    move.cancel();
-    cursor.classList.add("is-down");
-    if (o.press !== false) flashPressed(target);
-    await sleep(100);
-    if (seq !== clickSeq) {
-      hideCursor();
-      return false;
-    }
-    burst(x, y, { label: o.label || "", strong: true });
+    if (o.noHighlight !== true) tapFlash(target);
     if (typeof o.onPress === "function") o.onPress();
     await sleep(o.hold == null ? 420 : o.hold);
-    if (seq === clickSeq) cursor.classList.remove("is-down", "is-visible");
     return true;
   }
 
@@ -384,14 +347,15 @@
     Object.keys(lastSpotlights).forEach((key) => delete lastSpotlights[key]);
   }
 
-  /* Clics reales del visitante: onda en el punto exacto + aviso al padre */
+  /* Clics reales del visitante: solo señalización amarilla del elemento tocado */
   document.addEventListener(
     "pointerdown",
     (event) => {
       if (!event.isTrusted) return;
       if (event.pointerType === "mouse" && event.button !== 0) return;
       cancelAuto();
-      burst(event.clientX, event.clientY, { label: "", strong: false });
+      const target = event.target.closest("button, a, article, tr, [role='button'], select, input, textarea") || event.target;
+      tapFlash(target);
       post({ type: "interaction" });
     },
     true
@@ -804,16 +768,12 @@
       removeRing(key);
       await bringIntoView(card);
       if (session !== sessionSeq) return;
-      addRing(card, { key: key, duration: 3400 });
+      addRing(card, { key: key, duration: 2600, padding: 3 });
       const clickTarget =
         target === "new-order"
           ? card.querySelector(".demo-pill-new") || card.querySelector("h3") || card
           : card.querySelector("h3") || card;
-      const label =
-        target === "new-order"
-          ? "Nuevo pedido #" + (orders.jenn ? orders.jenn.id : "1043")
-          : "Pedido listo";
-      await autoClick(clickTarget, { label: label, strong: true, scroll: false, press: false, hold: 440 });
+      await autoClick(clickTarget, { scroll: false, noHighlight: true, hold: 440 });
     }
 
     async function runAutoReady() {
@@ -829,14 +789,7 @@
       const session = sessionSeq;
       await bringIntoView(card);
       if (session !== sessionSeq) return;
-      await autoClick(btn, {
-        label: "Marcar listo",
-        strong: true,
-        scroll: false,
-        press: true,
-        hold: 460,
-        onPress: () => markReady(card),
-      });
+      await autoClick(btn, { scroll: false, hold: 460, onPress: () => markReady(card) });
     }
 
     async function runThemeSpotlight() {
@@ -847,12 +800,8 @@
       removeRing("theme");
       await bringIntoView(btn);
       if (session !== sessionSeq) return;
-      addRing(btn, { key: "theme", duration: 3200, padding: 4 });
       await autoClick(btn, {
-        label: "Modo oscuro",
-        strong: true,
         scroll: false,
-        press: true,
         hold: 460,
         onPress: () => {
           applyTheme(true);
@@ -868,29 +817,27 @@
       cancelAuto();
       const session = sessionSeq;
       removeRing("jenn-detail");
+      removeRing("order-detail");
       await bringIntoView(card);
       if (session !== sessionSeq) return;
-      addRing(card, { key: "jenn-detail", duration: 3600 });
+      addRing(card, { key: "jenn-detail", duration: 1800, padding: 2 });
+      await sleep(450);
+      if (session !== sessionSeq) {
+        removeRing("jenn-detail");
+        return;
+      }
       const clickTarget = card.querySelector("h3") || card;
       await autoClick(clickTarget, {
-        label: "Ver detalle",
-        strong: true,
         scroll: false,
-        press: false,
-        hold: 420,
-        onPress: () => window.openOrderModal(card.dataset.order || "jenn"),
+        noHighlight: true,
+        hold: 80,
+        onPress: () => {
+          removeRing("jenn-detail");
+          window.openOrderModal(card.dataset.order || "jenn");
+        },
       });
-      if (session !== sessionSeq) return;
-      if (!modal || modal.hasAttribute("hidden")) return;
-      const dialog = modal.querySelector('[role="dialog"]') || modal.firstElementChild || modal;
+      removeRing("jenn-detail");
       removeRing("order-detail");
-      addRing(dialog, { key: "order-detail", duration: 5200, padding: 2 });
-      addNote(dialog, {
-        text: "Coincide con el chat",
-        icon: "check",
-        anchor: "top",
-        duration: 3000,
-      });
     }
 
     async function runCloseDetailsSpotlight() {
@@ -902,14 +849,7 @@
         closeModal();
         return;
       }
-      await autoClick(btn, {
-        label: "Cerrar detalle",
-        strong: true,
-        scroll: false,
-        press: true,
-        hold: 420,
-        onPress: () => closeModal(),
-      });
+      await autoClick(btn, { scroll: false, hold: 420, onPress: () => closeModal() });
     }
 
     function resetView() {
@@ -1097,22 +1037,10 @@
       removeRing("revenue");
       await bringIntoView(revenueCard);
       if (session !== sessionSeq) return;
-      addRing(revenueCard, { key: "revenue", duration: 3600 });
-      const lastOrder = appliedOrders[appliedOrders.length - 1];
-      if (lastOrder) {
-        addNote(revenueCard, {
-          text: "+" + formatNumber(lastOrder.total) + " CUP",
-          icon: "trending_up",
-          anchor: "top-right",
-          duration: 2900,
-        });
-      }
+      addRing(revenueCard, { key: "revenue", duration: 2400, padding: 3 });
       if (refreshBtn) {
         await autoClick(refreshBtn, {
-          label: "Actualizar",
-          strong: true,
           scroll: false,
-          press: true,
           hold: 380,
           onPress: () => showToast("Resumen actualizado", "success"),
         });
@@ -1273,21 +1201,25 @@
       removeRing(key);
       await bringIntoView(row);
       if (session !== sessionSeq) return;
-      addRing(row, { key, duration: 3600, padding: 3 });
+      addRing(row, { key, duration: 1800, padding: 2 });
+      await sleep(420);
+      if (session !== sessionSeq) {
+        removeRing(key);
+        return;
+      }
       const nameCell = row.children[1] || row;
       await autoClick(nameCell, {
-        label: "Editar producto",
-        strong: true,
         scroll: false,
-        press: false,
-        hold: 420,
-        onPress: () => openProductModal(row),
+        noHighlight: true,
+        hold: 80,
+        onPress: () => {
+          removeRing(key);
+          openProductModal(row);
+        },
       });
       if (session !== sessionSeq) return;
-      if (!productModal || productModal.hasAttribute("hidden")) return;
-      const dialog = productModal.querySelector('[role="dialog"]') || productModal.firstElementChild || productModal;
+      removeRing(key);
       removeRing("product-detail");
-      addRing(dialog, { key: "product-detail", duration: 5200, padding: 2 });
     }
 
     function resetView() {
@@ -1435,19 +1367,11 @@
       removeRing("history-order");
       await bringIntoView(row);
       if (session !== sessionSeq) return;
-      addRing(row, { key: "history-order", duration: 3900, padding: 2 });
-      addNote(row, {
-        text: "Pedido listo",
-        icon: "check",
-        anchor: "top-right",
-        duration: 2900,
-      });
+      addRing(row, { key: "history-order", duration: 2400, padding: 2 });
       const target = row.querySelector('[data-design-text-token="title-sm"]') || row;
       await autoClick(target, {
-        label: "Pedido #1043 · Listo",
-        strong: true,
         scroll: false,
-        press: false,
+        noHighlight: true,
         hold: 480,
         onPress: () => showToast("Pedido #1043 · Jenn · Listo · 1,800 CUP", "success"),
       });
@@ -1546,20 +1470,11 @@
       removeRing("jenn");
       await bringIntoView(jennRow);
       if (session !== sessionSeq) return;
-      addRing(jennRow, { key: "jenn", duration: 3700, padding: 3 });
-      addNote(jennRow, {
-        text: "Cliente nuevo",
-        icon: "person_add",
-        anchor: "top-right",
-        duration: 2800,
-      });
+      addRing(jennRow, { key: "jenn", duration: 2400, padding: 2 });
       const hist = Array.from(jennRow.querySelectorAll("a")).find((link) => /Historial/i.test(link.textContent));
       const target = hist || jennRow;
       await autoClick(target, {
-        label: "Ver historial",
-        strong: true,
         scroll: false,
-        press: false,
         hold: 520,
         onPress: () => showToast("Historial de Jenn · pedido #1043 · 1,800 CUP"),
       });
