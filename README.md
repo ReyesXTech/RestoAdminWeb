@@ -84,6 +84,26 @@ En anchos de hasta 900 px el mockup del teléfono del hero (con sus tarjetas
 flotantes) se oculta: al pasar a una columna el hero muestra solo el texto y las
 acciones, y el contenido continúa directo con la sección siguiente.
 
+## Idioma del sitio (ES / EN)
+
+El sitio es bilingüe español/inglés. El idioma se decide en este orden:
+
+1. **URL:** `?lang=es` o `?lang=en` (tiene prioridad y se guarda).
+2. **Preferencia guardada** en `localStorage` (`restoadmin-language`).
+3. **Iframe de la demo:** si está dentro de un iframe, toma el idioma del padre.
+4. **Navegador:** `navigator.languages`; si empieza por `es` → español, si empieza
+   por `en` → inglés.
+5. **Por defecto:** español.
+
+El selector **ES / EN** está en la navegación (y en el menú móvil). Al cambiarlo se
+traducen textos, `placeholder`, `title`, `aria-label`, `alt`, título y meta
+description, y se actualiza la URL con `?lang=`. La preferencia queda guardada y la
+demo (iframes, chat, avisos y modales) recibe el idioma por `postMessage`.
+
+La traducción usa `js/i18n.js` (motor) y `js/i18n-data.js` (diccionario generado).
+No se traducen datos del restaurante/menú ni nombres propios (productos, clientes,
+direcciones, precios): solo la interfaz y los textos de la demo.
+
 ## Escala en computadora
 
 En pantallas mayores de 1440 px el sitio aplica una escala uniforme (`zoom`)

@@ -20,8 +20,8 @@
   <link rel="icon" type="image/png" sizes="96x96" href="assets/restoadmin-icon-96.png" />
   <link rel="shortcut icon" href="assets/restoadmin-favicon.ico" />
   <link rel="apple-touch-icon" sizes="180x180" href="assets/restoadmin-icon-180.png" />
-  <link rel="stylesheet" href="demo/fonts.css?v=6" />
-  <link rel="stylesheet" href="css/styles.css?v=8" />
+  <link rel="stylesheet" href="demo/fonts.css?v=7" />
+  <link rel="stylesheet" href="css/styles.css?v=9" />
   <script>document.documentElement.classList.add("js");</script>
   <script>
     /* En pantallas grandes el sitio crece de forma uniforme, como el zoom 133%
@@ -67,6 +67,10 @@
         <a href="#demo">Demo</a>
         <a href="#precios">Precios</a>
         <a href="#faq">Preguntas</a>
+        <div class="lang-switch" role="group" aria-label="Idioma / Language">
+          <button type="button" data-lang="es" aria-pressed="true" title="Español">ES</button>
+          <button type="button" data-lang="en" aria-pressed="false" title="English">EN</button>
+        </div>
       </nav>
 
       <a class="btn btn--small btn--accent" href="#contacto">Solicitar demo</a>
@@ -233,11 +237,11 @@
               </div>
 
               <div class="demo__viewport" id="demoViewport">
-                <iframe class="demo__frame is-active" data-view="pedidos" src="demo/pedidos.html?v=6" title="Panel de pedidos"></iframe>
-                <iframe class="demo__frame" data-view="resumen" data-src="demo/resumen.html?v=6" title="Resumen" aria-hidden="true"></iframe>
-                <iframe class="demo__frame" data-view="historial" data-src="demo/historial.html?v=6" title="Historial" aria-hidden="true"></iframe>
-                <iframe class="demo__frame" data-view="clientes" data-src="demo/clientes.html?v=6" title="Clientes" aria-hidden="true"></iframe>
-                <iframe class="demo__frame" data-view="menu" data-src="demo/productos.html?v=6" title="Productos" aria-hidden="true"></iframe>
+                <iframe class="demo__frame is-active" data-view="pedidos" src="demo/pedidos.html?v=7" title="Panel de pedidos"></iframe>
+                <iframe class="demo__frame" data-view="resumen" data-src="demo/resumen.html?v=7" title="Resumen" aria-hidden="true"></iframe>
+                <iframe class="demo__frame" data-view="historial" data-src="demo/historial.html?v=7" title="Historial" aria-hidden="true"></iframe>
+                <iframe class="demo__frame" data-view="clientes" data-src="demo/clientes.html?v=7" title="Clientes" aria-hidden="true"></iframe>
+                <iframe class="demo__frame" data-view="menu" data-src="demo/productos.html?v=7" title="Productos" aria-hidden="true"></iframe>
               </div>
             </div>
 
@@ -479,6 +483,8 @@
     </div>
   </footer>
 
-  <script src="js/main.js?v=6"></script>
+  <script src="js/i18n-data.js?v=1"></script>
+  <script src="js/i18n.js?v=1"></script>
+  <script src="js/main.js?v=7"></script>
 </body>
 </html>
