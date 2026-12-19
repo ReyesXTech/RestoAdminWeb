@@ -11,6 +11,9 @@ css/styles.css             Estilos del sitio
 js/main.js                 Nav, scrollspy de la URL, demo, animaciones y formulario
 demo/bridge.css            Ajustes de encaje (1280×750) y efectos de clic de la demo
 demo/bridge.js             Lógica de la demo: postMessage, pedido #1043 y clics guiados
+demo/tailwind.css          Tailwind compilado localmente para las 4 vistas (sin CDN)
+demo/fonts.css             @font-face de las fuentes e iconos locales
+demo/fonts/                Fuentes woff2 (Fraunces, Inter, Poppins, Playfair, Source Code Pro, Material Symbols)
 demo/pedidos.html          Pedidos en modo oscuro (Tailwind): modal y "marcar listo"
 demo/resumen.html          Resumen en modo oscuro; se actualiza con postMessage
 demo/productos.html        Productos / Menú en modo oscuro (Tailwind)
@@ -25,10 +28,12 @@ La sección `#demo` replica la técnica de base360: un marco de navegador con
 **iframes de 1280×750 escalados** (`transform: scale`), pestañas y carga diferida
 (`data-src`). No hay video ni backend.
 
-Las cuatro vistas son páginas HTML oscuras del panel (clases de **Tailwind Play
-CDN** y fuentes de Google). `bridge.css` las encaja al iframe de 750 px de alto
-(solo scrollea el `<main>` interno) y `bridge.js` añade el modo oscuro forzado,
-el protocolo con la web y las interacciones de la demo.
+Las cuatro vistas son páginas HTML oscuras del panel con clases de **Tailwind**
+y fuentes locales (`demo/tailwind.css` se compila estáticamente en el repo y
+`demo/fonts/` guarda las fuentes e iconos; no se carga nada de CDNs externos).
+`bridge.css` las encaja al iframe de 750 px de alto (solo scrollea el `<main>`
+interno) y `bridge.js` añade el modo oscuro forzado, el protocolo con la web y
+las interacciones de la demo.
 
 1. El teléfono del padre simula la conversación de WhatsApp.
 2. Al confirmar, el padre manda `postMessage` al iframe de Pedidos y el pedido
@@ -81,8 +86,10 @@ npx serve .
 
 Abrir `http://localhost:8080`.
 
-Las vistas de la demo cargan Tailwind Play CDN y Google Fonts, así que necesitan
-conexión a internet para verse con sus estilos.
+Las vistas de la demo y la landing usan CSS y fuentes locales (`demo/tailwind.css`,
+`demo/fonts.css` y `demo/fonts/`), así que se ven igual sin conexión a CDNs
+externos. Si se cambian clases en los HTML o en `bridge.js`, hay que regenerar
+`demo/tailwind.css` con Tailwind.
 
 ## Qué cambiar antes de publicar
 
