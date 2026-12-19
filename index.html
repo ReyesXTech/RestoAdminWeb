@@ -21,8 +21,28 @@
   <link rel="shortcut icon" href="assets/restoadmin-favicon.ico" />
   <link rel="apple-touch-icon" sizes="180x180" href="assets/restoadmin-icon-180.png" />
   <link rel="stylesheet" href="demo/fonts.css?v=6" />
-  <link rel="stylesheet" href="css/styles.css?v=6" />
+  <link rel="stylesheet" href="css/styles.css?v=7" />
   <script>document.documentElement.classList.add("js");</script>
+  <script>
+    /* En pantallas grandes el sitio crece de forma uniforme, como el zoom 133%
+       del navegador a 1920px, conservando las proporciones de los componentes.
+       Se aplica antes de pintar para evitar saltos de layout. */
+    (function () {
+      var BASE_WIDTH = 1440;
+      var MAX_ZOOM = 2.2;
+      function applyPageZoom() {
+        var w = window.innerWidth;
+        var z = w > BASE_WIDTH ? Math.min(MAX_ZOOM, w / BASE_WIDTH) : 1;
+        if (z > 1) {
+          document.documentElement.style.setProperty("--page-zoom", String(Math.round(z * 1000) / 1000));
+        } else {
+          document.documentElement.style.removeProperty("--page-zoom");
+        }
+      }
+      applyPageZoom();
+      window.addEventListener("resize", applyPageZoom);
+    })();
+  </script>
 </head>
 <body>
   <a class="skip-link" href="#contenido">Saltar al contenido</a>

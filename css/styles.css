@@ -38,6 +38,10 @@ body {
   line-height: 1.65;
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
+  /* En pantallas grandes el sitio crece de forma uniforme (como zoom 133% a
+     1920px) para que no se vea pequeño y centrado; conserva las proporciones
+     de todos los componentes. El valor lo calcula el script del <head>. */
+  zoom: var(--page-zoom, 1);
 }
 
 img { max-width: 100%; display: block; }
@@ -875,6 +879,7 @@ html { scroll-padding-top: calc(var(--promo-h) + 70px); }
 }
 
 @media (max-width: 900px) {
+  body { zoom: 1; }
   .launch { flex-direction: column; align-items: flex-start; }
   .nav__links, .nav > .container > .btn--small { display: none; }
   .nav__toggle { display: flex; }

@@ -80,6 +80,15 @@ scrolls internos (main, tablas y modales) usan una barra fina adaptada al tema
 claro u oscuro, y la leyenda/pestañas reservan su altura para que la sección no
 cambie de tamaño durante la animación.
 
+## Escala en computadora
+
+En pantallas mayores de 1440 px el sitio aplica una escala uniforme (`zoom`)
+calculada en el `<head>` como `ancho / 1440` (≈1.33× en una pantalla de 1920 px),
+antes de pintar, para que no se vea pequeño y centrado. Como escala todo el
+conjunto a la vez, conserva las proporciones de tarjetas, teléfono, demo, botones
+y formulario. En tablet y móvil `zoom` queda en 1. La página reajusta la escala al
+redimensionar la ventana.
+
 ## URL y scrollspy
 
 La URL se mantiene sincronizada con la sección visible (`#ventajas`,
