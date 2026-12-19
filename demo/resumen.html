@@ -1,145 +1,413 @@
-<!DOCTYPE html>
-<html lang="es">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=1280" />
-  <title>Resumen · demo</title>
-  <link rel="stylesheet" href="demo.css" />
+<!DOCTYPE html><html lang="es" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Resumen — RestoAdmin by Billy</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#216B4B',
+        'on-success': '#FFFFFF',
+        'success-container': '#132920',
+        'on-success-container': '#86D9B3',
+        'warning': '#D9A441',
+        'on-warning': '#271900',
+        'warning-container': '#2B2110',
+        'on-warning-container': '#F5BD58',
+        'light-primary': '#7D5400',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#F7BF59',
+        'light-on-primary-container': '#271A00',
+        'light-secondary': '#5E5442',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#F3E5CC',
+        'light-on-secondary-container': '#3B3222',
+        'light-tertiary': '#2A609D',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#D6E6FA',
+        'light-on-tertiary-container': '#00315D',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F9F9FB',
+        'light-on-background': '#11141B',
+        'light-surface': '#F9F9FB',
+        'light-surface-dim': '#DFE2E8',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F2F3F7',
+        'light-surface-container': '#EAECEF',
+        'light-surface-container-high': '#E1E4E9',
+        'light-surface-container-highest': '#D7DBE2',
+        'light-on-surface': '#11141B',
+        'light-surface-variant': '#E6E8EE',
+        'light-on-surface-variant': '#525A68',
+        'light-outline': '#7A8291',
+        'light-outline-variant': '#D9DCE3',
+        'light-inverse-surface': '#11141B',
+        'light-inverse-on-surface': '#F3F4F6',
+        'light-inverse-primary': '#F7BF59',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#F7BF59',
+        'dark-on-primary': '#271A00',
+        'dark-primary-container': '#D9A441',
+        'dark-on-primary-container': '#271A00',
+        'dark-secondary': '#E1C292',
+        'dark-on-secondary': '#2B2009',
+        'dark-secondary-container': '#2A2418',
+        'dark-on-secondary-container': '#E1C292',
+        'dark-tertiary': '#A7CAFF',
+        'dark-on-tertiary': '#00315D',
+        'dark-tertiary-container': '#183354',
+        'dark-on-tertiary-container': '#A7CAFF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#3B1514',
+        'dark-on-error-container': '#FFB4AB',
+        'dark-background': '#0B0D11',
+        'dark-on-background': '#F3F4F6',
+        'dark-surface': '#0B0D11',
+        'dark-surface-dim': '#0B0D11',
+        'dark-surface-bright': '#2A3140',
+        'dark-surface-container-lowest': '#07090C',
+        'dark-surface-container-low': '#11141B',
+        'dark-surface-container': '#161A23',
+        'dark-surface-container-high': '#1D222D',
+        'dark-surface-container-highest': '#252B38',
+        'dark-on-surface': '#F3F4F6',
+        'dark-surface-variant': '#252B38',
+        'dark-on-surface-variant': '#9CA3AF',
+        'dark-outline': '#6B7280',
+        'dark-outline-variant': '#232834',
+        'dark-inverse-surface': '#F3F4F6',
+        'dark-inverse-on-surface': '#11141B',
+        'dark-inverse-primary': '#8F6200',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '6px',
+        'lg': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'headline': ['"Playfair"', 'sans-serif'],
+        'title': ['"Poppins"', 'sans-serif'],
+        'body': ['"Poppins"', 'sans-serif'],
+        'label': ['"Poppins"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-md': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '17px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.6px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.8px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '140ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+  <link rel="stylesheet" href="bridge.css">
 </head>
-<body data-view="resumen">
-  <div class="app">
-    <aside class="sidebar" id="app-sidebar"></aside>
-    <div class="main">
-      <header class="topbar" id="app-topbar"></header>
-      <main class="content">
-        <div class="page-head">
-          <div class="page-title">
-            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z"/></svg>
-            <h1>Resumen</h1>
-          </div>
-          <button class="btn-ghost" type="button">Actualizar</button>
+<body data-view="resumen" class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased">
+
+  <div class="min-h-[1024px] w-full flex bg-light-surface dark:bg-dark-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Sidebar -->
+    <aside class="w-60 shrink-0 min-h-[1024px] flex flex-col justify-between bg-light-surface-container-low dark:bg-dark-surface-container-lowest border-r border-light-outline-variant dark:border-dark-outline-variant" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col">
+        <!-- Brand Header -->
+        <div class="h-14 px-gutter-lg flex items-center gap-gutter-sm border-b border-light-outline-variant dark:border-dark-outline-variant">
+          <img src="img/logo-dark.png" alt="RestoAdmin" class="w-7 h-7 object-contain shrink-0 hidden dark:block">
+          <img src="img/logo-light.png" alt="RestoAdmin" class="w-7 h-7 object-contain shrink-0 block dark:hidden">
+          <span data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">RestoAdmin</span>
         </div>
 
-        <div class="stat-grid">
-          <div class="stat-card">
-            <span class="label">Pedidos</span>
-            <strong class="value" id="statOrders">5</strong>
-            <span class="hint" id="statOrdersHint">2 listos · 2 pendientes</span>
+        <!-- Primary Navigation -->
+        <nav aria-label="Navegación principal" class="p-gutter-md flex flex-col gap-gutter-xs">
+          <a href="#pedidos" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">restaurant</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Pedidos</span>
+          </a>
+          <a href="#resumen" aria-current="page" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded bg-light-surface-container dark:bg-dark-surface-container border-l-2 border-light-primary dark:border-dark-primary text-light-primary dark:text-dark-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Resumen</span>
+          </a>
+          <a href="#cancelados" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">cancel</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Pedidos Cancelados</span>
+          </a>
+          <a href="#historial" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">history</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Historial</span>
+          </a>
+          <a href="#clientes" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">group</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Clientes</span>
+          </a>
+          <a href="#productos" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">menu_book</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Productos</span>
+          </a>
+          <a href="#administracion" class="flex items-center justify-between px-gutter-md py-gutter-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change">
+            <span class="flex items-center gap-gutter-md">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">verified_user</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Administración</span>
+            </span>
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">expand_more</span>
+          </a>
+          <a href="#ayuda" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">help</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Ayuda</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Sidebar Footer -->
+      <div class="flex flex-col border-t border-light-outline-variant dark:border-dark-outline-variant">
+        <div class="p-gutter-md border-b border-light-outline-variant dark:border-dark-outline-variant">
+          <a href="#ajustes" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">settings</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Ajustes</span>
+          </a>
+        </div>
+        <div class="p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-center gap-gutter-sm">
+            <div class="w-9 h-9 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container dark:bg-dark-surface-container flex items-center justify-center p-gutter-xs shrink-0">
+              <img src="img/billy.png" alt="Billy" class="w-full h-full object-contain">
+            </div>
+            <div class="flex flex-col">
+              <span data-design-text-token="title-sm" class="font-title text-title-sm text-light-primary dark:text-dark-primary">Billy</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Tecnología para restaurantes</span>
+            </div>
           </div>
-          <div class="stat-card">
-            <span class="label">Ventas (CUP)</span>
-            <strong class="value" id="statRevenue">8,600</strong>
-            <span class="hint" id="statRevenueHint">2 pedidos listos</span>
+          <div class="flex flex-col">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant">WhatsApp</span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface tabular-nums">+53 5949 7049</span>
           </div>
-          <div class="stat-card">
-            <span class="label">Ticket promedio</span>
-            <strong class="value" id="statTicket">4,300</strong>
-            <span class="hint">por pedido listo</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="flex-1 min-w-0 flex flex-col">
+      <!-- Top Bar -->
+      <header class="h-14 px-gutter-xl flex items-center justify-between border-b border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface">
+        <div class="flex items-center gap-gutter-md">
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Contraer menú" class="inline-flex items-center justify-center w-8 h-8 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low text-light-on-surface-variant dark:text-dark-on-surface-variant hover:border-light-primary dark:hover:border-dark-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">dock_to_right</span>
+          </button>
+          <div class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-xs rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low">
+            <span class="material-symbols-outlined text-body-md text-light-primary dark:text-dark-primary" aria-hidden="true">restaurant</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">Por definir...</span>
           </div>
-          <div class="stat-card">
-            <span class="label">Cancelados</span>
-            <strong class="value" id="statCancelled">1</strong>
-            <span class="hint">últimos 7 días</span>
+        </div>
+        <div class="flex items-center gap-gutter-md">
+          <button id="themeToggle" type="button" aria-label="Cambiar tema" class="inline-flex items-center justify-center w-8 h-8 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low text-light-on-surface-variant dark:text-dark-on-surface-variant hover:border-light-primary dark:hover:border-dark-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">contrast</span>
+          </button>
+          <div class="flex items-center gap-gutter-md pl-gutter-md border-l border-light-outline-variant dark:border-dark-outline-variant">
+            <div class="text-right flex flex-col">
+              <span data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface dark:text-dark-on-surface">admin</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant">Administrador</span>
+            </div>
+            <button type="button" aria-label="Cerrar sesión" class="inline-flex items-center justify-center w-8 h-8 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low text-light-on-surface-variant dark:text-dark-on-surface-variant hover:border-light-error dark:hover:border-dark-error hover:text-light-error dark:hover:text-dark-error transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">logout</span>
+            </button>
           </div>
+        </div>
+      </header>
+
+      <!-- Main Content -->
+      <main class="flex-1 p-gutter-xl flex flex-col gap-gutter-xl">
+        <!-- Page Header -->
+        <div class="flex items-start justify-between gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-xs">
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface">Resumen</h1>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant max-w-prose">Ventas de productos de los últimos 7 días. Solo cuentan como venta los pedidos listos. Los envíos se muestran aparte.</p>
+          </div>
+          <!-- COMPONENT: button-primary -->
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary hover:opacity-90 active:opacity-80 transition-opacity duration-state-change shrink-0">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Actualizar</span>
+          </button>
         </div>
 
-        <p class="section-label">Productos más vendidos</p>
-        <div class="table-card">
-          <table>
-            <thead><tr><th>Producto</th><th>Cantidad</th><th>Importe</th></tr></thead>
-            <tbody>
-              <tr><td>Hamburguesa BBQ</td><td class="num">5</td><td class="num">3,250 CUP</td></tr>
-              <tr><td>Hamburguesa Clásica</td><td class="num">5</td><td class="num">2,500 CUP</td></tr>
-              <tr><td>Combo Roll Variado</td><td class="num" id="comboQty">2</td><td class="num" id="comboAmount">1,700 CUP</td></tr>
-              <tr><td>Tiramisú</td><td class="num">5</td><td class="num">1,600 CUP</td></tr>
-              <tr><td>Flan de Coco</td><td class="num">5</td><td class="num">1,250 CUP</td></tr>
-            </tbody>
-          </table>
-        </div>
+        <!-- KPI Metrics Row -->
+        <section aria-label="Indicadores principales" class="grid grid-cols-4 gap-gutter-lg items-stretch">
+          <div class="h-full p-gutter-lg rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low flex flex-col justify-between gap-gutter-md">
+            <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant">Pedidos</span>
+            <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface tabular-nums">14</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">9 listos · 2 pendientes</span>
+          </div>
 
-        <p class="section-label">Horas con más pedidos</p>
-        <div class="table-card">
-          <table>
-            <thead><tr><th>Hora</th><th>Pedidos</th><th></th></tr></thead>
-            <tbody>
-              <tr><td class="num">13:00</td><td class="num">1</td><td style="width:55%"><span class="bar" style="width:30%"></span></td></tr>
-              <tr><td class="num">11:00</td><td class="num">1</td><td><span class="bar" style="width:30%"></span></td></tr>
-              <tr><td class="num">22:00</td><td class="num" id="hour22">1</td><td><span class="bar" id="bar22" style="width:30%"></span></td></tr>
-            </tbody>
-          </table>
-        </div>
+          <div class="h-full p-gutter-lg rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low flex flex-col justify-between gap-gutter-md">
+            <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant">Ventas productos (CUP)</span>
+            <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-primary dark:text-dark-primary tabular-nums">14,210</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">9 pedidos listos</span>
+          </div>
+
+          <div class="h-full p-gutter-lg rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low flex flex-col justify-between gap-gutter-md">
+            <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant">Envíos mensajero (CUP)</span>
+            <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface tabular-nums">1,200</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">9 pedidos · no es ingreso del restaurante</span>
+          </div>
+
+          <div class="h-full p-gutter-lg rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low flex flex-col justify-between gap-gutter-md">
+            <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant">Cancelados</span>
+            <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-error dark:text-dark-error tabular-nums">3</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">en los últimos 7 días</span>
+          </div>
+        </section>
+
+        <!-- Productos más vendidos -->
+        <section aria-label="Productos más vendidos" class="flex flex-col gap-gutter-md">
+          <h2 data-design-text-token="label-md" class="font-label text-label-md uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant">Productos más vendidos</h2>
+          <!-- COMPONENT: table-standard -->
+          <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="w-full overflow-x-auto rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-light-surface-container dark:bg-dark-surface-container border-b border-light-outline-variant dark:border-dark-outline-variant">
+                <tr>
+                  <th scope="col" class="px-gutter-lg py-gutter-md">
+                    <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant">Producto</span>
+                  </th>
+                  <th scope="col" class="px-gutter-lg py-gutter-md text-right">
+                    <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant">Cantidad</span>
+                  </th>
+                  <th scope="col" class="px-gutter-lg py-gutter-md text-right">
+                    <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant">Importe</span>
+                  </th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-light-outline-variant dark:divide-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface">
+                <tr class="hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container transition-colors duration-state-change">
+                  <td class="px-gutter-lg py-gutter-md"><span data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface dark:text-dark-on-surface">Pizza de queso</span></td>
+                  <td class="px-gutter-lg py-gutter-md text-right"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">2</span></td>
+                  <td class="px-gutter-lg py-gutter-md text-right"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-primary dark:text-dark-primary tabular-nums">2,000 CUP</span></td>
+                </tr>
+                <tr class="hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container transition-colors duration-state-change">
+                  <td class="px-gutter-lg py-gutter-md"><span data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface dark:text-dark-on-surface">Hamburguesa BBQ</span></td>
+                  <td class="px-gutter-lg py-gutter-md text-right"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">3</span></td>
+                  <td class="px-gutter-lg py-gutter-md text-right"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-primary dark:text-dark-primary tabular-nums">1,950 CUP</span></td>
+                </tr>
+                <tr class="hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container transition-colors duration-state-change">
+                  <td class="px-gutter-lg py-gutter-md"><span data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface dark:text-dark-on-surface">Lechón Asado</span></td>
+                  <td class="px-gutter-lg py-gutter-md text-right"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">2</span></td>
+                  <td class="px-gutter-lg py-gutter-md text-right"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-primary dark:text-dark-primary tabular-nums">1,900 CUP</span></td>
+                </tr>
+                <tr class="hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container transition-colors duration-state-change">
+                  <td class="px-gutter-lg py-gutter-md"><span data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface dark:text-dark-on-surface">Ropa Vieja</span></td>
+                  <td class="px-gutter-lg py-gutter-md text-right"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">2</span></td>
+                  <td class="px-gutter-lg py-gutter-md text-right"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-primary dark:text-dark-primary tabular-nums">1,700 CUP</span></td>
+                </tr>
+                <tr class="hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container transition-colors duration-state-change">
+                  <td class="px-gutter-lg py-gutter-md"><span data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface dark:text-dark-on-surface">Croquetas de Jamón</span></td>
+                  <td class="px-gutter-lg py-gutter-md text-right"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">4</span></td>
+                  <td class="px-gutter-lg py-gutter-md text-right"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-primary dark:text-dark-primary tabular-nums">1,120 CUP</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Horas de entrega más pedidas -->
+        <section aria-label="Horas de entrega más pedidas" class="flex flex-col gap-gutter-sm">
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 data-design-text-token="label-md" class="font-label text-label-md uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant">Horas de entrega más pedidas</h2>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Según la hora para la que el cliente pidió el pedido, no la hora en que lo hizo. No incluye cancelados.</p>
+          </div>
+          <!-- COMPONENT: table-standard -->
+          <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="w-full overflow-x-auto rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-light-surface-container dark:bg-dark-surface-container border-b border-light-outline-variant dark:border-dark-outline-variant">
+                <tr>
+                  <th scope="col" class="px-gutter-lg py-gutter-md">
+                    <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant">Hora de entrega</span>
+                  </th>
+                  <th scope="col" class="px-gutter-lg py-gutter-md text-right">
+                    <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant">Pedidos</span>
+                  </th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-light-outline-variant dark:divide-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface">
+                <tr class="hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container transition-colors duration-state-change">
+                  <td class="px-gutter-lg py-gutter-md"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface tabular-nums">12:00 PM — 01:00 PM</span></td>
+                  <td class="px-gutter-lg py-gutter-md text-right"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-primary dark:text-dark-primary tabular-nums">5</span></td>
+                </tr>
+                <tr class="hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container transition-colors duration-state-change">
+                  <td class="px-gutter-lg py-gutter-md"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface tabular-nums">07:00 PM — 08:00 PM</span></td>
+                  <td class="px-gutter-lg py-gutter-md text-right"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-primary dark:text-dark-primary tabular-nums">4</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
       </main>
     </div>
   </div>
 
-  <div class="toast" id="toast">Resumen actualizado</div>
-  <script src="shell.js"></script>
   <script>
-    (function () {
-      "use strict";
-
-      const initial = {
-        orders: 5, ready: 2, pending: 2, revenue: 8600, ticket: 4300, cancelled: 1,
-        comboQty: 2, comboAmount: 1700, hour22: 1,
-      };
-      let state = { ...initial };
-
-      const money = (n) => n.toLocaleString("es-ES") + " CUP";
-      const $ = (id) => document.getElementById(id);
-      const toast = $("toast");
-
-      function render() {
-        $("statOrders").textContent = state.orders;
-        $("statOrdersHint").textContent = `${state.ready} listos · ${state.pending} pendientes`;
-        $("statRevenue").textContent = money(state.revenue).replace(" CUP", "");
-        $("statRevenueHint").textContent = `${state.ready} pedidos listos`;
-        $("statTicket").textContent = money(state.ticket).replace(" CUP", "");
-        $("statCancelled").textContent = state.cancelled;
-        $("comboQty").textContent = state.comboQty;
-        $("comboAmount").textContent = money(state.comboAmount);
-        $("hour22").textContent = state.hour22;
-        $("bar22").style.width = state.hour22 > 1 ? "58%" : "30%";
-      }
-
-      function showToast(message) {
-        toast.textContent = message;
-        toast.classList.add("show");
-        clearTimeout(showToast.timer);
-        showToast.timer = setTimeout(() => toast.classList.remove("show"), 2600);
-      }
-
-      window.addEventListener("message", (event) => {
-        const data = event.data || {};
-
-        if (data.type === "order-ready") {
-          state.ready = 3;
-          state.pending = 1;
-          state.revenue = 10400;
-          state.ticket = Math.round(10400 / 3);
-          state.comboQty = 4;
-          state.comboAmount = 3400;
-          state.hour22 = 2;
-          render();
-          showToast("Venta actualizada: +1,800 CUP");
-        }
-
-        if (data.type === "spotlight" && data.target === "revenue") {
-          const card = $("statRevenue").closest(".stat-card");
-          if (card) {
-            card.classList.add("spotlight");
-            setTimeout(() => card.classList.remove("spotlight"), 3200);
-          }
-        }
-
-        if (data.type === "reset") {
-          state = { ...initial };
-          render();
-        }
-      });
-
-      render();
-      window.parent.postMessage({ type: "frame-ready", view: "resumen" }, "*");
-    })();
+    document.getElementById('themeToggle').addEventListener('click', function () {
+      document.documentElement.classList.toggle('dark');
+    });
   </script>
-</body>
-</html>
+
+
+  <script src="bridge.js"></script>
+</body></html>

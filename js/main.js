@@ -265,10 +265,18 @@
       modeLabel.textContent = text;
       modeLabel.classList.toggle("is-manual", !!manual);
     };
+    const cancelFramesAuto = () => {
+      Object.values(frames).forEach((frame) => {
+        if (frame && frame.contentWindow) {
+          frame.contentWindow.postMessage({ type: "cancel-auto" }, "*");
+        }
+      });
+    };
     const stopAuto = (message) => {
       autoFlow = false;
       runToken++;
       clearTimers();
+      cancelFramesAuto();
       if (chat) chat.querySelectorAll(".bubble--typing").forEach((el) => el.remove());
       setMode("● Manual", true);
       if (message && caption) caption.textContent = message;
@@ -457,8 +465,12 @@
       autoFlow = true;
       state.created = false;
       state.ready = false;
-      post("pedidos", { type: "reset" });
-      post("resumen", { type: "reset" });
+      cancelFramesAuto();
+      Object.keys(frames).forEach((view) => {
+        if (frames[view] && frames[view].dataset.loaded === "true") {
+          post(view, { type: "reset" });
+        }
+      });
       if (badge) badge.hidden = true;
       if (chat) chat.innerHTML = "";
       setMode("● Automático", false);

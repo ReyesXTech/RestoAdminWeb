@@ -1,301 +1,576 @@
-<!DOCTYPE html>
-<html lang="es">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=1280" />
-  <title>Pedidos · demo</title>
-  <link rel="stylesheet" href="demo.css" />
+<!DOCTYPE html><html lang="es" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pedidos — RestoAdmin by Billy</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#216B4B',
+        'on-success': '#FFFFFF',
+        'success-container': '#132920',
+        'on-success-container': '#86D9B3',
+        'warning': '#D9A441',
+        'on-warning': '#271900',
+        'warning-container': '#2B2110',
+        'on-warning-container': '#F5BD58',
+        'light-primary': '#7D5400',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#F7BF59',
+        'light-on-primary-container': '#271A00',
+        'light-secondary': '#5E5442',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#F3E5CC',
+        'light-on-secondary-container': '#3B3222',
+        'light-tertiary': '#2A609D',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#D6E6FA',
+        'light-on-tertiary-container': '#00315D',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F9F9FB',
+        'light-on-background': '#11141B',
+        'light-surface': '#F9F9FB',
+        'light-surface-dim': '#DFE2E8',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F2F3F7',
+        'light-surface-container': '#EAECEF',
+        'light-surface-container-high': '#E1E4E9',
+        'light-surface-container-highest': '#D7DBE2',
+        'light-on-surface': '#11141B',
+        'light-surface-variant': '#E6E8EE',
+        'light-on-surface-variant': '#525A68',
+        'light-outline': '#7A8291',
+        'light-outline-variant': '#D9DCE3',
+        'light-inverse-surface': '#11141B',
+        'light-inverse-on-surface': '#F3F4F6',
+        'light-inverse-primary': '#F7BF59',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#F7BF59',
+        'dark-on-primary': '#271A00',
+        'dark-primary-container': '#D9A441',
+        'dark-on-primary-container': '#271A00',
+        'dark-secondary': '#E1C292',
+        'dark-on-secondary': '#2B2009',
+        'dark-secondary-container': '#2A2418',
+        'dark-on-secondary-container': '#E1C292',
+        'dark-tertiary': '#A7CAFF',
+        'dark-on-tertiary': '#00315D',
+        'dark-tertiary-container': '#183354',
+        'dark-on-tertiary-container': '#A7CAFF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#3B1514',
+        'dark-on-error-container': '#FFB4AB',
+        'dark-background': '#0B0D11',
+        'dark-on-background': '#F3F4F6',
+        'dark-surface': '#0B0D11',
+        'dark-surface-dim': '#0B0D11',
+        'dark-surface-bright': '#2A3140',
+        'dark-surface-container-lowest': '#07090C',
+        'dark-surface-container-low': '#11141B',
+        'dark-surface-container': '#161A23',
+        'dark-surface-container-high': '#1D222D',
+        'dark-surface-container-highest': '#252B38',
+        'dark-on-surface': '#F3F4F6',
+        'dark-surface-variant': '#252B38',
+        'dark-on-surface-variant': '#9CA3AF',
+        'dark-outline': '#6B7280',
+        'dark-outline-variant': '#232834',
+        'dark-inverse-surface': '#F3F4F6',
+        'dark-inverse-on-surface': '#11141B',
+        'dark-inverse-primary': '#8F6200',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '6px',
+        'lg': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'headline': ['"Playfair"', 'sans-serif'],
+        'title': ['"Poppins"', 'sans-serif'],
+        'body': ['"Poppins"', 'sans-serif'],
+        'label': ['"Poppins"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-md': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '17px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.6px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.8px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '140ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+  <link rel="stylesheet" href="bridge.css">
 </head>
-<body data-view="pedidos">
-  <div class="app">
-    <aside class="sidebar" id="app-sidebar"></aside>
-    <div class="main">
-      <header class="topbar" id="app-topbar"></header>
-      <main class="content">
-        <div class="page-head">
-          <div class="page-title">
-            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2zm-7 14H7v-2h5v2zm5-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg>
-            <h1>Pedidos</h1>
-          </div>
-          <button class="btn-primary" type="button" data-fake="nuevo">+ Nuevo pedido</button>
+<body data-view="pedidos" class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased">
+
+  <div class="min-h-[1024px] w-full flex bg-light-surface dark:bg-dark-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Sidebar -->
+    <aside class="w-60 shrink-0 min-h-[1024px] flex flex-col justify-between bg-light-surface-container-low dark:bg-dark-surface-container-lowest border-r border-light-outline-variant dark:border-dark-outline-variant" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col">
+        <!-- Brand Header -->
+        <div class="h-14 px-gutter-lg flex items-center gap-gutter-sm border-b border-light-outline-variant dark:border-dark-outline-variant">
+          <img src="img/logo-dark.png" alt="RestoAdmin" class="w-7 h-7 object-contain shrink-0 hidden dark:block">
+          <img src="img/logo-light.png" alt="RestoAdmin" class="w-7 h-7 object-contain shrink-0 block dark:hidden">
+          <span data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">RestoAdmin</span>
         </div>
 
-        <div class="board">
-          <section class="column column--pending">
-            <header class="col-head">
-              <span>Pendientes</span>
-              <span class="count" id="pendingCount">0</span>
+        <!-- Primary Navigation -->
+        <nav aria-label="Navegación principal" class="p-gutter-md flex flex-col gap-gutter-xs">
+          <a href="#pedidos" aria-current="page" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded bg-light-surface-container dark:bg-dark-surface-container border-l-2 border-light-primary dark:border-dark-primary text-light-primary dark:text-dark-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">restaurant</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Pedidos</span>
+          </a>
+
+          <a href="#resumen" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Resumen</span>
+          </a>
+
+          <a href="#cancelados" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">cancel</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Pedidos Cancelados</span>
+          </a>
+
+          <a href="#historial" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">history</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Historial</span>
+          </a>
+
+          <a href="#clientes" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">group</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Clientes</span>
+          </a>
+
+          <a href="#productos" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">menu_book</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Productos</span>
+          </a>
+
+          <a href="#administracion" class="flex items-center justify-between px-gutter-md py-gutter-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change">
+            <span class="flex items-center gap-gutter-md">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">verified_user</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Administración</span>
+            </span>
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">expand_more</span>
+          </a>
+
+          <a href="#ayuda" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">help</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Ayuda</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Sidebar Footer -->
+      <div class="flex flex-col border-t border-light-outline-variant dark:border-dark-outline-variant">
+        <div class="p-gutter-md border-b border-light-outline-variant dark:border-dark-outline-variant">
+          <a href="#ajustes" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">settings</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Ajustes</span>
+          </a>
+        </div>
+
+        <div class="p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-center gap-gutter-sm">
+            <div class="w-9 h-9 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container dark:bg-dark-surface-container flex items-center justify-center p-gutter-xs shrink-0">
+              <img src="img/billy.png" alt="Billy" class="w-full h-full object-contain">
+            </div>
+            <div class="flex flex-col">
+              <span data-design-text-token="title-sm" class="font-title text-title-sm text-light-primary dark:text-dark-primary">Billy</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Tecnología para restaurantes</span>
+            </div>
+          </div>
+          <div class="flex flex-col">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant">WhatsApp</span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface tabular-nums">+53 5949 7049</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="flex-1 min-w-0 flex flex-col">
+
+      <!-- Top Bar -->
+      <header class="h-14 px-gutter-xl flex items-center justify-between border-b border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface">
+        <div class="flex items-center gap-gutter-md">
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Contraer menú" class="inline-flex items-center justify-center w-8 h-8 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low text-light-on-surface-variant dark:text-dark-on-surface-variant hover:border-light-primary dark:hover:border-dark-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">dock_to_right</span>
+          </button>
+
+          <div class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-xs rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low">
+            <span class="material-symbols-outlined text-body-md text-light-primary dark:text-dark-primary" aria-hidden="true">restaurant</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">Por definir...</span>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-gutter-md">
+          <button id="themeToggle" type="button" aria-label="Cambiar tema" class="inline-flex items-center justify-center w-8 h-8 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low text-light-on-surface-variant dark:text-dark-on-surface-variant hover:border-light-primary dark:hover:border-dark-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">contrast</span>
+          </button>
+
+          <div class="flex items-center gap-gutter-md pl-gutter-md border-l border-light-outline-variant dark:border-dark-outline-variant">
+            <div class="text-right flex flex-col">
+              <span data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface dark:text-dark-on-surface">admin</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant">Administrador</span>
+            </div>
+            <button type="button" aria-label="Cerrar sesión" class="inline-flex items-center justify-center w-8 h-8 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low text-light-on-surface-variant dark:text-dark-on-surface-variant hover:border-light-error dark:hover:border-dark-error hover:text-light-error dark:hover:text-dark-error transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">logout</span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Content -->
+      <main class="flex-1 p-gutter-xl flex flex-col gap-gutter-xl">
+
+        <!-- Page Header -->
+        <div class="flex items-center justify-between gap-gutter-lg">
+          <div class="flex items-center gap-gutter-md">
+            <span class="material-symbols-outlined text-headline-md text-light-primary dark:text-dark-primary" aria-hidden="true">receipt_long</span>
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface">Pedidos</h1>
+          </div>
+
+          <!-- COMPONENT: button-with-icon -->
+          <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary hover:opacity-90 active:opacity-80 transition-opacity duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Nuevo pedido</span>
+          </button>
+        </div>
+
+        <!-- Two-Column Kanban Board -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-gutter-xl items-start">
+
+          <!-- Column 1: PENDIENTES -->
+          <section class="rounded-lg border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low overflow-hidden flex flex-col">
+            <header class="px-gutter-lg py-gutter-md border-b border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container dark:bg-dark-surface-container flex items-center justify-between gap-gutter-md">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="w-2 h-2 rounded-full bg-warning" aria-hidden="true"></span>
+                <h2 data-design-text-token="label-md" class="font-label text-label-md uppercase text-light-primary dark:text-dark-primary">Pendientes</h2>
+                <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center justify-center px-gutter-sm py-gutter-xs rounded bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant text-light-primary dark:text-dark-primary tabular-nums">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">2</span>
+                </span>
+              </div>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Ordenado por hora de entrega deseada</span>
             </header>
-            <div class="col-body" id="pendingList"></div>
+
+            <div class="p-gutter-md flex flex-col gap-gutter-md">
+
+              <!-- Compact Order Card 1 -->
+              <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-order="yanelis" class="p-gutter-md rounded-md bg-light-surface-container-lowest dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant border-l-2 border-l-warning hover:border-light-primary dark:hover:border-dark-primary transition-colors duration-state-change flex flex-col gap-gutter-sm cursor-pointer" onclick="openOrderModal(&#39;yanelis&#39;)">
+                <div class="flex items-start justify-between gap-gutter-md">
+                  <div class="flex flex-col gap-gutter-xs min-w-0">
+                    <div class="flex items-center gap-gutter-sm">
+                      <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Yanelis Suárez</h3>
+                      <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-primary dark:text-dark-primary tabular-nums">· 900 CUP</span>
+                    </div>
+                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">
+                      Calle del Farol #14, Reparto Los Jazmines Nuevos, Santa Clara (Casa de dos plantas, portón azul)
+                    </p>
+                  </div>
+
+                  <div class="flex items-center gap-gutter-xs shrink-0" onclick="event.stopPropagation()">
+                    <button type="button" aria-label="Marcar listo" class="inline-flex items-center justify-center w-7 h-7 rounded border border-success/40 bg-success-container text-on-success-container hover:bg-success hover:text-on-success transition-colors duration-state-change">
+                      <span class="material-symbols-outlined text-body-md" aria-hidden="true">check</span>
+                    </button>
+                    <button type="button" aria-label="Editar pedido" class="inline-flex items-center justify-center w-7 h-7 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant hover:border-light-primary dark:hover:border-dark-primary hover:text-light-primary dark:hover:text-dark-primary transition-colors duration-state-change">
+                      <span class="material-symbols-outlined text-body-md" aria-hidden="true">edit</span>
+                    </button>
+                    <button type="button" aria-label="Cancelar pedido" class="inline-flex items-center justify-center w-7 h-7 rounded border border-light-error/30 dark:border-dark-error/30 bg-light-error-container dark:bg-dark-error-container text-light-on-error-container dark:text-dark-on-error-container hover:opacity-85 transition-opacity duration-state-change">
+                      <span class="material-symbols-outlined text-body-md" aria-hidden="true">close</span>
+                    </button>
+                  </div>
+                </div>
+
+                <div class="pt-gutter-sm border-t border-light-outline-variant dark:border-dark-outline-variant flex flex-wrap items-center justify-between gap-gutter-sm">
+                  <div class="flex items-center gap-gutter-md">
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant inline-flex items-center gap-gutter-xs">
+                      <span class="material-symbols-outlined text-body-md" aria-hidden="true">local_shipping</span>
+                      Centro histórico · 100 CUP
+                    </span>
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface px-gutter-sm py-gutter-xs rounded bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant tabular-nums">
+                      +53 5 5501011
+                    </span>
+                  </div>
+
+                  <div class="flex items-center gap-gutter-xs">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant">Entrega</span>
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-primary dark:text-dark-primary tabular-nums">10:00</span>
+                  </div>
+                </div>
+              </article>
+
+              <!-- Compact Order Card 2 -->
+              <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-order="osmany" class="p-gutter-md rounded-md bg-light-surface-container-lowest dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant border-l-2 border-l-warning hover:border-light-primary dark:hover:border-dark-primary transition-colors duration-state-change flex flex-col gap-gutter-sm cursor-pointer" onclick="openOrderModal(&#39;osmany&#39;)">
+                <div class="flex items-start justify-between gap-gutter-md">
+                  <div class="flex flex-col gap-gutter-xs min-w-0">
+                    <div class="flex items-center gap-gutter-sm">
+                      <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Osmany Calderón</h3>
+                      <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-primary dark:text-dark-primary tabular-nums">· 1,620 CUP</span>
+                    </div>
+                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">
+                      Calle de la Ceiba #27, Reparto La Ceiba del Este, Camagüey (Frente al parque del barrio)
+                    </p>
+                  </div>
+
+                  <div class="flex items-center gap-gutter-xs shrink-0" onclick="event.stopPropagation()">
+                    <button type="button" aria-label="Marcar listo" class="inline-flex items-center justify-center w-7 h-7 rounded border border-success/40 bg-success-container text-on-success-container hover:bg-success hover:text-on-success transition-colors duration-state-change">
+                      <span class="material-symbols-outlined text-body-md" aria-hidden="true">check</span>
+                    </button>
+                    <button type="button" aria-label="Editar pedido" class="inline-flex items-center justify-center w-7 h-7 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant hover:border-light-primary dark:hover:border-dark-primary hover:text-light-primary dark:hover:text-dark-primary transition-colors duration-state-change">
+                      <span class="material-symbols-outlined text-body-md" aria-hidden="true">edit</span>
+                    </button>
+                    <button type="button" aria-label="Cancelar pedido" class="inline-flex items-center justify-center w-7 h-7 rounded border border-light-error/30 dark:border-dark-error/30 bg-light-error-container dark:bg-dark-error-container text-light-on-error-container dark:text-dark-on-error-container hover:opacity-85 transition-opacity duration-state-change">
+                      <span class="material-symbols-outlined text-body-md" aria-hidden="true">close</span>
+                    </button>
+                  </div>
+                </div>
+
+                <div class="pt-gutter-sm border-t border-light-outline-variant dark:border-dark-outline-variant flex flex-wrap items-center justify-between gap-gutter-sm">
+                  <div class="flex items-center gap-gutter-md">
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant inline-flex items-center gap-gutter-xs">
+                      <span class="material-symbols-outlined text-body-md" aria-hidden="true">local_shipping</span>
+                      Zona Norte · 200 CUP
+                    </span>
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface px-gutter-sm py-gutter-xs rounded bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant tabular-nums">
+                      +53 5 5501012
+                    </span>
+                  </div>
+
+                  <div class="flex items-center gap-gutter-xs">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant">Entrega</span>
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-primary dark:text-dark-primary tabular-nums">10:30</span>
+                  </div>
+                </div>
+              </article>
+
+            </div>
           </section>
 
-          <section class="column column--ready">
-            <header class="col-head">
-              <span>Listos</span>
-              <span class="count" id="readyCount">0</span>
+          <!-- Column 2: LISTOS -->
+          <section class="rounded-lg border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low overflow-hidden flex flex-col">
+            <header class="px-gutter-lg py-gutter-md border-b border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container dark:bg-dark-surface-container flex items-center justify-between gap-gutter-md">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="w-2 h-2 rounded-full bg-success dark:bg-on-success-container" aria-hidden="true"></span>
+                <h2 data-design-text-token="label-md" class="font-label text-label-md uppercase text-success dark:text-on-success-container">Listos</h2>
+                <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center justify-center px-gutter-sm py-gutter-xs rounded bg-success-container border border-success/40 text-on-success-container tabular-nums">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">1</span>
+                </span>
+              </div>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Ordenado por hora de entrega</span>
             </header>
-            <div class="col-body" id="readyList"></div>
+
+            <div class="p-gutter-md flex flex-col gap-gutter-md">
+
+              <!-- Compact Ready Order Card -->
+              <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-order="dayron" class="p-gutter-md rounded-md bg-light-surface-container-lowest dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant border-l-2 border-l-success hover:border-success transition-colors duration-state-change flex flex-col gap-gutter-sm cursor-pointer" onclick="openOrderModal(&#39;dayron&#39;)">
+                <div class="flex items-start justify-between gap-gutter-md">
+                  <div class="flex flex-col gap-gutter-xs min-w-0">
+                    <div class="flex items-center gap-gutter-sm">
+                      <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Dayron Betancourt</h3>
+                      <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-success dark:text-on-success-container tabular-nums">· 1,200 CUP</span>
+                    </div>
+                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">
+                      Calle Los Mameyes #8, Reparto Loma Verde, Holguín (Cerca de la bodega)
+                    </p>
+                  </div>
+
+                  <div class="flex items-center gap-gutter-xs shrink-0" onclick="event.stopPropagation()">
+                    <button type="button" aria-label="Volver a pendiente" class="inline-flex items-center justify-center w-7 h-7 rounded border border-warning/40 bg-warning-container text-on-warning-container hover:opacity-85 transition-opacity duration-state-change">
+                      <span class="material-symbols-outlined text-body-md" aria-hidden="true">undo</span>
+                    </button>
+                    <button type="button" aria-label="Cancelar pedido" class="inline-flex items-center justify-center w-7 h-7 rounded border border-light-error/30 dark:border-dark-error/30 bg-light-error-container dark:bg-dark-error-container text-light-on-error-container dark:text-dark-on-error-container hover:opacity-85 transition-opacity duration-state-change">
+                      <span class="material-symbols-outlined text-body-md" aria-hidden="true">close</span>
+                    </button>
+                  </div>
+                </div>
+
+                <div class="pt-gutter-sm border-t border-light-outline-variant dark:border-dark-outline-variant flex flex-wrap items-center justify-between gap-gutter-sm">
+                  <div class="flex items-center gap-gutter-md">
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant inline-flex items-center gap-gutter-xs">
+                      <span class="material-symbols-outlined text-body-md" aria-hidden="true">local_shipping</span>
+                      Centro histórico · 100 CUP
+                    </span>
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface px-gutter-sm py-gutter-xs rounded bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant tabular-nums">
+                      +53 5 5501013
+                    </span>
+                  </div>
+
+                  <div class="flex items-center gap-gutter-xs">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant">Entrega</span>
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-success dark:text-on-success-container tabular-nums">08:55</span>
+                  </div>
+                </div>
+              </article>
+
+            </div>
           </section>
+
         </div>
       </main>
     </div>
   </div>
 
-  <div class="modal" id="orderModal" hidden>
-    <div class="modal-card" id="modalCard">
-      <header class="modal-head" id="modalHead">
-        <div>
-          <h2 id="modalName">—</h2>
-          <p id="modalAddress">—</p>
+  <!-- Refined Order Detail Modal (hidden by default, opens on card click) -->
+  <div id="orderModal" hidden class="fixed inset-0 z-50 flex items-center justify-center p-gutter-lg bg-dark-scrim/70">
+    <div class="w-full max-w-lg rounded-lg border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface-container-low overflow-hidden flex flex-col">
+      <header class="p-gutter-lg border-b border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container dark:bg-dark-surface-container flex items-start justify-between gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <div class="flex items-center gap-gutter-sm">
+            <h2 id="modalName" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">Yanelis Suárez</h2>
+            <span id="modalBadge" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded bg-warning-container border border-warning/30 text-on-warning-container">
+              <span class="w-1.5 h-1.5 rounded-full bg-warning" aria-hidden="true"></span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase">Pendiente</span>
+            </span>
+          </div>
+          <p id="modalAddress" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+            Calle del Farol #14, Reparto Los Jazmines Nuevos, Santa Clara
+          </p>
         </div>
-        <button class="modal-x" type="button" id="modalClose" aria-label="Cerrar">✕</button>
+        <button type="button" onclick="closeOrderModal()" aria-label="Cerrar detalle" class="inline-flex items-center justify-center w-8 h-8 rounded border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface-variant dark:text-dark-on-surface-variant hover:border-light-primary dark:hover:border-dark-primary">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+        </button>
       </header>
-      <div class="modal-body">
-        <div class="modal-grid">
-          <div><span>Entrega</span><b id="modalTime">—</b></div>
-          <div><span>Teléfono</span><b id="modalPhone">—</b></div>
+
+      <div class="p-gutter-lg flex flex-col gap-gutter-lg">
+        <div class="grid grid-cols-2 gap-gutter-md p-gutter-md rounded bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant">
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant">Entrega deseada</span>
+            <span id="modalTime" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-primary dark:text-dark-primary tabular-nums">10:00 a.m.</span>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant">Teléfono</span>
+            <span id="modalPhone" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface tabular-nums">+53 5 5501011</span>
+          </div>
         </div>
-        <h3>Resumen del pedido</h3>
-        <div id="modalItems"></div>
-        <div class="modal-total"><span>Total</span><b id="modalTotal">—</b></div>
-        <h3>Nota interna</h3>
-        <p class="note" id="modalNote">Sin nota interna.</p>
-        <h3>Historial</h3>
-        <ul class="timeline" id="modalTimeline"></ul>
-        <div class="modal-actions">
-          <button class="btn-ghost" type="button" id="modalClose2">Cerrar</button>
-          <button class="btn-primary" type="button" id="modalReady">Marcar listo</button>
+
+        <div class="flex flex-col gap-gutter-sm">
+          <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant">Resumen del pedido</span>
+          <div class="divide-y divide-light-outline-variant dark:divide-dark-outline-variant border border-light-outline-variant dark:border-dark-outline-variant rounded bg-light-surface-container-low dark:bg-dark-surface">
+            <div class="px-gutter-md py-gutter-sm flex items-center justify-between">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">1x Ajiaco</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface tabular-nums">$450.00</span>
+            </div>
+            <div class="px-gutter-md py-gutter-sm flex items-center justify-between">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">2x Refresco de Cola</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface tabular-nums">$200.00</span>
+            </div>
+            <div class="px-gutter-md py-gutter-sm flex items-center justify-between">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">1x Flan de Coco</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface tabular-nums">$250.00</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="px-gutter-md py-gutter-md rounded border border-light-primary/30 dark:border-dark-primary/30 bg-light-surface-container dark:bg-dark-surface-container flex items-center justify-between">
+          <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant">Total productos</span>
+          <span id="modalTotal" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-primary dark:text-dark-primary tabular-nums">900 CUP</span>
+        </div>
+
+        <div class="flex items-center justify-between gap-gutter-md pt-gutter-sm border-t border-light-outline-variant dark:border-dark-outline-variant">
+          <button type="button" onclick="closeOrderModal()" class="px-gutter-lg py-gutter-sm rounded border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface hover:border-light-primary dark:hover:border-dark-primary">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Cerrar</span>
+          </button>
+          <button type="button" class="inline-flex items-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded border border-success/40 bg-success-container text-on-success-container hover:bg-success hover:text-on-success transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">chat</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Contactar por WhatsApp</span>
+          </button>
         </div>
       </div>
     </div>
   </div>
 
-  <div class="toast" id="toast">Pedido actualizado</div>
-
-  <script src="shell.js"></script>
   <script>
-    (function () {
-      "use strict";
+    document.getElementById('themeToggle').addEventListener('click', function () {
+      document.documentElement.classList.toggle('dark');
+    });
 
-      const money = (n) => n.toLocaleString("es-ES") + " CUP";
-      const totalOf = (items) => items.reduce((sum, i) => sum + i.qty * i.price, 0);
+    function openOrderModal(id) {
+      var data = {
+        yanelis: { name: 'Yanelis Suárez', addr: 'Calle del Farol #14, Reparto Los Jazmines Nuevos, Santa Clara', time: '10:00 a.m.', phone: '+53 5 5501011', total: '900 CUP' },
+        osmany: { name: 'Osmany Calderón', addr: 'Calle de la Ceiba #27, Reparto La Ceiba del Este, Camagüey', time: '10:30 a.m.', phone: '+53 5 5501012', total: '1,620 CUP' },
+        dayron: { name: 'Dayron Betancourt', addr: 'Calle Los Mameyes #8, Reparto Loma Verde, Holguín', time: '08:55 a.m.', phone: '+53 5 5501013', total: '1,200 CUP' }
+      };
+      var item = data[id] || data.yanelis;
+      document.getElementById('modalName').textContent = item.name;
+      document.getElementById('modalAddress').textContent = item.addr;
+      document.getElementById('modalTime').textContent = item.time;
+      document.getElementById('modalPhone').textContent = item.phone;
+      document.getElementById('modalTotal').textContent = item.total;
+      document.getElementById('orderModal').removeAttribute('hidden');
+    }
 
-      const initialPending = [
-        {
-          id: "1042", name: "Carlos", address: "Calle 10 #45, Centro", phone: "+53 5 111 2233",
-          time: "22:30", status: "pending",
-          items: [{ qty: 2, name: "Hamburguesa BBQ", price: 650 }, { qty: 1, name: "Refresco de Cola", price: 100 }],
-          note: "Llamar al llegar.", timeline: ["Pedido creado · 22:12"],
-        },
-        {
-          id: "1041", name: "Marta", address: "Ave. 26 #12, Vedado", phone: "+53 5 222 3344",
-          time: "22:45", status: "pending",
-          items: [{ qty: 2, name: "Combo Roll Variado", price: 850 }],
-          note: "Sin salsa de soja.", timeline: ["Pedido creado · 22:05"],
-        },
-      ];
-
-      const initialReady = [
-        {
-          id: "1040", name: "Luis", address: "Calle 8 #3, Plaza", phone: "+53 5 333 4455",
-          time: "22:10", status: "ready",
-          items: [{ qty: 1, name: "Ajiaco", price: 450 }, { qty: 1, name: "Flan de Coco", price: 250 }],
-          note: "", timeline: ["Pedido creado · 21:40", "Marcado como listo · 22:02"],
-        },
-        {
-          id: "1039", name: "Ana", address: "Calle 1 #7, Marianao", phone: "+53 5 444 5566",
-          time: "21:55", status: "ready",
-          items: [{ qty: 1, name: "Arroz con Pollo", price: 420 }],
-          note: "", timeline: ["Pedido creado · 21:25", "Marcado como listo · 21:48"],
-        },
-      ];
-
-      let pending = [];
-      let ready = [];
-      let current = null;
-
-      const pendingList = document.getElementById("pendingList");
-      const readyList = document.getElementById("readyList");
-      const pendingCount = document.getElementById("pendingCount");
-      const readyCount = document.getElementById("readyCount");
-      const modal = document.getElementById("orderModal");
-      const toast = document.getElementById("toast");
-
-      const empty = `<div class="empty-state">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
-        <div>Sin pedidos</div>
-      </div>`;
-
-      function card(o, isReady) {
-        const items = o.items.map((i) => `${i.qty}× ${i.name}`).join(" · ");
-        const actions = isReady
-          ? `<button class="icon-btn icon-btn--restore" type="button" data-action="restore" data-id="${o.id}" title="Volver a pendientes">↺</button>
-             <button class="icon-btn icon-btn--cancel" type="button" data-action="cancel" data-id="${o.id}" title="Cancelar">✕</button>`
-          : `<button class="icon-btn icon-btn--ready" type="button" data-action="ready" data-id="${o.id}" title="Marcar como listo">✓</button>
-             <button class="icon-btn icon-btn--edit" type="button" data-action="edit" data-id="${o.id}" title="Editar">✎</button>
-             <button class="icon-btn icon-btn--cancel" type="button" data-action="cancel" data-id="${o.id}" title="Cancelar">✕</button>`;
-
-        return `<article class="order-card${isReady ? " order-card--ready" : ""}${o.isNew ? " order-card--new" : ""}" data-id="${o.id}">
-          <div class="order-actions">${actions}</div>
-          <div class="order-head">
-            <strong>#${o.id} · ${o.name}</strong>
-            ${o.isNew ? '<span class="badge badge-new">Nuevo</span>' : ""}
-          </div>
-          <div class="order-meta"><span>📍 ${o.address}</span><span>📞 ${o.phone}</span></div>
-          <p class="order-items">${items}</p>
-          <div class="order-foot"><span>Entrega <b>${o.time}</b></span><span><b>${money(totalOf(o.items))}</b></span></div>
-        </article>`;
-      }
-
-      function render() {
-        pendingCount.textContent = pending.length;
-        readyCount.textContent = ready.length;
-        pendingList.innerHTML = pending.length ? pending.map((o) => card(o, false)).join("") : empty;
-        readyList.innerHTML = ready.length ? ready.map((o) => card(o, true)).join("") : empty;
-      }
-
-      function showToast(message) {
-        toast.textContent = message;
-        toast.classList.add("show");
-        clearTimeout(showToast.timer);
-        showToast.timer = setTimeout(() => toast.classList.remove("show"), 2400);
-      }
-
-      function openModal(id) {
-        const order = pending.concat(ready).find((o) => o.id === id);
-        if (!order) return;
-        window.parent.postMessage({ type: "interaction" }, "*");
-        current = order;
-        const isReady = order.status === "ready";
-
-        document.getElementById("modalHead").classList.toggle("ready", isReady);
-        document.getElementById("modalName").textContent = order.name;
-        document.getElementById("modalAddress").textContent = order.address;
-        document.getElementById("modalTime").textContent = order.time;
-        document.getElementById("modalPhone").textContent = order.phone;
-        document.getElementById("modalItems").innerHTML = order.items
-          .map((i) => `<div class="modal-item"><span>${i.qty}× ${i.name}</span><b>${money(i.qty * i.price)}</b></div>`)
-          .join("");
-        document.getElementById("modalTotal").textContent = money(totalOf(order.items));
-        document.getElementById("modalNote").textContent = order.note || "Sin nota interna.";
-        document.getElementById("modalTimeline").innerHTML = (order.timeline || ["Pedido creado"])
-          .map((t) => `<li>${t}</li>`)
-          .join("");
-        document.getElementById("modalReady").hidden = isReady;
-        document.getElementById("modalReady").textContent = "Marcar listo";
-        modal.hidden = false;
-      }
-
-      function closeModal() {
-        modal.hidden = true;
-        current = null;
-      }
-
-      function markReady(id) {
-        const idx = pending.findIndex((o) => o.id === id);
-        if (idx < 0) return;
-        const [order] = pending.splice(idx, 1);
-        order.status = "ready";
-        order.isNew = false;
-        order.timeline = (order.timeline || []).concat("Marcado como listo · ahora");
-        ready.unshift(order);
-        closeModal();
-        render();
-        showToast(`Pedido #${order.id} marcado como listo`);
-        window.parent.postMessage({ type: "order-ready", order }, "*");
-      }
-
-      function restore(id) {
-        const idx = ready.findIndex((o) => o.id === id);
-        if (idx < 0) return;
-        const [order] = ready.splice(idx, 1);
-        order.status = "pending";
-        pending.unshift(order);
-        render();
-        showToast(`Pedido #${order.id} devuelto a pendientes`);
-      }
-
-      function addOrder(order) {
-        if (pending.concat(ready).some((o) => o.id === order.id)) return;
-        pending.unshift({ ...order, status: "pending", isNew: true, timeline: ["Pedido creado · ahora"] });
-        render();
-        showToast(`Nuevo pedido #${order.id} · ${order.name}`);
-        pendingList.scrollTop = 0;
-      }
-
-      function handleClick(event) {
-        const action = event.target.closest("[data-action]");
-        if (action) {
-          event.stopPropagation();
-          window.parent.postMessage({ type: "interaction" }, "*");
-          const id = action.dataset.id;
-          if (action.dataset.action === "ready") markReady(id);
-          else if (action.dataset.action === "restore") restore(id);
-          else if (action.dataset.action === "cancel") showToast("En la demo solo simulamos marcar listo.");
-          else showToast("Edición no disponible en la demo.");
-          return;
-        }
-
-        const cardEl = event.target.closest(".order-card");
-        if (cardEl) openModal(cardEl.dataset.id);
-      }
-
-      pendingList.addEventListener("click", handleClick);
-      readyList.addEventListener("click", handleClick);
-      document.getElementById("modalClose").addEventListener("click", closeModal);
-      document.getElementById("modalClose2").addEventListener("click", closeModal);
-      document.getElementById("modalReady").addEventListener("click", () => current && markReady(current.id));
-      modal.addEventListener("click", (event) => {
-        if (event.target === modal) closeModal();
-      });
-
-      document.querySelector("[data-fake='nuevo']").addEventListener("click", () => {
-        showToast("En la demo el pedido entra por WhatsApp.");
-      });
-
-      window.addEventListener("message", (event) => {
-        const data = event.data || {};
-
-        if (data.type === "new-order" && data.order) addOrder(data.order);
-
-        if (data.type === "auto-ready") {
-          const target = pending.find((o) => o.isNew) || pending[0];
-          if (target) markReady(target.id);
-        }
-
-        if (data.type === "spotlight") {
-          const selector = data.target === "ready-order" ? ".order-card--ready" : ".order-card--new";
-          const element = document.querySelector(selector);
-          if (element) {
-            element.classList.add("spotlight");
-            window.scrollInsideFrame(element);
-            setTimeout(() => element.classList.remove("spotlight"), 3200);
-          }
-        }
-
-        if (data.type === "state" && data.order) {
-          const exists = pending.concat(ready).some((o) => o.id === data.order.id);
-          if (!exists) {
-            if (data.ready) ready.unshift({ ...data.order, status: "ready", isNew: false });
-            else pending.unshift({ ...data.order, status: "pending", isNew: true, timeline: ["Pedido creado · ahora"] });
-            render();
-          }
-        }
-
-        if (data.type === "reset") {
-          pending = initialPending.map((o) => ({ ...o, items: o.items.slice(), timeline: o.timeline.slice() }));
-          ready = initialReady.map((o) => ({ ...o, items: o.items.slice(), timeline: o.timeline.slice() }));
-          closeModal();
-          render();
-        }
-      });
-
-      // Estado inicial + aviso al padre de que la vista está lista
-      pending = initialPending.map((o) => ({ ...o, items: o.items.slice(), timeline: o.timeline.slice() }));
-      ready = initialReady.map((o) => ({ ...o, items: o.items.slice(), timeline: o.timeline.slice() }));
-      render();
-      window.parent.postMessage({ type: "frame-ready", view: "pedidos" }, "*");
-    })();
+    function closeOrderModal() {
+      document.getElementById('orderModal').setAttribute('hidden', '');
+    }
   </script>
-</body>
-</html>
+
+
+  <script src="bridge.js"></script>
+</body></html>
