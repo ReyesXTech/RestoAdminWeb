@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="es" class="dark"><head>
+<!DOCTYPE html><html lang="es"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Productos — RestoAdmin by Billy</title>
@@ -109,7 +109,7 @@
           </button>
           <div class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-xs rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low">
             <span class="material-symbols-outlined text-body-md text-light-primary dark:text-dark-primary" aria-hidden="true">restaurant</span>
-            <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">Por definir...</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">Paladar El Almendro Feliz</span>
           </div>
         </div>
         <div class="flex items-center gap-gutter-md">
@@ -356,7 +356,7 @@
                 <td class="px-gutter-lg py-gutter-md">
                   <div class="flex flex-col gap-gutter-xs">
                     <span data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface dark:text-dark-on-surface">Combo Roll Variado</span>
-                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Ingredientes: Roll California, Spicy Tuna y Veggie.</span>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Ingredientes: California, Spicy Tuna y Veggie.</span>
                   </div>
                 </td>
                 <td class="px-gutter-lg py-gutter-md"><span data-design-text-token="label-sm" class="font-label text-label-sm uppercase px-gutter-sm py-gutter-xs rounded bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant text-light-primary dark:text-dark-primary">Sushi</span></td>
@@ -379,6 +379,54 @@
         </div>
       </main>
     </div>
+  </div>
+
+  <!-- Detalle de producto (se abre al tocar una fila) -->
+  <!-- Editar Platillo (modal real del dashboard) -->
+  <div id="productModal" hidden class="fixed inset-0 z-50 flex items-start justify-center py-gutter-xl px-gutter-lg overflow-y-auto bg-light-surface-dim/60 dark:bg-dark-scrim/70">
+    <section role="dialog" aria-modal="true" aria-labelledby="productModalTitle" class="w-full max-w-[38rem] my-auto rounded-lg border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low overflow-hidden flex flex-col">
+      <header class="px-gutter-lg py-gutter-lg flex items-center justify-between gap-gutter-md border-b border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container dark:bg-dark-surface-container">
+        <h3 id="productModalTitle" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">Editar Platillo</h3>
+        <button id="productModalClose" type="button" aria-label="Cerrar" class="inline-flex items-center justify-center w-8 h-8 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest text-light-on-surface-variant dark:text-dark-on-surface-variant hover:border-light-primary dark:hover:border-dark-primary hover:text-light-primary dark:hover:text-dark-primary shrink-0">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+        </button>
+      </header>
+      <div class="px-gutter-lg py-gutter-lg flex flex-col gap-gutter-md max-h-[calc(100vh-14rem)] overflow-y-auto">
+        <div class="flex flex-col gap-1.5">
+          <label for="productName" data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant">Nombre del producto</label>
+          <input id="productName" name="name" type="text" placeholder="Ej: Pizzas Margarita" class="w-full px-gutter-md py-gutter-sm rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest font-body text-body-md text-light-on-surface dark:text-dark-on-surface focus:border-light-primary dark:focus:border-dark-primary focus:ring-0">
+        </div>
+        <div class="flex flex-col gap-1.5">
+          <label for="productIngredients" data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant">Ingredientes</label>
+          <input id="productIngredients" name="ingredients" type="text" placeholder="Ej: Tomate, Queso, Albahaca" class="w-full px-gutter-md py-gutter-sm rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest font-body text-body-md text-light-on-surface dark:text-dark-on-surface focus:border-light-primary dark:focus:border-dark-primary focus:ring-0">
+        </div>
+        <div class="flex flex-col gap-1.5">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant">Imagen del producto</span>
+          <div class="flex flex-col items-center justify-center gap-gutter-sm min-h-32 p-gutter-md rounded-md border border-dashed border-light-outline dark:border-dark-outline bg-light-surface-container dark:bg-dark-surface-container text-center">
+            <img id="productModalImg" alt="Imagen actual" class="w-24 h-24 object-cover rounded border border-light-outline-variant dark:border-dark-outline-variant" src="img/products/combo-roll.png">
+            <button id="productModalPickImage" type="button" class="px-gutter-md py-gutter-xs rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface font-label text-label-lg hover:border-light-primary dark:hover:border-dark-primary">Seleccionar imagen</button>
+          </div>
+        </div>
+        <div class="flex flex-col gap-1.5">
+          <label for="productDetails" data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant">Descripción detallada</label>
+          <textarea id="productDetails" name="detailedDescription" rows="3" placeholder="Describe el plato, su preparación..." class="w-full px-gutter-md py-gutter-sm rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest font-body text-body-md text-light-on-surface dark:text-dark-on-surface focus:border-light-primary dark:focus:border-dark-primary focus:ring-0"></textarea>
+        </div>
+        <div class="grid grid-cols-2 gap-gutter-md">
+          <div class="flex flex-col gap-1.5">
+            <label for="productTags" data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant">Etiquetas (opcional)</label>
+            <input id="productTags" name="tags" type="text" placeholder="Ej: picante, vegano, nuevo" class="w-full px-gutter-md py-gutter-sm rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest font-body text-body-md text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-variant dark:placeholder:text-dark-on-surface-variant focus:border-light-primary dark:focus:border-dark-primary focus:ring-0">
+          </div>
+          <div class="flex flex-col gap-1.5">
+            <label for="productAllergens" data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant">Alérgenos (opcional)</label>
+            <input id="productAllergens" name="allergens" type="text" placeholder="Ej: gluten, lactosa, frutos secos" class="w-full px-gutter-md py-gutter-sm rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest font-body text-body-md text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-variant dark:placeholder:text-dark-on-surface-variant focus:border-light-primary dark:focus:border-dark-primary focus:ring-0">
+          </div>
+        </div>
+      </div>
+      <footer class="flex items-center justify-end gap-gutter-sm px-gutter-lg py-gutter-md border-t border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container dark:bg-dark-surface-container">
+        <button id="productModalCancel" type="button" class="px-gutter-lg py-gutter-sm rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface font-label text-label-lg hover:border-light-primary dark:hover:border-dark-primary">Cancelar</button>
+        <button id="productModalSave" type="button" class="px-gutter-lg py-gutter-sm rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg hover:opacity-90 active:opacity-80 transition-opacity duration-state-change">Actualizar</button>
+      </footer>
+    </section>
   </div>
 
   <script>

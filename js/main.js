@@ -181,7 +181,7 @@
     });
   }
 
-        // ── Demo interactiva: iframes + conversación + recorrido ──
+  // ── Demo interactiva: flujo guiado por la app (tema, chat, pedido, historial, clientes y productos) ──
   const demo = document.getElementById("demo-app");
   if (demo) {
     const viewport = document.getElementById("demoViewport");
@@ -203,19 +203,33 @@
       address: "Calle 23 #123, Vedado",
       phone: "+53 5 550 0100",
       time: "22:59",
+      timeLong: "10:59 p.m.",
+      received: "10:30 p.m.",
+      zone: "Vedado",
+      deliveryFee: 100,
+      deliveryBy: "Mensajero",
+      note: "",
+      total: 1800,
       items: [
         { qty: 2, name: "Combo Roll Variado", price: 850 },
         { qty: 1, name: "Refresco de Cola", price: 100 },
       ],
     };
 
-    const state = { created: false, ready: false };
-    const paths = { pedidos: "pedidos", resumen: "resumen", menu: "productos", clientes: "clientes" };
+    const state = { created: false, ready: false, dark: false };
+    const paths = {
+      pedidos: "pedidos",
+      resumen: "resumen",
+      historial: "historial",
+      clientes: "clientes",
+      menu: "productos",
+    };
     const captions = {
-      pedidos: "El cliente pide por WhatsApp y el pedido entra al panel. Ábrelo o pulsa el check verde para pasarlo a Listos.",
-      resumen: "Cuando un pedido pasa a listo, la venta entra al resumen del día.",
-      menu: "El bot responde con este menú: productos, precios, agotados y alérgenos.",
-      clientes: "Cada cliente que escribe queda con su historial y su teléfono.",
+      pedidos: "El panel arranca en modo claro. Toca el icono de tema para pasarlo a oscuro.",
+      resumen: "El resumen del día muestra la venta cuando un pedido pasa a listo.",
+      historial: "El pedido listo queda en el Historial con su cliente, dirección, teléfono y total.",
+      clientes: "Cada cliente que escribe queda con su teléfono, dirección e historial.",
+      menu: "El bot responde con este menú: toca un producto para editarlo como en el panel.",
     };
     let active = "pedidos";
     let session = false;
@@ -239,16 +253,28 @@
       const frame = frames[view];
       if (frame && frame.contentWindow) frame.contentWindow.postMessage(message, "*");
     };
+    const broadcast = (message) => {
+      Object.values(frames).forEach((frame) => {
+        if (frame && frame.contentWindow) frame.contentWindow.postMessage(message, "*");
+      });
+    };
     const ensure = (view) => {
       const frame = frames[view];
-      if (frame && !frame.getAttribute("src")) frame.src = frame.dataset.src;
+      if (frame && !frame.getAttribute("src")) {
+        const base = frame.dataset.src;
+        frame.src = base + (base.includes("?") ? "&" : "?") + "theme=" + (state.dark ? "dark" : "light");
+      }
     };
+    const sendTheme = (view) => post(view, { type: "theme", dark: state.dark });
     const sendState = (view) => {
       if (view === "pedidos" && state.created) {
         post("pedidos", { type: "state", order, ready: state.ready });
       }
       if (view === "resumen" && state.ready) {
         post("resumen", { type: "order-ready", order });
+      }
+      if (view === "historial" && state.ready) {
+        post("historial", { type: "order-ready", order });
       }
     };
     const later = (fn, ms) => {
@@ -297,6 +323,7 @@
       next.classList.add("is-active");
       next.removeAttribute("aria-hidden");
       active = view;
+      sendTheme(view);
       sendState(view);
       if (pendingSpotlights[view]) {
         const target = pendingSpotlights[view];
@@ -344,6 +371,7 @@
       const data = event.data || {};
 
       if (data.type === "frame-ready" && data.view) {
+        sendTheme(data.view);
         sendState(data.view);
         if (pendingSpotlights[data.view]) {
           const target = pendingSpotlights[data.view];
@@ -352,41 +380,60 @@
         }
       }
 
+      if (data.type === "theme") {
+        const wasDark = state.dark;
+        state.dark = !!data.dark;
+        broadcast({ type: "theme", dark: state.dark });
+        if (state.dark && !wasDark && autoFlow && session && !state.created) {
+          if (caption) caption.textContent = "Modo oscuro activado. Jenn escribe por WhatsApp y el pedido entra al panel.";
+          later(() => {
+            if (!autoFlow || !session) return;
+            runChat();
+          }, 900);
+        }
+      }
+
       if (data.type === "interaction") {
         stopAuto("Modo manual: explora las pestañas y manipula el pedido.");
       }
 
       if (data.type === "order-ready") {
+        const wasReady = state.ready;
+        const readyOrder = data.order || order;
         state.ready = true;
-        post("resumen", { type: "order-ready", order: data.order || order });
+        post("resumen", { type: "order-ready", order: readyOrder });
+        post("historial", { type: "order-ready", order: readyOrder });
+        if (!wasReady) notifyReady(readyOrder);
 
-        if (autoFlow) {
-          if (caption) caption.textContent = "Cocina lo marcó listo. En un momento verás la venta en el Resumen.";
+        if (autoFlow && session) {
+          if (caption) caption.textContent = "Pedido listo: pasa a la columna Listos y la IA avisa a Jenn por WhatsApp.";
           later(() => {
             if (!autoFlow) return;
-            select("resumen");
-            if (caption) caption.textContent = "La venta ya aparece en el Resumen: +1,800 CUP.";
-            spotlight("resumen", "revenue");
-
-            later(() => {
-              if (!autoFlow) return;
-              select("menu");
-              if (caption) caption.textContent = "El bot responde con este menú; aquí marcas agotados y alérgenos.";
-              spotlight("menu", "combo");
-
-              later(() => {
-                if (!autoFlow) return;
-                select("clientes");
-                if (caption) caption.textContent = "Jenn ya quedó registrada con su teléfono, dirección e historial.";
-                spotlight("clientes", "jenn");
-                later(() => {
-                  if (!autoFlow) return;
-                  autoFlow = false;
-                  setMode("● Recorrido completo", true);
-                }, 900);
-              }, 4200);
-            }, 4200);
-          }, 1800);
+            spotlight("pedidos", "ready-order");
+          }, 600);
+          later(() => {
+            if (!autoFlow || !session) return;
+            select("historial");
+            if (caption) caption.textContent = "El pedido listo ya aparece en el Historial.";
+            spotlight("historial", "history-order");
+          }, 3000);
+          later(() => {
+            if (!autoFlow || !session) return;
+            select("clientes");
+            if (caption) caption.textContent = "Jenn quedó registrada en Clientes con su teléfono, dirección e historial.";
+            spotlight("clientes", "jenn");
+          }, 7200);
+          later(() => {
+            if (!autoFlow || !session) return;
+            select("menu");
+            if (caption) caption.textContent = "El menú se gestiona desde Productos: abre un producto para editarlo.";
+            spotlight("menu", "product-open");
+          }, 11400);
+          later(() => {
+            if (!autoFlow || !session) return;
+            autoFlow = false;
+            setMode("● Recorrido completo", true);
+          }, 16200);
         }
       }
     });
@@ -407,36 +454,49 @@
       bubble.textContent = "• • •";
       chat.appendChild(bubble);
       chat.scrollTop = chat.scrollHeight;
-      await wait(700);
+      await wait(650);
       bubble.remove();
+    };
+    const notifyReady = async (readyOrder) => {
+      if (!chat) return;
+      const token = runToken;
+      const bubble = document.createElement("div");
+      bubble.className = "bubble bubble--out bubble--typing";
+      bubble.textContent = "• • •";
+      chat.appendChild(bubble);
+      chat.scrollTop = chat.scrollHeight;
+      await wait(650);
+      bubble.remove();
+      if (token !== runToken) return;
+      addBubble("out", "¡Listo! Tu pedido #" + (readyOrder.id || "1043") + " ya está listo 🍣");
     };
 
     const script = [
       { from: "in", text: "Hola, ¿tienen combos para 2?" },
       { from: "out", text: "¡Claro! Combo Roll Variado a 850 CUP. ¿Te preparo 2 y un refresco?" },
       { from: "in", text: "Sí, 2 combos y 1 refresco de cola." },
-      { from: "out", text: "Perfecto. ¿Me confirmas nombre y dirección?" },
-      { from: "in", text: "Jenn, Calle 23 #123, Vedado." },
-      { from: "out", text: "Listo, Jenn. Total 1,800 CUP. ¿Confirmo?" },
+      { from: "out", text: "Perfecto. ¿Me confirmas nombre, teléfono, dirección y hora de entrega?" },
+      { from: "in", text: "Jenn, +53 5 550 0100, Calle 23 #123, Vedado, para las 10:59 p.m." },
+      { from: "out", text: "Listo, Jenn: 2 Combos Roll Variado + 1 Refresco de Cola. Total 1,800 CUP. ¿Confirmo?" },
       { from: "in", text: "Sí, dale." },
-      { from: "out", text: "Pedido #1043 confirmado 🍣 Te aviso cuando esté listo." },
+      { from: "out", text: "Pedido #1043 confirmado 🍣 Recibido 10:30 p.m. Te aviso cuando esté listo." },
     ];
 
     const runChat = async () => {
       const token = ++runToken;
       if (!chat) return;
       chat.innerHTML = "";
-      await wait(700);
+      await wait(500);
       for (const message of script) {
-        if (token !== runToken) return;
+        if (token !== runToken || !autoFlow) return;
         if (message.from === "out") {
           await typing();
-          if (token !== runToken) return;
+          if (token !== runToken || !autoFlow) return;
         }
         addBubble(message.from, message.text);
-        await wait(950);
+        await wait(850);
       }
-      if (token !== runToken) return;
+      if (token !== runToken || !autoFlow) return;
       onCreated();
     };
 
@@ -447,13 +507,20 @@
       post("pedidos", { type: "new-order", order });
       select("pedidos");
       if (badge) badge.hidden = false;
-      if (caption) caption.textContent = "El pedido de Jenn ya está en el panel. Cocina lo marca listo en unos segundos.";
+      if (caption) caption.textContent = "El pedido de Jenn ya está en el panel. Toca la tarjeta para ver sus detalles.";
       spotlight("pedidos", "new-order");
-
       later(() => {
-        if (!autoFlow || state.ready) return;
-        post("pedidos", { type: "auto-ready" });
-      }, 3500);
+        if (!autoFlow || !session) return;
+        spotlight("pedidos", "order-details");
+      }, 3000);
+      later(() => {
+        if (!autoFlow || !session) return;
+        post("pedidos", { type: "spotlight", target: "close-details" });
+      }, 6600);
+      later(() => {
+        if (!autoFlow || !session) return;
+        post("pedidos", { type: "spotlight", target: "mark-ready" });
+      }, 7800);
     };
 
     // Deja la demo como al principio y en pausa, sin tocar el scroll de la página.
@@ -465,6 +532,8 @@
       autoFlow = true;
       state.created = false;
       state.ready = false;
+      state.dark = false;
+      broadcast({ type: "theme", dark: false });
       cancelFramesAuto();
       Object.keys(frames).forEach((view) => {
         if (frames[view] && frames[view].dataset.loaded === "true") {
@@ -475,12 +544,16 @@
       if (chat) chat.innerHTML = "";
       setMode("● Automático", false);
       select("pedidos");
+      if (caption) caption.textContent = "El panel arranca en modo claro. Toca el icono de tema para pasarlo a oscuro.";
     };
 
     const startDemo = () => {
       resetDemo();
       session = true;
-      runChat();
+      later(() => {
+        if (!autoFlow || !session) return;
+        spotlight("pedidos", "theme");
+      }, 1100);
     };
 
     if (resetBtn) resetBtn.addEventListener("click", startDemo);

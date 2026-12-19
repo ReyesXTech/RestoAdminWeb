@@ -15,7 +15,11 @@
   <meta property="og:type" content="website" />
   <meta property="og:image" content="assets/logo.png" />
 
-  <link rel="icon" type="image/png" href="assets/logo.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/restoadmin-icon-16.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/restoadmin-icon-32.png" />
+  <link rel="icon" type="image/png" sizes="96x96" href="assets/restoadmin-icon-96.png" />
+  <link rel="shortcut icon" href="assets/restoadmin-favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/restoadmin-icon-180.png" />
   <link rel="stylesheet" href="demo/fonts.css" />
   <link rel="stylesheet" href="css/styles.css" />
   <script>document.documentElement.classList.add("js");</script>
@@ -189,11 +193,14 @@
             <button class="demo__tab" type="button" role="tab" data-view="resumen" aria-selected="false">
               <span class="demo__tab-num">02</span> Resumen
             </button>
-            <button class="demo__tab" type="button" role="tab" data-view="menu" aria-selected="false">
-              <span class="demo__tab-num">03</span> Menú
+            <button class="demo__tab" type="button" role="tab" data-view="historial" aria-selected="false">
+              <span class="demo__tab-num">03</span> Historial
             </button>
             <button class="demo__tab" type="button" role="tab" data-view="clientes" aria-selected="false">
               <span class="demo__tab-num">04</span> Clientes
+            </button>
+            <button class="demo__tab" type="button" role="tab" data-view="menu" aria-selected="false">
+              <span class="demo__tab-num">05</span> Productos
             </button>
           </div>
 
@@ -206,10 +213,11 @@
               </div>
 
               <div class="demo__viewport" id="demoViewport">
-                <iframe class="demo__frame is-active" data-view="pedidos" src="demo/pedidos.html?v=3" title="Panel de pedidos"></iframe>
-                <iframe class="demo__frame" data-view="resumen" data-src="demo/resumen.html?v=3" title="Resumen" aria-hidden="true"></iframe>
-                <iframe class="demo__frame" data-view="menu" data-src="demo/productos.html?v=3" title="Productos" aria-hidden="true"></iframe>
-                <iframe class="demo__frame" data-view="clientes" data-src="demo/clientes.html?v=3" title="Clientes" aria-hidden="true"></iframe>
+                <iframe class="demo__frame is-active" data-view="pedidos" src="demo/pedidos.html?v=4" title="Panel de pedidos"></iframe>
+                <iframe class="demo__frame" data-view="resumen" data-src="demo/resumen.html?v=4" title="Resumen" aria-hidden="true"></iframe>
+                <iframe class="demo__frame" data-view="historial" data-src="demo/historial.html?v=4" title="Historial" aria-hidden="true"></iframe>
+                <iframe class="demo__frame" data-view="clientes" data-src="demo/clientes.html?v=4" title="Clientes" aria-hidden="true"></iframe>
+                <iframe class="demo__frame" data-view="menu" data-src="demo/productos.html?v=4" title="Productos" aria-hidden="true"></iframe>
               </div>
             </div>
 
@@ -218,9 +226,9 @@
                 <div class="phone__notch" aria-hidden="true"></div>
                 <div class="phone__screen">
                   <div class="chat__head">
-                    <div class="chat__avatar">R</div>
+                    <div class="chat__avatar">P</div>
                     <div>
-                      <strong>Rei Sushi</strong>
+                      <strong>Paladar El Almendro Feliz</strong>
                       <span>en línea · responde al instante</span>
                     </div>
                   </div>
@@ -233,7 +241,7 @@
 
           <div class="demo__foot">
             <p class="demo__caption" id="demoCaption" aria-live="polite">
-              El cliente pide por WhatsApp; el pedido entra al panel y lo manejas ahí.
+              El panel arranca en modo claro. Toca el icono de tema para pasarlo a oscuro.
             </p>
             <div class="demo__controls">
               <span class="demo__mode" id="demoMode">● Automático</span>

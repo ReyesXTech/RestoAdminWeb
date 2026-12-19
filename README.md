@@ -11,14 +11,16 @@ css/styles.css             Estilos del sitio
 js/main.js                 Nav, scrollspy de la URL, demo, animaciones y formulario
 demo/bridge.css            Ajustes de encaje (1280×750) y efectos de clic de la demo
 demo/bridge.js             Lógica de la demo: postMessage, pedido #1043 y clics guiados
-demo/tailwind.css          Tailwind compilado localmente para las 4 vistas (sin CDN)
+demo/tailwind.css          Tailwind compilado localmente para las 5 vistas y modales (sin CDN)
 demo/fonts.css             @font-face de las fuentes e iconos locales
 demo/fonts/                Fuentes woff2 (Fraunces, Inter, Poppins, Playfair, Source Code Pro, Material Symbols)
-demo/pedidos.html          Pedidos en modo oscuro (Tailwind): modal y "marcar listo"
-demo/resumen.html          Resumen en modo oscuro; se actualiza con postMessage
-demo/productos.html        Productos / Menú en modo oscuro (Tailwind)
-demo/clientes.html         Clientes en modo oscuro (Tailwind)
-demo/img/                  Logos y fotos de producto usados por las vistas
+demo/pedidos.html          Pedidos: modal real de detalle y "marcar listo" (arranca en claro)
+demo/resumen.html          Resumen; se actualiza con postMessage
+demo/historial.html        Historial de pedidos; recibe el pedido listo por postMessage
+demo/productos.html        Productos: fotos reales, buscador, filtros y modal "Editar Platillo"
+demo/clientes.html         Clientes
+demo/img/                  Isotipo oficial de RestoAdmin, Billy y fotos reales de producto
+assets/restoadmin-icon-*   Favicon e iconos dorados del dashboard
 assets/logo.png            Logo
 ```
 
@@ -28,29 +30,37 @@ La sección `#demo` replica la técnica de base360: un marco de navegador con
 **iframes de 1280×750 escalados** (`transform: scale`), pestañas y carga diferida
 (`data-src`). No hay video ni backend.
 
-Las cuatro vistas son páginas HTML oscuras del panel con clases de **Tailwind**
-y fuentes locales (`demo/tailwind.css` se compila estáticamente en el repo y
-`demo/fonts/` guarda las fuentes e iconos; no se carga nada de CDNs externos).
-`bridge.css` las encaja al iframe de 750 px de alto (solo scrollea el `<main>`
-interno) y `bridge.js` añade el modo oscuro forzado, el protocolo con la web y
-las interacciones de la demo.
+Las vistas son páginas HTML del panel con clases de **Tailwind** y fuentes
+locales (`demo/tailwind.css` se compila estáticamente en el repo y `demo/fonts/`
+guarda las fuentes e iconos; no se carga nada de CDNs externos). `bridge.css` las
+encaja al iframe de 750 px de alto (solo scrollea el `<main>` interno) y
+`bridge.js` añade el tema claro/oscuro, el protocolo con la web y las
+interacciones de la demo.
 
-1. El teléfono del padre simula la conversación de WhatsApp.
-2. Al confirmar, el padre manda `postMessage` al iframe de Pedidos y el pedido
-   aparece en la columna de pendientes.
-3. En Pedidos se abre el detalle y se marca listo; el iframe avisa al padre y el
-   iframe de Resumen actualiza la venta.
-4. El recorrido es automático: chat → Pedidos (pedido nuevo destacado) → cocina
-   lo marca listo → Resumen (venta actualizada) → Menú → Clientes. Al tocar una
-   pestaña o un pedido pasa a **modo manual**; "Reiniciar" arranca de nuevo.
-5. Las vistas entran con crossfade y cada clic deja un efecto visible: cursor
-   animado, ondas doradas, anillo de foco, etiqueta de acción y notas flotantes.
-   También se resalta lo que cambió: el pedido nuevo, la tarjeta de ventas, el
-   combo vendido y el cliente recién registrado. Los clics reales del visitante
-   lanzan la misma onda en el punto exacto.
-6. El padre y los iframes se comunican con `postMessage`: `frame-ready`,
+El recorrido automático muestra lo que se puede hacer con el panel:
+
+1. La demo arranca en **Pedidos en modo claro** y toca el icono de tema (arriba a
+   la derecha) para pasar todo el panel a **modo oscuro**.
+2. El teléfono del padre simula la conversación de WhatsApp: Jenn pide 2 combos y
+   un refresco, confirma nombre, teléfono, dirección, hora y total.
+3. El pedido `#1043` entra en Pedidos y se abre su detalle real del dashboard
+   (entrega, teléfono, resumen, envío, nota e historial), que coincide con lo
+   dicho en el chat; después se cierra.
+4. Se marca como listo: pasa a la columna Listos y la IA avisa a Jenn en el chat.
+5. El pedido listo aparece en **Historial**, luego Jenn queda registrada en
+   **Clientes** y por último se abre el modal **Editar Platillo** de un producto
+   en **Productos**, con los datos reales del dashboard.
+6. Las vistas entran con crossfade y cada clic deja un efecto visible: cursor
+   animado, ondas doradas, anillo de foco, etiqueta de acción, notas flotantes y
+   avisos. Los clics reales del visitante lanzan la misma onda en el punto exacto.
+7. El padre y los iframes se comunican con `postMessage`: `frame-ready`, `theme`,
    `new-order`, `auto-ready`, `state`, `order-ready`, `spotlight`, `interaction`,
-   `cancel-auto` y `reset`.
+   `cancel-auto` y `reset`. El tema también viaja en la URL (`?theme=dark/light`)
+   de los iframes que se cargan por primera vez después del cambio.
+
+También se puede usar el botón de tema de cualquier vista (cambia y sincroniza
+las demás) y la pestaña Resumen sigue disponible en modo manual con la venta
+actualizada.
 
 Los datos son de ejemplo (`#1043 · Jenn`, productos y clientes). Están en el
 HTML de cada vista y en las constantes de `demo/bridge.js`.

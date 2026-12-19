@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="es" class="dark"><head>
+<!DOCTYPE html><html lang="es"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Pedidos — RestoAdmin by Billy</title>
@@ -119,7 +119,7 @@
 
           <div class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-xs rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low">
             <span class="material-symbols-outlined text-body-md text-light-primary dark:text-dark-primary" aria-hidden="true">restaurant</span>
-            <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">Por definir...</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">Paladar El Almendro Feliz</span>
           </div>
         </div>
 
@@ -331,72 +331,155 @@
   </div>
 
   <!-- Refined Order Detail Modal (hidden by default, opens on card click) -->
-  <div id="orderModal" hidden class="fixed inset-0 z-50 flex items-center justify-center p-gutter-lg bg-dark-scrim/70">
-    <div class="w-full max-w-lg rounded-lg border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface-container-low overflow-hidden flex flex-col">
-      <header class="p-gutter-lg border-b border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container dark:bg-dark-surface-container flex items-start justify-between gap-gutter-md">
-        <div class="flex flex-col gap-gutter-xs">
-          <div class="flex items-center gap-gutter-sm">
-            <h2 id="modalName" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">Yanelis Suárez</h2>
-            <span id="modalBadge" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded bg-warning-container border border-warning/30 text-on-warning-container">
-              <span class="w-1.5 h-1.5 rounded-full bg-warning" aria-hidden="true"></span>
-              <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase">Pendiente</span>
-            </span>
-          </div>
-          <p id="modalAddress" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
-            Calle del Farol #14, Reparto Los Jazmines Nuevos, Santa Clara
-          </p>
-        </div>
-        <button type="button" onclick="closeOrderModal()" aria-label="Cerrar detalle" class="inline-flex items-center justify-center w-8 h-8 rounded border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface-variant dark:text-dark-on-surface-variant hover:border-light-primary dark:hover:border-dark-primary">
-          <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
-        </button>
-      </header>
-
-      <div class="p-gutter-lg flex flex-col gap-gutter-lg">
-        <div class="grid grid-cols-2 gap-gutter-md p-gutter-md rounded bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant">
-          <div class="flex flex-col gap-gutter-xs">
-            <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant">Entrega deseada</span>
-            <span id="modalTime" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-primary dark:text-dark-primary tabular-nums">10:00 a.m.</span>
-          </div>
-          <div class="flex flex-col gap-gutter-xs">
-            <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant">Teléfono</span>
-            <span id="modalPhone" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface tabular-nums">+53 5 5501011</span>
-          </div>
-        </div>
-
-        <div class="flex flex-col gap-gutter-sm">
-          <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant">Resumen del pedido</span>
-          <div class="divide-y divide-light-outline-variant dark:divide-dark-outline-variant border border-light-outline-variant dark:border-dark-outline-variant rounded bg-light-surface-container-low dark:bg-dark-surface">
-            <div class="px-gutter-md py-gutter-sm flex items-center justify-between">
-              <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">1x Ajiaco</span>
-              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface tabular-nums">$450.00</span>
+  <!-- Detalle de pedido (modal real del dashboard) -->
+  <div id="orderModal" hidden class="fixed top-14 right-0 bottom-0 left-60 z-50 flex items-start justify-center p-gutter-xl overflow-y-auto bg-light-surface-dim/60 dark:bg-dark-scrim/70">
+<section role="dialog" aria-modal="true" aria-labelledby="detailTitle" class="w-full max-w-xl rounded-lg border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low overflow-hidden flex flex-col">
+          <!-- Modal Header (Refined editorial header with subtle status accent) -->
+          <header id="modalHeader" class="p-gutter-lg border-b border-light-outline-variant dark:border-dark-outline-variant border-t-2 border-t-warning bg-light-surface-container dark:bg-dark-surface-container flex items-start justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs min-w-0">
+              <div class="flex flex-wrap items-center gap-gutter-sm">
+                <h1 id="detailTitle" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">Yanelis Suárez</h1>
+                <!-- COMPONENT: badge-warning -->
+                <span id="modalBadge" data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded bg-warning-container border border-warning/30 text-on-warning-container">
+                  <span class="w-1.5 h-1.5 rounded-full bg-warning" aria-hidden="true"></span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase">Pendiente</span>
+                </span>
+              </div>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant inline-flex items-start gap-gutter-xs text-pretty">
+                <span class="material-symbols-outlined text-body-md text-light-primary dark:text-dark-primary shrink-0 mt-0.5" aria-hidden="true">location_on</span>
+                <span id="modalAddress">Calle del Farol #14, Reparto Los Jazmines Nuevos, Santa Clara (Casa de dos plantas, portón azul)</span>
+              </p>
             </div>
-            <div class="px-gutter-md py-gutter-sm flex items-center justify-between">
-              <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">2x Refresco de Cola</span>
-              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface tabular-nums">$200.00</span>
+            <!-- COMPONENT: button-icon -->
+            <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Cerrar detalle" class="inline-flex items-center justify-center w-8 h-8 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant hover:border-light-primary dark:hover:border-dark-primary hover:text-light-primary dark:hover:text-dark-primary transition-colors duration-state-change shrink-0">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+            </button>
+          </header>
+
+          <!-- Modal Body -->
+          <div class="p-gutter-lg flex flex-col gap-gutter-lg">
+
+            <!-- Información de Entrega -->
+            <div class="flex flex-col gap-gutter-sm">
+              <h2 data-design-text-token="label-md" class="font-label text-label-md uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant">Información de entrega</h2>
+              <div class="grid grid-cols-2 divide-x divide-light-outline-variant dark:divide-dark-outline-variant rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container">
+                <div class="p-gutter-md flex flex-col gap-gutter-xs">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant">Entrega deseada</span>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-primary dark:text-dark-primary tabular-nums" id="modalTime">10:00 a.m.</span>
+                </div>
+                <div class="p-gutter-md flex flex-col gap-gutter-xs">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant">Teléfono</span>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface tabular-nums" id="modalPhone">+53 5 5501011</span>
+                </div>
+              </div>
+              <div class="px-gutter-md py-gutter-sm rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface flex items-center justify-between">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Pedido recibido: <strong id="modalReceived" class="font-medium text-light-on-surface dark:text-dark-on-surface tabular-nums">08:50 a.m.</strong></span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-primary dark:text-dark-primary">WhatsApp Bot</span>
+              </div>
             </div>
-            <div class="px-gutter-md py-gutter-sm flex items-center justify-between">
-              <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">1x Flan de Coco</span>
-              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface tabular-nums">$250.00</span>
+
+            <!-- Resumen del Pedido -->
+            <div class="flex flex-col gap-gutter-sm">
+              <h2 data-design-text-token="label-md" class="font-label text-label-md uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant">Resumen del pedido</h2>
+              <!-- COMPONENT: table-standard -->
+              <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="w-full overflow-x-auto rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low">
+                <table class="w-full text-left border-collapse">
+                  <tbody id="modalItems" class="divide-y divide-light-outline-variant dark:divide-dark-outline-variant">
+                    <tr class="hover:bg-light-surface-container dark:hover:bg-dark-surface-container transition-colors duration-state-change">
+                      <td class="px-gutter-md py-gutter-sm w-12">
+                        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm inline-flex items-center justify-center px-gutter-sm py-gutter-xs rounded bg-light-surface-container dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant text-light-primary dark:text-dark-primary tabular-nums">1x</span>
+                      </td>
+                      <td class="px-gutter-sm py-gutter-sm">
+                        <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">Ajiaco</span>
+                      </td>
+                      <td class="px-gutter-md py-gutter-sm text-right">
+                        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface tabular-nums">$450.00</span>
+                      </td>
+                    </tr>
+                    <tr class="hover:bg-light-surface-container dark:hover:bg-dark-surface-container transition-colors duration-state-change">
+                      <td class="px-gutter-md py-gutter-sm w-12">
+                        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm inline-flex items-center justify-center px-gutter-sm py-gutter-xs rounded bg-light-surface-container dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant text-light-primary dark:text-dark-primary tabular-nums">2x</span>
+                      </td>
+                      <td class="px-gutter-sm py-gutter-sm">
+                        <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">Refresco de Cola</span>
+                      </td>
+                      <td class="px-gutter-md py-gutter-sm text-right">
+                        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface tabular-nums">$200.00</span>
+                      </td>
+                    </tr>
+                    <tr class="hover:bg-light-surface-container dark:hover:bg-dark-surface-container transition-colors duration-state-change">
+                      <td class="px-gutter-md py-gutter-sm w-12">
+                        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm inline-flex items-center justify-center px-gutter-sm py-gutter-xs rounded bg-light-surface-container dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant text-light-primary dark:text-dark-primary tabular-nums">1x</span>
+                      </td>
+                      <td class="px-gutter-sm py-gutter-sm">
+                        <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">Flan de Coco</span>
+                      </td>
+                      <td class="px-gutter-md py-gutter-sm text-right">
+                        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface tabular-nums">$250.00</span>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
             </div>
+
+            <!-- Envío -->
+            <div class="flex flex-col gap-gutter-sm">
+              <h2 data-design-text-token="label-md" class="font-label text-label-md uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant">Envío</h2>
+              <div class="grid grid-cols-3 divide-x divide-light-outline-variant dark:divide-dark-outline-variant rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container">
+                <div class="p-gutter-md flex flex-col gap-gutter-xs">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant">Zona</span>
+                  <span data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface dark:text-dark-on-surface" id="modalZone">Centro histórico</span>
+                </div>
+                <div class="p-gutter-md flex flex-col gap-gutter-xs">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant">Costo</span>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface tabular-nums" id="modalDeliveryFee">100 CUP</span>
+                </div>
+                <div class="p-gutter-md flex flex-col gap-gutter-xs">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant">Cobrado por</span>
+                  <span data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface dark:text-dark-on-surface" id="modalDeliveryBy">Mensajero</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Total Productos -->
+            <div class="px-gutter-lg py-gutter-md rounded-md border border-light-primary/30 dark:border-dark-primary/30 bg-light-surface-container dark:bg-dark-surface-container flex items-center justify-between">
+              <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant">Productos</span>
+              <span data-design-text-token="headline-md" class="font-headline text-headline-md text-light-primary dark:text-dark-primary tabular-nums" id="modalTotal">900 CUP</span>
+            </div>
+
+            <!-- Nota Interna -->
+            <div class="flex flex-col gap-gutter-sm">
+              <label for="internalNote" data-design-text-token="label-md" class="font-label text-label-md uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant">Nota interna</label>
+              <textarea id="internalNote" rows="2" placeholder="Añade una nota para cocina..." class="w-full rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface dark:text-dark-on-surface focus:border-light-primary dark:focus:border-dark-primary focus:ring-0">Cliente pidió cubiertos extra</textarea>
+              <div>
+                <!-- COMPONENT: button-primary -->
+                <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary hover:opacity-90 active:opacity-80 transition-opacity duration-state-change">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg">Guardar nota</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Historial del pedido -->
+            <div class="flex flex-col gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant dark:border-dark-outline-variant">
+              <h2 data-design-text-token="label-md" class="font-label text-label-md uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant">Historial</h2>
+              <div class="flex items-center gap-gutter-sm">
+                <span class="w-2 h-2 rounded-full bg-light-primary dark:bg-dark-primary shrink-0" aria-hidden="true"></span>
+                <div class="flex flex-col gap-gutter-xs">
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface tabular-nums">1 → 1</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Pedido creado · <span id="modalHistoryTime" class="tabular-nums">08:50 a.m.</span></span>
+                </div>
+              </div>
+            </div>
+
+            <!-- WhatsApp CTA -->
+            <button type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded border border-success/40 bg-success text-on-success hover:opacity-90 transition-opacity duration-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">chat</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Contactar por WhatsApp</span>
+            </button>
+
           </div>
-        </div>
-
-        <div class="px-gutter-md py-gutter-md rounded border border-light-primary/30 dark:border-dark-primary/30 bg-light-surface-container dark:bg-dark-surface-container flex items-center justify-between">
-          <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant">Total productos</span>
-          <span id="modalTotal" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-primary dark:text-dark-primary tabular-nums">900 CUP</span>
-        </div>
-
-        <div class="flex items-center justify-between gap-gutter-md pt-gutter-sm border-t border-light-outline-variant dark:border-dark-outline-variant">
-          <button type="button" onclick="closeOrderModal()" class="px-gutter-lg py-gutter-sm rounded border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface hover:border-light-primary dark:hover:border-dark-primary">
-            <span data-design-text-token="label-lg" class="font-label text-label-lg">Cerrar</span>
-          </button>
-          <button type="button" class="inline-flex items-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded border border-success/40 bg-success-container text-on-success-container hover:bg-success hover:text-on-success transition-colors duration-state-change">
-            <span class="material-symbols-outlined text-title-md" aria-hidden="true">chat</span>
-            <span data-design-text-token="label-lg" class="font-label text-label-lg">Contactar por WhatsApp</span>
-          </button>
-        </div>
-      </div>
-    </div>
+        </section>
   </div>
 
   <script>

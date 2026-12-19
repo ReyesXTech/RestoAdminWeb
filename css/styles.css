@@ -1069,7 +1069,10 @@ html { scroll-padding-top: calc(var(--promo-h) + 70px); }
   padding: 12px 10px;
   font-size: 0.7rem;
   overflow-y: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
 }
+.demo__phone .chat__body::-webkit-scrollbar { display: none; }
 .demo__phone .bubble {
   max-width: 88%;
   padding: 7px 9px;

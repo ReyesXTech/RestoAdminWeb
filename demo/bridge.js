@@ -51,6 +51,10 @@
       phone: String(source.phone || ""),
       time: String(source.time || ""),
       timeLong: String(source.timeLong || source.time || ""),
+      received: String(source.received || "10:30 p.m."),
+      zone: String(source.zone || "Vedado"),
+      deliveryFee: source.deliveryFee == null ? 100 : Number(source.deliveryFee),
+      deliveryBy: String(source.deliveryBy || "Mensajero"),
       note: String(source.note || ""),
       items,
       total,
@@ -393,14 +397,41 @@
     true
   );
 
-  /* El botón de tema de las vistas de referencia alternaría a claro; lo neutralizamos */
+  /* Tema: la demo arranca en claro; el botón de tema alterna y avisa al padre */
+  const themeParam = new URLSearchParams(window.location.search).get("theme");
+  const isDark = () => document.documentElement.classList.contains("dark");
+  function applyTheme(dark) {
+    document.documentElement.classList.toggle("dark", !!dark);
+  }
+  if (themeParam === "dark") applyTheme(true);
+  else if (themeParam === "light") applyTheme(false);
+
+  function notifyTheme() {
+    post({ type: "theme", dark: isDark() });
+  }
+  function toggleThemeAndNotify() {
+    applyTheme(!isDark());
+    notifyTheme();
+    showToast(isDark() ? "Modo oscuro activado" : "Modo claro activado");
+    return isDark();
+  }
+
+  let themeButton = null;
   function neutralizeThemeToggle() {
     const btn = document.getElementById("themeToggle");
     if (!btn) return;
     const clone = btn.cloneNode(true);
     btn.replaceWith(clone);
+    themeButton = clone;
+    clone.addEventListener("click", () => {
+      toggleThemeAndNotify();
+    });
   }
-  document.documentElement.classList.add("dark");
+
+  window.addEventListener("message", (event) => {
+    const data = event.data || {};
+    if (data.type === "theme") applyTheme(!!data.dark);
+  });
 
   function handleChromeClick(event) {
     const navLink = event.target.closest("aside a");
@@ -413,11 +444,6 @@
       return true;
     }
     const btn = event.target.closest("button");
-    if (btn && btn.id === "themeToggle") {
-      document.documentElement.classList.add("dark");
-      showToast("La demo usa modo oscuro.");
-      return true;
-    }
     if (btn && btn.closest("aside")) {
       showToast("En la demo solo mostramos las vistas principales.");
       return true;
@@ -434,6 +460,11 @@
       phone: "+53 5 5501011",
       time: "10:00",
       timeLong: "10:00 a.m.",
+      received: "08:50 a.m.",
+      zone: "Centro histórico",
+      deliveryFee: 100,
+      deliveryBy: "Mensajero",
+      note: "Cliente pidió cubiertos extra",
       total: 900,
       items: [
         { qty: 1, name: "Ajiaco", price: 450 },
@@ -448,6 +479,10 @@
       phone: "+53 5 5501012",
       time: "10:30",
       timeLong: "10:30 a.m.",
+      received: "08:20 a.m.",
+      zone: "Zona Norte",
+      deliveryFee: 200,
+      deliveryBy: "Mensajero",
       total: 1620,
       items: [
         { qty: 1, name: "Lechón Asado", price: 1200 },
@@ -461,6 +496,10 @@
       phone: "+53 5 5501013",
       time: "08:55",
       timeLong: "08:55 a.m.",
+      received: "07:40 a.m.",
+      zone: "Centro histórico",
+      deliveryFee: 100,
+      deliveryBy: "Mensajero",
       total: 1200,
       items: [
         { qty: 1, name: "Pizza de queso", price: 800 },
@@ -475,6 +514,10 @@
       phone: "+53 5 550 0100",
       time: "22:59",
       timeLong: "10:59 p.m.",
+      received: "10:30 p.m.",
+      zone: "Vedado",
+      deliveryFee: 100,
+      deliveryBy: "Mensajero",
       total: 1800,
       items: [
         { qty: 2, name: "Combo Roll Variado", price: 850 },
@@ -596,6 +639,12 @@
       if (modal) modal.setAttribute("hidden", "");
     }
 
+    if (modal) {
+      modal.addEventListener("click", (event) => {
+        if (event.target === modal) closeModal();
+      });
+    }
+
     function renderModalBadge(ready) {
       const badge = document.getElementById("modalBadge");
       if (!badge) return;
@@ -608,6 +657,11 @@
         '" aria-hidden="true"></span><span data-design-text-token="label-sm" class="font-label text-label-sm uppercase">' +
         (ready ? "Listo" : "Pendiente") +
         "</span>";
+      const header = document.getElementById("modalHeader");
+      if (header) {
+        header.classList.toggle("border-t-warning", !ready);
+        header.classList.toggle("border-t-success", ready);
+      }
     }
 
     window.openOrderModal = function (key) {
@@ -619,22 +673,34 @@
         const el = document.getElementById(id);
         if (el) el.textContent = text;
       };
-      setText("modalName", order.name);
+      setText("detailTitle", order.name);
       setText("modalAddress", order.address);
       setText("modalTime", order.timeLong || order.time);
       setText("modalPhone", order.phone);
+      setText("modalReceived", order.received);
+      setText("modalZone", order.zone);
+      setText("modalDeliveryFee", formatNumber(order.deliveryFee) + " CUP");
+      setText("modalDeliveryBy", order.deliveryBy);
       setText("modalTotal", money(order.total));
+      setText("modalHistoryTime", order.received);
       renderModalBadge(ready);
-      const list = modal.querySelector(".divide-y");
+      const noteEl = document.getElementById("internalNote");
+      if (noteEl) noteEl.value = order.note || "";
+      const list = document.getElementById("modalItems");
       if (list) {
         list.innerHTML = order.items
           .map(
             (item) =>
-              '<div class="px-gutter-md py-gutter-sm flex items-center justify-between">' +
+              '<tr class="hover:bg-light-surface-container dark:hover:bg-dark-surface-container transition-colors duration-state-change">' +
+              '<td class="px-gutter-md py-gutter-sm w-12">' +
+              '<span data-design-text-token="mono-sm" class="font-mono text-mono-sm inline-flex items-center justify-center px-gutter-sm py-gutter-xs rounded bg-light-surface-container dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant text-light-primary dark:text-dark-primary tabular-nums">' +
+              esc(item.qty) + "x</span></td>" +
+              '<td class="px-gutter-sm py-gutter-sm">' +
               '<span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">' +
-              esc(item.qty) + "x " + esc(item.name) + "</span>" +
-              '<span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface tabular-nums">' +
-              esc(money(item.qty * item.price)) + "</span></div>"
+              esc(item.name) + "</span></td>" +
+              '<td class="px-gutter-md py-gutter-sm text-right">' +
+              '<span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface tabular-nums">$' +
+              esc(formatNumber(item.qty * item.price)) + ".00</span></td></tr>"
           )
           .join("");
       }
@@ -661,6 +727,12 @@
             address: order.address,
             phone: order.phone,
             time: order.time,
+            timeLong: order.timeLong,
+            received: order.received,
+            zone: order.zone,
+            deliveryFee: order.deliveryFee,
+            deliveryBy: order.deliveryBy,
+            note: order.note,
             items: order.items,
             total: order.total,
           },
@@ -767,6 +839,79 @@
       });
     }
 
+    async function runThemeSpotlight() {
+      const btn = document.getElementById("themeToggle");
+      if (!btn) return;
+      cancelAuto();
+      const session = sessionSeq;
+      removeRing("theme");
+      await bringIntoView(btn);
+      if (session !== sessionSeq) return;
+      addRing(btn, { key: "theme", duration: 3200, padding: 4 });
+      await autoClick(btn, {
+        label: "Modo oscuro",
+        strong: true,
+        scroll: false,
+        press: true,
+        hold: 460,
+        onPress: () => {
+          applyTheme(true);
+          notifyTheme();
+          showToast("Modo oscuro activado", "success");
+        },
+      });
+    }
+
+    async function runOrderDetailsSpotlight() {
+      const card = document.querySelector('article[data-order="jenn"]') || pendingBody.querySelector("article");
+      if (!card) return;
+      cancelAuto();
+      const session = sessionSeq;
+      removeRing("jenn-detail");
+      await bringIntoView(card);
+      if (session !== sessionSeq) return;
+      addRing(card, { key: "jenn-detail", duration: 3600 });
+      const clickTarget = card.querySelector("h3") || card;
+      await autoClick(clickTarget, {
+        label: "Ver detalle",
+        strong: true,
+        scroll: false,
+        press: false,
+        hold: 420,
+        onPress: () => window.openOrderModal(card.dataset.order || "jenn"),
+      });
+      if (session !== sessionSeq) return;
+      if (!modal || modal.hasAttribute("hidden")) return;
+      const dialog = modal.querySelector('[role="dialog"]') || modal.firstElementChild || modal;
+      removeRing("order-detail");
+      addRing(dialog, { key: "order-detail", duration: 5200, padding: 2 });
+      addNote(dialog, {
+        text: "Coincide con el chat",
+        icon: "check",
+        anchor: "top",
+        duration: 3000,
+      });
+    }
+
+    async function runCloseDetailsSpotlight() {
+      if (!modal || modal.hasAttribute("hidden")) return;
+      removeRing("order-detail");
+      cancelAuto();
+      const btn = modal.querySelector('button[aria-label="Cerrar detalle"]');
+      if (!btn) {
+        closeModal();
+        return;
+      }
+      await autoClick(btn, {
+        label: "Cerrar detalle",
+        strong: true,
+        scroll: false,
+        press: true,
+        hold: 420,
+        onPress: () => closeModal(),
+      });
+    }
+
     function resetView() {
       resetAutoState();
       clearSpotlights();
@@ -790,8 +935,16 @@
       else if (data.type === "auto-ready") runAutoReady();
       else if (data.type === "state" && data.order) setJennState(data.order, !!data.ready);
       else if (data.type === "spotlight") {
-        if ((data.target === "new-order" || data.target === "ready-order") && !shouldSkipSpotlight(data.target)) {
-          spotlightCard(data.target, data.target);
+        if (data.target === "theme") {
+          if (!shouldSkipSpotlight("theme")) runThemeSpotlight();
+        } else if (data.target === "new-order" || data.target === "ready-order") {
+          if (!shouldSkipSpotlight(data.target)) spotlightCard(data.target, data.target);
+        } else if (data.target === "order-details") {
+          if (!shouldSkipSpotlight("order-details")) runOrderDetailsSpotlight();
+        } else if (data.target === "close-details") {
+          if (!shouldSkipSpotlight("close-details")) runCloseDetailsSpotlight();
+        } else if (data.target === "mark-ready") {
+          if (!shouldSkipSpotlight("mark-ready")) runAutoReady();
         }
       } else if (data.type === "reset") resetView();
       else if (data.type === "cancel-auto") cancelAuto();
@@ -825,6 +978,10 @@
         if (btn.closest("#orderModal")) {
           if (/Contactar por WhatsApp/i.test(btn.textContent)) {
             showToast("En la demo: abriría WhatsApp con el cliente.");
+          } else if (/Guardar nota/i.test(btn.textContent)) {
+            showToast("Nota guardada (demo).", "success");
+          } else if (label === "Cerrar detalle" || /^Cerrar$/i.test(btn.textContent)) {
+            closeModal();
           }
           return;
         }
@@ -1039,30 +1196,98 @@
       applyFilters();
     }
 
-    async function runComboSpotlight() {
-      if (!comboRow) return;
-      if (comboRow.hidden) clearFilters();
+    const productModal = document.getElementById("productModal");
+    const productModalImg = document.getElementById("productModalImg");
+    const productNameInput = document.getElementById("productName");
+    const productIngredientsInput = document.getElementById("productIngredients");
+    const productDetailsInput = document.getElementById("productDetails");
+    const productTagsInput = document.getElementById("productTags");
+    const productAllergensInput = document.getElementById("productAllergens");
+
+    const PRODUCT_DETAILS = {
+      Ajiaco: { details: "Guiso de papa, boniato, yuca, pollo y alcaparras." },
+      "Arroz a la Cubana": { details: "Arroz graneado, plátano maduro y huevo frito." },
+      "Arroz con Pollo": { details: "Arroz cocido en caldo con azafrán y pollo." },
+      "Bacalao a la Vizcaína": { details: "Bacalao desalado guisado con pimientos y aceitunas." },
+      "Café Espresso": { details: "Shot doble de café arábica." },
+      "Camarones al Ajillo": { details: "Camarones frescos salteados con ajo laminado y vino blanco." },
+      "Combo Roll Variado": { details: "Selección de 12 piezas variadas." },
+    };
+
+    function readProduct(row) {
+      const cells = row.children;
+      if (cells.length < 5) return null;
+      const img = row.querySelector("img");
+      const spans = cells[1].querySelectorAll("span");
+      const nameEl = spans[0] || cells[1];
+      return {
+        img: img ? img.getAttribute("src") : "",
+        name: nameEl.textContent.trim(),
+        desc: spans[1] ? spans[1].textContent.trim() : "",
+        category: cells[2].textContent.trim(),
+        price: cells[3].textContent.trim(),
+        state: cells[4].textContent.trim(),
+      };
+    }
+
+    function openProductModal(row) {
+      if (!productModal) {
+        if (row) {
+          const product = readProduct(row);
+          if (product) showToast(product.name + " · " + product.category + " · " + product.price);
+        }
+        return;
+      }
+      const product = readProduct(row);
+      if (!product) return;
+      const meta = PRODUCT_DETAILS[product.name] || {};
+      if (productNameInput) productNameInput.value = product.name;
+      if (productIngredientsInput) productIngredientsInput.value = product.desc.replace(/^Ingredientes:\s*/i, "");
+      if (productDetailsInput) productDetailsInput.value = meta.details || "";
+      if (productTagsInput) productTagsInput.value = meta.tags || "";
+      if (productAllergensInput) productAllergensInput.value = meta.allergens || "";
+      if (productModalImg) {
+        productModalImg.src = product.img || "img/products/combo-roll.png";
+        productModalImg.alt = product.name;
+      }
+      productModal.removeAttribute("hidden");
+    }
+
+    function closeProductModal() {
+      if (productModal) productModal.setAttribute("hidden", "");
+    }
+
+    if (productModal) {
+      productModal.addEventListener("click", (event) => {
+        if (event.target === productModal) closeProductModal();
+      });
+    }
+
+    async function runProductSpotlight() {
+      const row = comboRow && !comboRow.hidden ? comboRow : Array.from(document.querySelectorAll("main table tbody tr")).find((r) => !r.hidden);
+      if (!row) return;
+      if (row.hidden) clearFilters();
       cancelAuto();
       const session = sessionSeq;
-      removeRing("combo");
-      await bringIntoView(comboRow);
+      const key = row === comboRow ? "combo" : "product";
+      removeRing(key);
+      await bringIntoView(row);
       if (session !== sessionSeq) return;
-      addRing(comboRow, { key: "combo", duration: 3600, padding: 3 });
-      const priceCell = comboRow.children[3] || comboRow;
-      addNote(priceCell, {
-        text: "+2 vendidos",
-        icon: "local_fire_department",
-        anchor: "top",
-        duration: 2800,
-      });
-      const nameCell = comboRow.children[1] || comboRow;
+      addRing(row, { key, duration: 3600, padding: 3 });
+      const nameCell = row.children[1] || row;
       await autoClick(nameCell, {
-        label: "Combo Roll Variado",
+        label: "Editar producto",
         strong: true,
         scroll: false,
         press: false,
         hold: 420,
+        onPress: () => openProductModal(row),
       });
+      if (session !== sessionSeq) return;
+      if (!productModal || productModal.hasAttribute("hidden")) return;
+      const dialog = productModal.querySelector('[role="dialog"]') || productModal.firstElementChild || productModal;
+      removeRing("product-detail");
+      addRing(dialog, { key: "product-detail", duration: 5200, padding: 2 });
     }
 
     function resetView() {
@@ -1070,6 +1295,7 @@
       clearSpotlights();
       resetSpotlightDedupe();
       hideToast();
+      closeProductModal();
       clearFilters();
       if (main) main.scrollTop = 0;
       hideCursor();
@@ -1077,8 +1303,8 @@
 
     window.addEventListener("message", (event) => {
       const data = event.data || {};
-      if (data.type === "spotlight" && data.target === "combo") {
-        if (!shouldSkipSpotlight("combo")) runComboSpotlight();
+      if (data.type === "spotlight" && (data.target === "combo" || data.target === "product-open")) {
+        if (!shouldSkipSpotlight("product-open")) runProductSpotlight();
       } else if (data.type === "reset") resetView();
       else if (data.type === "cancel-auto") cancelAuto();
     });
@@ -1092,6 +1318,17 @@
         if (btn) {
           const label = btn.getAttribute("aria-label") || "";
           const text = btn.textContent.trim();
+          if (btn.closest("#productModal")) {
+            if (btn.id === "productModalSave") {
+              showToast("Producto actualizado (demo).", "success");
+              closeProductModal();
+            } else if (btn.id === "productModalPickImage") {
+              showToast("Selección de imagen no disponible en la demo.");
+            } else {
+              closeProductModal();
+            }
+            return;
+          }
           if (/Nuevo Producto/i.test(text)) {
             showToast("En la demo el catálogo se carga desde tu panel.");
             return;
@@ -1105,7 +1342,7 @@
             return;
           }
           if (label === "Editar") {
-            showToast("Edición no disponible en la demo.");
+            openProductModal(btn.closest("tr"));
             return;
           }
           if (label === "Eliminar") {
@@ -1129,12 +1366,7 @@
         }
         const row = event.target.closest("main table tbody tr");
         if (row) {
-          const cells = row.children;
-          if (cells.length >= 5) {
-            const nameEl = cells[1].querySelector("span");
-            const name = nameEl ? nameEl.textContent.trim() : cells[1].textContent.trim();
-            showToast(name + " · " + cells[2].textContent.trim() + " · " + cells[3].textContent.trim());
-          }
+          openProductModal(row);
         }
       },
       true
@@ -1142,6 +1374,149 @@
 
     applyFilters();
     post({ type: "frame-ready", view: "menu" });
+  }
+
+  function initHistorial() {
+    const firstSection = document.querySelector("main > section");
+    const tbody = firstSection ? firstSection.querySelector("table tbody") : null;
+    const countEl = firstSection ? firstSection.querySelector('[role="status"] span') : null;
+    const snapshot = {
+      tbodyHTML: tbody ? tbody.innerHTML : "",
+      countText: countEl ? countEl.textContent : "",
+    };
+
+    function jennRowHTML(order) {
+      return (
+        '<tr data-demo-row="jenn" class="demo-row-new hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container transition-colors duration-state-change">' +
+        '<td class="px-gutter-lg py-gutter-md"><div class="flex items-center gap-gutter-sm">' +
+        '<span data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface dark:text-dark-on-surface">' +
+        esc(order.name) +
+        "</span>" +
+        '<span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded bg-success-container border border-success/40 text-on-success-container">' +
+        '<span class="w-1.5 h-1.5 rounded-full bg-on-success-container" aria-hidden="true"></span>' +
+        '<span data-design-text-token="label-sm" class="font-label text-label-sm uppercase">Listo</span></span>' +
+        "</div></td>" +
+        '<td class="px-gutter-lg py-gutter-md"><span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">' +
+        esc(order.address) +
+        "</span></td>" +
+        '<td class="px-gutter-lg py-gutter-md"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface tabular-nums">' +
+        esc(order.phone) +
+        "</span></td>" +
+        '<td class="px-gutter-lg py-gutter-md"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">' +
+        esc(order.timeLong || order.time || "10:59 p.m.") +
+        "</span></td>" +
+        '<td class="px-gutter-lg py-gutter-md text-right"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-success dark:text-on-success-container tabular-nums">$' +
+        esc(formatNumber(order.total)) +
+        ".00</span></td>" +
+        "</tr>"
+      );
+    }
+
+    function bumpCount(delta) {
+      if (!countEl) return;
+      const baseMatch = String(snapshot.countText).match(/(\d+)/);
+      if (!baseMatch) return;
+      countEl.textContent = String(Number(baseMatch[1]) + delta) + " pedidos";
+    }
+
+    function applyOrder(raw) {
+      if (!tbody) return;
+      if (tbody.querySelector('tr[data-demo-row="jenn"]')) return;
+      const order = normalizeOrder(raw);
+      tbody.insertAdjacentHTML("afterbegin", jennRowHTML(order));
+      bumpCount(1);
+    }
+
+    async function runHistorySpotlight() {
+      const row = document.querySelector('tr[data-demo-row="jenn"]');
+      if (!row) return;
+      cancelAuto();
+      const session = sessionSeq;
+      removeRing("history-order");
+      await bringIntoView(row);
+      if (session !== sessionSeq) return;
+      addRing(row, { key: "history-order", duration: 3900, padding: 2 });
+      addNote(row, {
+        text: "Pedido listo",
+        icon: "check",
+        anchor: "top-right",
+        duration: 2900,
+      });
+      const target = row.querySelector('[data-design-text-token="title-sm"]') || row;
+      await autoClick(target, {
+        label: "Pedido #1043 · Listo",
+        strong: true,
+        scroll: false,
+        press: false,
+        hold: 480,
+        onPress: () => showToast("Pedido #1043 · Jenn · Listo · 1,800 CUP", "success"),
+      });
+    }
+
+    function resetView() {
+      resetAutoState();
+      clearSpotlights();
+      resetSpotlightDedupe();
+      hideToast();
+      if (tbody) tbody.innerHTML = snapshot.tbodyHTML;
+      if (countEl) countEl.textContent = snapshot.countText;
+      if (main) main.scrollTop = 0;
+      hideCursor();
+    }
+
+    window.addEventListener("message", (event) => {
+      const data = event.data || {};
+      if (data.type === "order-ready" && data.order) applyOrder(data.order);
+      else if (data.type === "spotlight" && data.target === "history-order") {
+        if (!shouldSkipSpotlight("history-order")) runHistorySpotlight();
+      } else if (data.type === "reset") resetView();
+      else if (data.type === "cancel-auto") cancelAuto();
+    });
+
+    document.addEventListener(
+      "click",
+      (event) => {
+        if (!event.isTrusted) return;
+        if (handleChromeClick(event)) return;
+        const btn = event.target.closest("button");
+        if (btn) {
+          const label = btn.getAttribute("aria-label") || "";
+          const text = btn.textContent.trim();
+          if (/Limpiar/i.test(text)) {
+            const search = document.querySelector('main input[type="search"]');
+            const status = document.querySelector("main select");
+            if (search) search.value = "";
+            if (status) status.selectedIndex = 0;
+            showToast("Filtros limpiados", "success");
+            return;
+          }
+          if (label === "Cerrar sesión") {
+            showToast("En la demo no se cierra sesión.");
+            return;
+          }
+          if (label === "Contraer menú") {
+            showToast("El menú lateral se contrae en el panel real.");
+          }
+          return;
+        }
+        const row = event.target.closest("main table tbody tr");
+        if (row) {
+          const name = row.querySelector('[data-design-text-token="title-sm"]');
+          const badge = row.querySelector('[role="status"] span:last-child');
+          const total = row.querySelector("td:last-child span");
+          showToast(
+            (name ? name.textContent.trim() : "Pedido") +
+              " · " +
+              (badge ? badge.textContent.trim() : "Listo") +
+              " · " +
+              (total ? total.textContent.trim() : "")
+          );
+        }
+      },
+      true
+    );
+
+    post({ type: "frame-ready", view: "historial" });
   }
 
   function initClientes() {
@@ -1251,5 +1626,5 @@
   }
 
   neutralizeThemeToggle();
-  ({ pedidos: initPedidos, resumen: initResumen, menu: initProductos, clientes: initClientes }[view] || initPedidos)();
+  ({ pedidos: initPedidos, resumen: initResumen, menu: initProductos, clientes: initClientes, historial: initHistorial }[view] || initPedidos)();
 })();
