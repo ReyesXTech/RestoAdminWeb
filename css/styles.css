@@ -900,7 +900,9 @@ html { scroll-padding-top: calc(var(--promo-h) + 70px); }
   .hero__grid { grid-template-columns: 1fr; text-align: center; }
   .hero__lead { margin-inline: auto; }
   .hero__actions, .hero__points { justify-content: center; }
-  .hero__visual { margin-top: 30px; }
+  /* En este ancho el mockup pasaría debajo del texto: se oculta para que el
+     hero pase directo a la sección siguiente sin un teléfono enorme de relleno. */
+  .hero__visual { display: none; }
 
   .cards, .pricing { grid-template-columns: 1fr; }
   .plan--featured { transform: none; }

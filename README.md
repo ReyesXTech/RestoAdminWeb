@@ -80,6 +80,10 @@ scrolls internos (main, tablas y modales) usan una barra fina adaptada al tema
 claro u oscuro, y la leyenda/pestañas reservan su altura para que la sección no
 cambie de tamaño durante la animación.
 
+En anchos de hasta 900 px el mockup del teléfono del hero (con sus tarjetas
+flotantes) se oculta: al pasar a una columna el hero muestra solo el texto y las
+acciones, y el contenido continúa directo con la sección siguiente.
+
 ## Escala en computadora
 
 En pantallas mayores de 1440 px el sitio aplica una escala uniforme (`zoom`)
