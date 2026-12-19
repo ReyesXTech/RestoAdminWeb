@@ -41,8 +41,10 @@ El recorrido automático muestra lo que se puede hacer con el panel:
 
 1. La demo arranca en **Pedidos en modo claro** y toca el icono de tema (arriba a
    la derecha) para pasar todo el panel a **modo oscuro**.
-2. El teléfono del padre simula la conversación de WhatsApp: Jenn pide 2 combos y
-   un refresco, confirma nombre, teléfono, dirección, hora y total.
+2. El teléfono de la derecha reproduce un chat de WhatsApp oscuro realista (con
+   estado, horas, ticks, aviso de cifrado y compositor). Jenn pide 2 combos y un
+   refresco, confirma nombre, teléfono, dirección, hora y total; el bot le envía
+   las **fotos reales** de los productos del pedido (tomadas del dashboard).
 3. El pedido `#1043` entra en Pedidos y se abre su detalle real del dashboard
    (entrega, teléfono, resumen, envío, nota e historial), que coincide con lo
    dicho en el chat; después se cierra.
@@ -62,8 +64,10 @@ También se puede usar el botón de tema de cualquier vista (cambia y sincroniza
 las demás) y la pestaña Resumen sigue disponible en modo manual con la venta
 actualizada.
 
-Los datos son de ejemplo (`#1043 · Jenn`, productos y clientes). Están en el
-HTML de cada vista y en las constantes de `demo/bridge.js`.
+El restaurante de ejemplo es **Almendro Restaurante**. Los datos de la demo
+(`#1043 · Jenn`, productos y clientes) salen del dashboard real, incluidas las
+fotos de los productos y las descripciones del modal **Editar Platillo**. Están
+en el HTML de cada vista y en las constantes de `demo/bridge.js`.
 
 La demo se reproduce solo cuando `#demo-app` está al menos un 30 % a la vista y
 la pestaña del navegador está activa. Al salir de la vista o cambiar de pestaña

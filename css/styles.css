@@ -987,7 +987,7 @@ html { scroll-padding-top: calc(var(--promo-h) + 70px); }
 
 .demo__stage {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 276px;
+  grid-template-columns: minmax(0, 1fr) 292px;
   gap: 16px;
   align-items: start;
 }
@@ -1053,33 +1053,305 @@ html { scroll-padding-top: calc(var(--promo-h) + 70px); }
 }
 .demo__frame[hidden] { display: none; }
 
+/* Teléfono de la demo: chat estilo WhatsApp oscuro refinado */
 .demo__phone { display: flex; justify-content: center; }
 .demo__phone .phone {
-  width: 260px;
-  height: 560px;
+  width: 280px;
+  height: 590px;
+  padding: 9px;
+  border-radius: 42px;
+  background: linear-gradient(155deg, #39424f 0%, #171c24 38%, #090c11 100%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.95), inset 0 0 0 1px rgba(255, 255, 255, 0.05);
   animation: none;
 }
-.demo__phone .phone__notch { width: 90px; height: 18px; }
-.demo__phone .chat__head { padding: 28px 12px 10px; }
-.demo__phone .chat__head strong { font-size: 0.8rem; }
-.demo__phone .chat__head span { font-size: 0.62rem; }
-.demo__phone .chat__avatar { width: 30px; height: 30px; font-size: 0.8rem; }
-.demo__phone .chat__body {
-  gap: 7px;
-  padding: 12px 10px;
+.demo__phone .phone::before {
+  content: "";
+  position: absolute;
+  right: -2px;
+  top: 132px;
+  width: 2px;
+  height: 56px;
+  border-radius: 0 2px 2px 0;
+  background: linear-gradient(180deg, #566171, #232b36);
+}
+.demo__phone .phone::after {
+  content: "";
+  position: absolute;
+  left: -2px;
+  top: 120px;
+  width: 2px;
+  height: 36px;
+  border-radius: 2px 0 0 2px;
+  background: linear-gradient(180deg, #4a5565, #1d2530);
+  box-shadow: 0 48px 0 #2c3643;
+}
+.demo__phone .phone__notch {
+  top: 9px;
+  width: 82px;
+  height: 19px;
+  border-radius: 0 0 13px 13px;
+  background: #05070a;
+  z-index: 6;
+}
+.demo__phone .phone__notch::after {
+  content: "";
+  position: absolute;
+  right: 12px;
+  top: 7px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #1f2b38;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+.demo__phone .phone__screen { border-radius: 34px; background: #0b141a; }
+.demo__phone .wa-status {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 26px;
+  padding: 6px 14px 0;
+  background: #1f2c34;
+  color: #e9edef;
+  font-family: "Inter", system-ui, sans-serif;
+  font-size: 0.58rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  flex-shrink: 0;
+}
+.demo__phone .wa-status__icons { display: inline-flex; align-items: center; gap: 4px; }
+.demo__phone .wa-status__icons svg { display: block; height: 10px; width: auto; fill: currentColor; }
+.demo__phone .wa-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 6px 7px;
+  background: #1f2c34;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+  flex-shrink: 0;
+}
+.demo__phone .wa-head__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 24px;
+  color: #e9edef;
+  flex-shrink: 0;
+}
+.demo__phone .wa-head__btn svg { width: 16px; height: 16px; fill: currentColor; display: block; }
+.demo__phone .chat__avatar.wa-avatar {
+  width: 28px;
+  height: 28px;
   font-size: 0.7rem;
+  font-weight: 700;
+  background: linear-gradient(135deg, #f7bf59 0%, #c88b2e 100%);
+  color: #201506;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  flex-shrink: 0;
+}
+.demo__phone .wa-head__info { display: flex; flex-direction: column; min-width: 0; flex: 1; line-height: 1.15; }
+.demo__phone .wa-head__info strong {
+  display: block;
+  font-size: 0.66rem;
+  font-weight: 600;
+  color: #e9edef;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  letter-spacing: 0;
+}
+.demo__phone .wa-head__info span {
+  display: block;
+  font-size: 0.53rem;
+  color: #8696a0;
+  margin-top: 1px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.demo__phone .wa-head__actions { display: inline-flex; align-items: center; gap: 6px; color: #aebac1; flex-shrink: 0; }
+.demo__phone .wa-head__actions svg { width: 13px; height: 13px; fill: currentColor; display: block; }
+.demo__phone .chat__body {
+  gap: 4px;
+  padding: 8px 8px 10px;
   overflow-y: auto;
   scrollbar-width: none;
   -ms-overflow-style: none;
+  overscroll-behavior: contain;
+  font-family: "Inter", system-ui, sans-serif;
+  background-color: #0b141a;
+  background-image:
+    radial-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    radial-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+  background-size: 22px 22px, 36px 36px;
+  background-position: 0 0, 11px 15px;
 }
 .demo__phone .chat__body::-webkit-scrollbar { display: none; }
-.demo__phone .bubble {
-  max-width: 88%;
-  padding: 7px 9px;
-  font-size: 0.7rem;
-  line-height: 1.42;
+.demo__phone .wa-day {
+  align-self: center;
+  margin: 2px 0 4px;
+  padding: 3px 10px;
+  border-radius: 7px;
+  background: #182229;
+  color: #8696a0;
+  font-size: 0.52rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  box-shadow: 0 1px 1px rgba(0, 0, 0, 0.18);
 }
-.demo__phone .bubble--typing { color: var(--muted); letter-spacing: 0.12em; }
+.demo__phone .wa-e2e {
+  align-self: center;
+  max-width: 88%;
+  margin: 0 0 4px;
+  padding: 3px 9px;
+  border-radius: 7px;
+  background: #182229;
+  color: #8696a0;
+  font-size: 0.51rem;
+  line-height: 1.35;
+  text-align: center;
+  box-shadow: 0 1px 1px rgba(0, 0, 0, 0.18);
+}
+.demo__phone .bubble {
+  position: relative;
+  max-width: 86%;
+  padding: 5px 7px 4px;
+  border-radius: 7px;
+  font-size: 0.68rem;
+  line-height: 1.34;
+  color: #e9edef;
+  box-shadow: 0 1px 0.5px rgba(0, 0, 0, 0.2);
+  animation: wa-pop 220ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.demo__phone .bubble--in {
+  align-self: flex-start;
+  background: #202c33;
+  border-top-left-radius: 7px;
+  border-bottom-left-radius: 2px;
+}
+.demo__phone .bubble--out {
+  align-self: flex-end;
+  background: #005c4b;
+  border-top-right-radius: 7px;
+  border-bottom-right-radius: 2px;
+}
+.demo__phone .bubble--in::after {
+  content: "";
+  position: absolute;
+  left: -5px;
+  bottom: 0;
+  width: 6px;
+  height: 9px;
+  background: #202c33;
+  clip-path: polygon(100% 0, 0 100%, 100% 100%);
+}
+.demo__phone .bubble--out::after {
+  content: "";
+  position: absolute;
+  right: -5px;
+  bottom: 0;
+  width: 6px;
+  height: 9px;
+  background: #005c4b;
+  clip-path: polygon(0 0, 100% 100%, 0 100%);
+}
+.demo__phone .bubble--in:has(+ .bubble--in)::after,
+.demo__phone .bubble--out:has(+ .bubble--out)::after { display: none; }
+.demo__phone .bubble__text { color: #e9edef; white-space: pre-wrap; word-break: break-word; }
+.demo__phone .bubble__meta {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 3px;
+  margin-top: 1px;
+  font-size: 7.5px;
+  line-height: 1;
+  color: #8696a0;
+  letter-spacing: 0.01em;
+}
+.demo__phone .bubble--out .bubble__meta { color: rgba(233, 237, 239, 0.62); }
+.demo__phone .bubble__ticks { color: #53bdeb; font-size: 8.5px; letter-spacing: -1.5px; }
+.demo__phone .bubble--media { max-width: 80%; padding: 3px 3px 3px; }
+.demo__phone .bubble--media .bubble__text { padding: 4px 4px 0; font-size: 0.66rem; line-height: 1.3; }
+.demo__phone .bubble--media .bubble__meta { padding: 1px 3px 2px; }
+.demo__phone .bubble__img {
+  display: block;
+  width: 128px;
+  height: 128px;
+  object-fit: cover;
+  border-radius: 5px;
+  background: #1f2c34;
+}
+.demo__phone .bubble--typing {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 9px 10px;
+  background: #202c33;
+  border-radius: 7px 7px 7px 2px;
+}
+.demo__phone .bubble--typing span {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #8696a0;
+  animation: wa-blink 1.2s infinite;
+}
+.demo__phone .bubble--typing span:nth-child(2) { animation-delay: 0.2s; }
+.demo__phone .bubble--typing span:nth-child(3) { animation-delay: 0.4s; }
+@keyframes wa-blink {
+  0%, 60%, 100% { opacity: 0.35; transform: translateY(0); }
+  30% { opacity: 1; transform: translateY(-1px); }
+}
+@keyframes wa-pop {
+  from { opacity: 0; transform: translateY(5px) scale(0.97); }
+  to { opacity: 1; transform: none; }
+}
+.demo__phone .wa-composer {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 8px 9px;
+  background: #1f2c34;
+  flex-shrink: 0;
+}
+.demo__phone .wa-composer__field {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 34px;
+  padding: 0 8px;
+  border-radius: 999px;
+  background: #2a3942;
+  color: #8696a0;
+  font-family: "Inter", system-ui, sans-serif;
+  font-size: 0.62rem;
+}
+.demo__phone .wa-composer__placeholder {
+  flex: 1;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.demo__phone .wa-composer__field svg { width: 15px; height: 15px; fill: #8696a0; flex-shrink: 0; display: block; }
+.demo__phone .wa-composer__icons { display: inline-flex; align-items: center; gap: 8px; flex-shrink: 0; }
+.demo__phone .wa-composer__mic {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #00a884;
+  flex-shrink: 0;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+}
+.demo__phone .wa-composer__mic svg { width: 16px; height: 16px; fill: #0b141a; display: block; }
 
 .chat__input {
   display: flex;

@@ -1247,7 +1247,7 @@
       if (productTagsInput) productTagsInput.value = meta.tags || "";
       if (productAllergensInput) productAllergensInput.value = meta.allergens || "";
       if (productModalImg) {
-        productModalImg.src = product.img || "img/products/combo-roll.png";
+        productModalImg.src = product.img || "img/products/combo-roll.png?v=2";
         productModalImg.alt = product.name;
       }
       productModal.removeAttribute("hidden");

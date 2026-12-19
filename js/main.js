@@ -194,6 +194,7 @@
     const url = document.getElementById("demoUrl");
     const badge = document.getElementById("demoBadge");
     const chat = document.getElementById("demoChat");
+    const chatStatus = document.getElementById("demoChatStatus");
     const resetBtn = document.getElementById("demoReset");
     const modeLabel = document.getElementById("demoMode");
 
@@ -304,6 +305,7 @@
       clearTimers();
       cancelFramesAuto();
       if (chat) chat.querySelectorAll(".bubble--typing").forEach((el) => el.remove());
+      if (chatStatus) chatStatus.textContent = "en línea";
       setMode("● Manual", true);
       if (message && caption) caption.textContent = message;
     };
@@ -439,62 +441,145 @@
     });
 
     const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
-    const addBubble = (from, text) => {
+    let chatMinutes = 22 * 60 + 28;
+    const chatTime = () => {
+      const total = chatMinutes++;
+      const h24 = Math.floor(total / 60) % 24;
+      const m = total % 60;
+      const suffix = h24 >= 12 ? "p.m." : "a.m.";
+      const h12 = h24 % 12 || 12;
+      return h12 + ":" + String(m).padStart(2, "0") + " " + suffix;
+    };
+    const setChatStatus = (text) => {
+      if (chatStatus) chatStatus.textContent = text;
+    };
+    const addSystemNotice = (className, text) => {
       if (!chat) return;
+      const el = document.createElement("div");
+      el.className = className;
+      el.textContent = text;
+      chat.appendChild(el);
+    };
+    const addBubble = (from, content) => {
+      if (!chat) return;
+      const isOut = from === "out";
+      const hasImage = !!(content && content.image);
+      const text = typeof content === "string" ? content : content && content.text ? content.text : "";
       const bubble = document.createElement("div");
-      bubble.className = "bubble bubble--" + (from === "in" ? "in" : "out");
-      bubble.textContent = text;
+      bubble.className = "bubble bubble--" + (isOut ? "out" : "in") + (hasImage ? " bubble--media" : "");
+      if (hasImage) {
+        const img = document.createElement("img");
+        img.className = "bubble__img";
+        img.src = content.image.src;
+        img.alt = content.image.alt || "";
+        img.loading = "eager";
+        img.decoding = "async";
+        bubble.appendChild(img);
+      }
+      if (text) {
+        const textEl = document.createElement("div");
+        textEl.className = "bubble__text";
+        textEl.textContent = text;
+        bubble.appendChild(textEl);
+      }
+      const meta = document.createElement("span");
+      meta.className = "bubble__meta";
+      const time = document.createElement("span");
+      time.className = "bubble__time";
+      time.textContent = chatTime();
+      meta.appendChild(time);
+      if (isOut) {
+        const ticks = document.createElement("span");
+        ticks.className = "bubble__ticks";
+        ticks.setAttribute("aria-label", "entregado");
+        ticks.textContent = "✓✓";
+        meta.appendChild(ticks);
+      }
+      bubble.appendChild(meta);
       chat.appendChild(bubble);
       chat.scrollTop = chat.scrollHeight;
     };
-    const typing = async () => {
+    const typing = async (token) => {
       if (!chat) return;
       const bubble = document.createElement("div");
-      bubble.className = "bubble bubble--out bubble--typing";
-      bubble.textContent = "• • •";
+      bubble.className = "bubble bubble--in bubble--typing";
+      for (let i = 0; i < 3; i++) bubble.appendChild(document.createElement("span"));
       chat.appendChild(bubble);
       chat.scrollTop = chat.scrollHeight;
-      await wait(650);
+      setChatStatus("escribiendo…");
+      await wait(620);
       bubble.remove();
+      if (token === runToken) setChatStatus("en línea");
     };
     const notifyReady = async (readyOrder) => {
       if (!chat) return;
       const token = runToken;
       const bubble = document.createElement("div");
-      bubble.className = "bubble bubble--out bubble--typing";
-      bubble.textContent = "• • •";
+      bubble.className = "bubble bubble--in bubble--typing";
+      for (let i = 0; i < 3; i++) bubble.appendChild(document.createElement("span"));
       chat.appendChild(bubble);
       chat.scrollTop = chat.scrollHeight;
-      await wait(650);
+      setChatStatus("escribiendo…");
+      await wait(620);
       bubble.remove();
       if (token !== runToken) return;
-      addBubble("out", "¡Listo! Tu pedido #" + (readyOrder.id || "1043") + " ya está listo 🍣");
+      setChatStatus("en línea");
+      addBubble("in", "¡Listo! Tu pedido #" + (readyOrder.id || "1043") + " ya está listo 🍣");
     };
 
     const script = [
-      { from: "in", text: "Hola, ¿tienen combos para 2?" },
-      { from: "out", text: "¡Claro! Combo Roll Variado a 850 CUP. ¿Te preparo 2 y un refresco?" },
-      { from: "in", text: "Sí, 2 combos y 1 refresco de cola." },
-      { from: "out", text: "Perfecto. ¿Me confirmas nombre, teléfono, dirección y hora de entrega?" },
-      { from: "in", text: "Jenn, +53 5 550 0100, Calle 23 #123, Vedado, para las 10:59 p.m." },
-      { from: "out", text: "Listo, Jenn: 2 Combos Roll Variado + 1 Refresco de Cola. Total 1,800 CUP. ¿Confirmo?" },
-      { from: "in", text: "Sí, dale." },
-      { from: "out", text: "Pedido #1043 confirmado 🍣 Recibido 10:30 p.m. Te aviso cuando esté listo." },
+      { from: "out", text: "Hola, ¿tienen combos para 2?" },
+      { from: "in", text: "¡Claro! Combo Roll Variado a 850 CUP. ¿Te preparo 2 y un refresco?" },
+      { from: "out", text: "Sí, 2 combos y 1 refresco de cola." },
+      { from: "in", text: "Perfecto. ¿Me confirmas nombre, teléfono, dirección y hora de entrega?" },
+      { from: "out", text: "Jenn, +53 5 550 0100, Calle 23 #123, Vedado, para las 10:59 p.m." },
+      { from: "in", text: "Listo, Jenn: 2 Combos Roll Variado + 1 Refresco de Cola. Total 1,800 CUP. ¿Confirmo?" },
+      { from: "out", text: "Sí, dale." },
+      { from: "in", text: "¡Perfecto! Este es tu pedido:" },
+      {
+        from: "in",
+        image: {
+          src: "demo/img/products/combo-roll.png?v=2",
+          alt: "Combo Roll Variado",
+          caption: "2× Combo Roll Variado · 850 CUP c/u",
+        },
+      },
+      {
+        from: "in",
+        image: {
+          src: "demo/img/products/refresco-cola.png?v=1",
+          alt: "Refresco de Cola",
+          caption: "1× Refresco de Cola · 100 CUP",
+        },
+      },
+      { from: "in", text: "Pedido #1043 confirmado 🍣 Recibido 10:30 p.m. Te aviso cuando esté listo." },
     ];
 
     const runChat = async () => {
       const token = ++runToken;
       if (!chat) return;
       chat.innerHTML = "";
-      await wait(500);
+      chatMinutes = 22 * 60 + 28;
+      setChatStatus("en línea");
+      addSystemNotice("wa-day", "HOY");
+      addSystemNotice("wa-e2e", "🔒 Los mensajes están cifrados de extremo a extremo.");
+      await wait(450);
       for (const message of script) {
         if (token !== runToken || !autoFlow) return;
-        if (message.from === "out") {
-          await typing();
+        if (message.from === "in") {
+          if (message.image) {
+            await wait(320);
+          } else {
+            await typing(token);
+          }
           if (token !== runToken || !autoFlow) return;
         }
-        addBubble(message.from, message.text);
-        await wait(850);
+        if (message.image) {
+          addBubble("in", { text: message.image.caption, image: message.image });
+        } else {
+          addBubble(message.from, message.text);
+        }
+        await wait(message.image ? 360 : 700);
       }
       if (token !== runToken || !autoFlow) return;
       onCreated();
@@ -542,6 +627,7 @@
       });
       if (badge) badge.hidden = true;
       if (chat) chat.innerHTML = "";
+      if (chatStatus) chatStatus.textContent = "en línea";
       setMode("● Automático", false);
       select("pedidos");
       if (caption) caption.textContent = "El panel arranca en modo claro. Toca el icono de tema para pasarlo a oscuro.";
