@@ -51,7 +51,7 @@ altura para que la sección no cambie de tamaño durante la animación.
 ## URL y scrollspy
 
 La URL se mantiene sincronizada con la sección visible (`#ventajas`,
-`#como-funciona`, `#demo`, `#precios`, `#faq`, `#contacto`); en `#inicio` se
+`#demo`, `#precios`, `#faq`, `#contacto`); en `#inicio` se
 deja limpia, sin hash. Se actualiza con `history.replaceState`, así que hacer
 scroll no crea entradas nuevas en el historial, no mueve el scroll y al
 recargar o compartir el enlace se abre en la sección correspondiente. Los

@@ -466,30 +466,6 @@ h1, h2, h3 {
 .card h3 { font-size: 1.22rem; margin-bottom: 10px; }
 .card p { color: var(--muted); font-size: 0.94rem; }
 
-/* ─────────────── Pasos ─────────────── */
-.steps {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 28px;
-  counter-reset: step;
-}
-.step {
-  position: relative;
-  padding: 34px 28px;
-  border-radius: var(--radius);
-  border: 1px solid var(--line);
-  background: var(--surface);
-}
-.step__num {
-  font-family: var(--font-display);
-  font-size: 2.6rem;
-  color: rgba(232, 176, 75, 0.35);
-  display: block;
-  margin-bottom: 12px;
-  line-height: 1;
-}
-.step h3 { font-size: 1.25rem; margin-bottom: 8px; }
-.step p { color: var(--muted); font-size: 0.94rem; }
 
 /* ─────────────── Producto ─────────────── */
 .product {
@@ -921,7 +897,7 @@ html { scroll-padding-top: calc(var(--promo-h) + 70px); }
   .hero__actions, .hero__points { justify-content: center; }
   .hero__visual { margin-top: 30px; }
 
-  .cards, .steps, .pricing { grid-template-columns: 1fr; }
+  .cards, .pricing { grid-template-columns: 1fr; }
   .plan--featured { transform: none; }
   .compare { grid-template-columns: 1fr; }
   .contact__grid { grid-template-columns: 1fr; gap: 40px; }
